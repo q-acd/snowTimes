@@ -809,6 +809,186 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
 .gl-note{font-size:10px;color:#9fc0dd;line-height:1.5;margin:8px 0}
 .gl-fps{font-size:11px;color:#7ee2a8;font-weight:800;margin:10px 0;min-height:14px}
 
+/* ===== 3D ЁЛКА ===== */
+#tree3dOverlay{position:fixed;inset:0;z-index:8100;display:none;background:radial-gradient(120% 90% at 50% 8%,#123a63 0%,#071a33 55%,#030b16 100%);overflow:hidden}
+#tree3dOverlay.show{display:block}
+#tree3dCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#tree3dCanvas.grabbing{cursor:grabbing}
+.t3d-top{position:absolute;top:calc(8px + var(--ad-top-h));left:8px;right:8px;display:flex;align-items:center;gap:6px;z-index:4;pointer-events:none;flex-wrap:wrap}
+.t3d-top>*{pointer-events:auto}
+.t3d-title{font-weight:900;font-size:14px;color:#fff;background:rgba(8,22,42,.74);border:1px solid rgba(255,255,255,.2);padding:8px 12px;border-radius:14px}
+.t3d-close{margin-left:auto;width:38px;height:38px;border-radius:50%;border:none;background:rgba(230,57,70,.88);color:#fff;font-size:17px;font-weight:900;cursor:pointer;flex-shrink:0}
+.t3d-mode{display:flex;background:rgba(8,22,42,.74);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:3px;gap:3px}
+.t3d-mode button{border:none;background:transparent;color:#9fc0dd;font-weight:800;font-size:12px;padding:7px 10px;border-radius:11px;cursor:pointer;font-family:var(--ui-font)}
+.t3d-mode button.on{background:linear-gradient(135deg,#8fd8ff,#4aa3e0);color:#06182b}
+.t3d-hud{position:absolute;left:10px;top:calc(60px + var(--ad-top-h));width:min(232px,58vw);padding:10px 12px;z-index:3;border-radius:16px}
+.t3d-lvl{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.t3d-lvl b{font-size:15px;color:#fff}
+.t3d-lvl span{font-size:11px;color:#ffd166;font-weight:800}
+.t3d-bar{height:8px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin:7px 0 5px}
+.t3d-bar i{display:block;height:100%;width:0%;border-radius:6px;background:linear-gradient(90deg,#8fd8ff,#ffd166);transition:width .35s}
+.t3d-sub{font-size:10.5px;color:#9fc0dd;font-weight:700;line-height:1.4}
+.t3d-palette{position:absolute;left:8px;right:8px;bottom:calc(12px + var(--safe-bottom));display:flex;gap:6px;overflow-x:auto;padding:8px;z-index:4;border-radius:18px;scrollbar-width:none}
+.t3d-palette::-webkit-scrollbar{display:none}
+.t3dp{flex:0 0 auto;min-width:72px;padding:7px 8px 5px;border-radius:14px;border:2px solid rgba(255,255,255,.14);background:rgba(8,22,42,.62);color:#cfe7ff;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:var(--ui-font);transition:.15s}
+.t3dp .ic{font-size:21px;line-height:1.15}
+.t3dp .nm{font-size:9.5px;font-weight:800;white-space:nowrap}
+.t3dp .pt{font-size:9px;color:#ffd166;font-weight:900}
+.t3dp.on{border-color:#ffd166;background:rgba(255,209,102,.2);box-shadow:0 0 14px rgba(255,209,102,.35)}
+.t3dp.locked{opacity:.42;filter:grayscale(1)}
+.t3d-tools{position:absolute;right:10px;bottom:calc(96px + var(--safe-bottom));display:flex;flex-direction:column;gap:6px;z-index:4}
+.t3d-tools button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(8,22,42,.74);color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.t3d-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(88px + var(--safe-bottom));font-size:10.5px;color:#bcd8f0;background:rgba(8,22,42,.66);padding:5px 10px;border-radius:10px;z-index:3;max-width:92vw;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree3d-banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(143,216,255,.24),rgba(255,209,102,.14));border:1px solid rgba(255,255,255,.28);margin-bottom:12px;cursor:pointer;transition:.2s}
+.tree3d-banner:active{transform:scale(.99)}
+.tree3d-banner .tb-ico{font-size:34px;line-height:1}
+.tree3d-banner .tb-txt{flex:1;min-width:0}
+.tree3d-banner .tb-txt b{display:block;font-size:14px;color:#fff}
+.tree3d-banner .tb-txt span{display:block;font-size:11px;color:#bcd8f0;margin-top:2px}
+.tree3d-banner .tb-go{font-size:12px;font-weight:900;color:#06182b;background:linear-gradient(135deg,#ffd166,#e6a53a);padding:8px 12px;border-radius:12px;white-space:nowrap}
+
+/* ===== ЛОВИ СНЕЖОК ===== */
+.sb-card{padding:14px;border-radius:18px;margin-bottom:12px}
+.sb-me{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#bcd8f0;margin-bottom:10px}
+.sb-me b{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#ffd166;background:rgba(0,0,0,.32);padding:5px 9px;border-radius:9px;letter-spacing:1px}
+.sb-btn{background:rgba(143,216,255,.18);border:1px solid rgba(143,216,255,.5);color:#cfe7ff;border-radius:10px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer;font-family:var(--ui-font)}
+.sb-note{font-size:11px;color:#9fc0dd;line-height:1.55}
+.sb-cost{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#ffd166;margin:6px 0 10px;flex-wrap:wrap}
+.sb-link{width:100%;padding:10px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2);color:#8fd8ff;font-size:11px;font-family:ui-monospace,Consolas,monospace;word-break:break-all;max-height:110px;overflow:auto}
+.sb-share{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sb-share a,.sb-share button{flex:1;min-width:110px;text-align:center;padding:10px;border-radius:12px;border:none;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;font-family:var(--ui-font)}
+.sb-tg{background:linear-gradient(135deg,#2AABEE,#229ED9);color:#fff}
+.sb-wa{background:linear-gradient(135deg,#4caf50,#2e7d32);color:#fff}
+.sb-vk{background:linear-gradient(135deg,#4C75A3,#2787F5);color:#fff}
+.sb-native{background:linear-gradient(135deg,#ffd166,#e6a53a);color:#06182b}
+.sb-hist{font-size:11px;color:#9fc0dd;line-height:1.6;word-break:break-word}
+.sb-ball-row{display:flex;align-items:center;gap:6px;font-size:12px;color:#bcd8f0;margin-bottom:8px}
+.sb-ball-row b{color:#ffd166}
+#sbIncoming{position:fixed;inset:0;z-index:600;display:none;align-items:center;justify-content:center;background:rgba(3,10,22,.84);backdrop-filter:blur(6px);padding:18px}
+#sbIncoming.show{display:flex}
+.sbi-card{width:100%;max-width:360px;text-align:center;border-radius:24px;padding:26px 20px 20px;background:linear-gradient(160deg,#0e2a4a,#071a33);border:1px solid rgba(143,216,255,.4);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.sbi-ball{font-size:70px;line-height:1;animation:sbFly 1s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes sbFly{0%{transform:translate(-160px,-140px) rotate(-120deg) scale(.35);opacity:0}70%{opacity:1}100%{transform:translate(0,0) rotate(0) scale(1);opacity:1}}
+.sbi-card h3{margin:10px 0 4px;font-size:20px;color:#fff}
+.sbi-card .sbi-from{font-size:13px;color:#8fd8ff;font-weight:800}
+.sbi-card .sbi-msg{font-size:14px;color:#e8f4ff;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.28);border-radius:14px;padding:10px 12px;margin:12px 0;line-height:1.5;word-break:break-word}
+.sbi-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== СВОЯ МУЗЫКА (VK) ===== */
+#vkMusicDock{position:fixed;left:10px;bottom:calc(var(--nav-h) + 14px + var(--ad-bottom-h));z-index:240;display:none}
+#vkMusicDock.show{display:block}
+.vk-dock-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(143,216,255,.55);background:linear-gradient(135deg,#1a3a5e,#0b2545);color:#8fd8ff;font-size:20px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.vk-panel{display:none;width:min(330px,86vw);background:#0b1a2c;border:1px solid rgba(255,255,255,.22);border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.55);margin-bottom:8px;padding:8px}
+.vk-panel.show{display:block}
+.vk-panel .vk-head{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 8px;color:#cfe7ff;font-size:12px;font-weight:800}
+.vk-panel .vk-close{border:none;background:rgba(255,255,255,.12);color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer}
+.vk-off{font-size:11px;color:#9fc0dd;line-height:1.5;padding:6px}
+.vk-music-box{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)}
+.vk-music-box h4{margin:0 0 6px;font-size:14px;color:#fff}
+
+/* ===== СТИЛИ ЦИФЕРБЛАТА ===== */
+.clock-face.style-gold{background:radial-gradient(circle at 50% 38%,#4a3410,#1a1206 72%);border-color:rgba(255,209,102,.75);box-shadow:0 14px 44px rgba(0,0,0,.55),inset 0 0 34px rgba(255,209,102,.35)}
+.clock-face.style-gold .hand.hour{background:linear-gradient(180deg,#fff3b0,#e6a53a);box-shadow:0 0 14px rgba(255,209,102,.75)}
+.clock-face.style-gold .hand.minute{background:linear-gradient(180deg,#ffe9a8,#ffd166);box-shadow:0 0 12px rgba(255,209,102,.6)}
+.clock-face.style-gold .hand.second{background:#fff3b0;box-shadow:0 0 10px rgba(255,243,176,.9)}
+.clock-face.style-gold .clock-center{background:radial-gradient(circle,#fff,#ffd166);box-shadow:0 0 14px rgba(255,209,102,.9)}
+.clock-face.style-gold .tick.minor{background:rgba(255,209,102,.55)}
+.clock-wrap.style-gold .clock-digital{color:#ffd166}
+
+.clock-face.style-candy{background:radial-gradient(circle at 50% 38%,#ff9ec4,#8b5cf6 78%);border-color:rgba(255,255,255,.6)}
+.clock-face.style-candy .hand.hour{background:linear-gradient(180deg,#fff,#ffd1e6)}
+.clock-face.style-candy .hand.minute{background:linear-gradient(180deg,#fff,#c9a3ff)}
+.clock-face.style-candy .hand.second{background:#ff4d94;box-shadow:0 0 10px rgba(255,77,148,.9)}
+.clock-face.style-candy .clock-center{background:radial-gradient(circle,#fff,#ff9ec4)}
+.clock-face.style-candy .tick.major{background:#fff}
+.clock-wrap.style-candy .clock-digital{color:#ffd1e6}
+
+.clock-face.style-forest{background:radial-gradient(circle at 50% 38%,#1d5a3a,#07180f 74%);border-color:rgba(126,226,168,.7);box-shadow:0 14px 44px rgba(0,0,0,.55),inset 0 0 30px rgba(42,157,92,.35)}
+.clock-face.style-forest .hand.hour{background:linear-gradient(180deg,#eafff2,#7ee2a8)}
+.clock-face.style-forest .hand.minute{background:linear-gradient(180deg,#d4ffe6,#2a9d5c)}
+.clock-face.style-forest .hand.second{background:#ffd166}
+.clock-face.style-forest .clock-center{background:radial-gradient(circle,#fff,#7ee2a8)}
+.clock-face.style-forest .tick.major{background:#7ee2a8}
+.clock-wrap.style-forest .clock-digital{color:#a8f0c8}
+
+.clock-face.style-neon{background:radial-gradient(circle at 50% 40%,#0a0a14,#000 75%);border-color:rgba(0,255,240,.65);box-shadow:0 0 26px rgba(0,255,240,.45),inset 0 0 34px rgba(255,0,200,.28)}
+.clock-face.style-neon .hand.hour{background:linear-gradient(180deg,#00fff0,#00b4d8);box-shadow:0 0 16px rgba(0,255,240,.95)}
+.clock-face.style-neon .hand.minute{background:linear-gradient(180deg,#ff4dd2,#b5179e);box-shadow:0 0 14px rgba(255,77,210,.9)}
+.clock-face.style-neon .hand.second{background:#f9f871;box-shadow:0 0 14px rgba(249,248,113,1)}
+.clock-face.style-neon .clock-center{background:radial-gradient(circle,#fff,#00fff0);box-shadow:0 0 18px rgba(0,255,240,1)}
+.clock-face.style-neon .tick{background:rgba(0,255,240,.75)}
+.clock-wrap.style-neon .clock-digital{color:#00fff0;text-shadow:0 0 10px rgba(0,255,240,.8)}
+
+.clock-face.style-snow{background:radial-gradient(circle at 50% 38%,#ffffff,#cfe7ff 76%);border-color:#ffffff;box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 0 26px rgba(143,216,255,.45)}
+.clock-face.style-snow .hand.hour{background:linear-gradient(180deg,#1b3b5a,#4aa3e0);box-shadow:none}
+.clock-face.style-snow .hand.minute{background:linear-gradient(180deg,#12365c,#2f6f9e);box-shadow:none}
+.clock-face.style-snow .hand.second{background:#e63946;box-shadow:none}
+.clock-face.style-snow .clock-center{background:radial-gradient(circle,#12365c,#4aa3e0);box-shadow:none}
+.clock-face.style-snow .tick{background:rgba(18,54,92,.55)}
+.clock-face.style-snow .tick.major{background:#12365c}
+.clock-face.style-snow::after{border-color:rgba(18,54,92,.2)}
+.clock-wrap.style-snow .clock-digital{color:#12365c}
+
+.clock-face.style-wood{background:repeating-linear-gradient(90deg,#6b4527 0 6px,#5a3a22 6px 12px),radial-gradient(circle at 50% 40%,#8a5c34,#3a2412 80%);border-color:rgba(255,243,176,.45)}
+.clock-face.style-wood .hand.hour{background:linear-gradient(180deg,#fff3b0,#e6a53a)}
+.clock-face.style-wood .hand.minute{background:linear-gradient(180deg,#ffeab0,#d9a441)}
+.clock-face.style-wood .hand.second{background:#e63946}
+.clock-face.style-wood .clock-center{background:radial-gradient(circle,#fff3b0,#e6a53a)}
+.clock-face.style-wood .tick{background:rgba(255,243,176,.8)}
+.clock-wrap.style-wood .clock-digital{color:#ffe6b0}
+
+.clock-face.style-royal{background:radial-gradient(circle at 50% 40%,#3b1a63,#150826 78%);border-color:rgba(255,209,102,.85);box-shadow:0 14px 44px rgba(0,0,0,.6),inset 0 0 30px rgba(139,92,246,.35)}
+.clock-face.style-royal .hand.hour{background:linear-gradient(180deg,#fff3b0,#ffd166);box-shadow:0 0 14px rgba(255,209,102,.8)}
+.clock-face.style-royal .hand.minute{background:linear-gradient(180deg,#e6d1ff,#c9a3ff)}
+.clock-face.style-royal .hand.second{background:#fff}
+.clock-face.style-royal .clock-center{background:radial-gradient(circle,#fff,#ffd166)}
+.clock-face.style-royal .tick.major{background:#ffd166}
+.clock-face.style-royal .tick.minor{background:rgba(201,163,255,.6)}
+.clock-wrap.style-royal .clock-digital{color:#ffd166}
+
+.clock-face.style-matrix{background:radial-gradient(circle at 50% 40%,#04170a,#000 78%);border-color:rgba(0,255,102,.55);box-shadow:0 0 22px rgba(0,255,102,.35),inset 0 0 26px rgba(0,255,102,.18)}
+.clock-face.style-matrix .hand.hour{background:linear-gradient(180deg,#b6ffcf,#00ff66);box-shadow:0 0 14px rgba(0,255,102,.9)}
+.clock-face.style-matrix .hand.minute{background:linear-gradient(180deg,#7dffb0,#00c853);box-shadow:0 0 12px rgba(0,200,83,.8)}
+.clock-face.style-matrix .hand.second{background:#d6ff00}
+.clock-face.style-matrix .clock-center{background:radial-gradient(circle,#fff,#00ff66)}
+.clock-face.style-matrix .tick{background:rgba(0,255,102,.7)}
+.clock-wrap.style-matrix .clock-digital{color:#00ff66;text-shadow:0 0 10px rgba(0,255,102,.8);font-family:ui-monospace,Consolas,monospace}
+
+.clock-face.style-minimal{background:#f4f9ff;border-color:#f4f9ff;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.clock-face.style-minimal::after{display:none}
+.clock-face.style-minimal .tick.minor{display:none}
+.clock-face.style-minimal .tick.major{background:rgba(15,45,75,.45);width:2px;height:10px}
+.clock-face.style-minimal .hand.hour{background:#0f2d4b;width:5px;box-shadow:none}
+.clock-face.style-minimal .hand.minute{background:#0f2d4b;width:3px;box-shadow:none}
+.clock-face.style-minimal .hand.second{background:#e63946;width:2px;box-shadow:none}
+.clock-face.style-minimal .clock-center{width:10px;height:10px;background:#0f2d4b;box-shadow:none}
+.clock-wrap.style-minimal .clock-digital{color:#0f2d4b;font-weight:600}
+
+/* ===== СТИЛИ ОТСЧЁТА ===== */
+.countdown.style-plain{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);box-shadow:none;animation:none;color:#fff}
+.countdown.style-gold{background:linear-gradient(135deg,rgba(255,209,102,.3),rgba(230,165,58,.12));border-color:#ffd166;box-shadow:0 0 22px rgba(255,209,102,.55);color:#fff3b0}
+.countdown.style-candy{background:linear-gradient(135deg,#ff9ec4,#8b5cf6);border-color:rgba(255,255,255,.6);box-shadow:0 6px 22px rgba(139,92,246,.5);color:#fff}
+.countdown.style-forest{background:linear-gradient(135deg,rgba(42,157,92,.45),rgba(20,83,45,.5));border-color:#7ee2a8;color:#eafff2}
+.countdown.style-neon{background:rgba(0,0,0,.65);border-color:#00fff0;color:#00fff0;text-shadow:0 0 10px rgba(0,255,240,.9);box-shadow:0 0 24px rgba(0,255,240,.45)}
+.countdown.style-matrix{background:#000;border-color:#00ff66;color:#00ff66;font-family:ui-monospace,Consolas,monospace;text-shadow:0 0 8px rgba(0,255,102,.9)}
+.countdown.style-minimal{background:transparent;border:none;box-shadow:none;color:#cfe7ff;font-weight:600;padding:4px 6px;font-size:13px}
+
+/* ===== МИНИ-ПЛЕЕР ===== */
+#mpPlayer{position:fixed;left:8px;right:8px;bottom:calc(var(--nav-h,56px) + 10px + var(--ad-bottom-h,0px));z-index:250;display:none;align-items:center;gap:6px;padding:8px 10px;border-radius:16px;background:rgba(8,24,44,.94);border:1px solid rgba(143,216,255,.32);box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+#mpPlayer.show{display:flex}
+.mp-btn{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#eaf6ff;font-size:15px;display:grid;place-items:center;cursor:pointer;padding:0}
+.mp-btn.on{background:linear-gradient(135deg,#8fd8ff,#4aa3e0);color:#06182b;border-color:transparent}
+.mp-title{flex:1;min-width:0;text-align:center;font-size:12px;font-weight:800;color:#eaf6ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-close{width:34px;height:34px;flex:none;border-radius:10px;border:none;background:rgba(230,57,70,.85);color:#fff;font-size:13px;cursor:pointer}
+.mp-list{position:fixed;left:8px;right:8px;bottom:calc(var(--nav-h,56px) + 62px + var(--ad-bottom-h,0px));z-index:250;display:none;max-height:46vh;overflow:auto;padding:6px;border-radius:16px;background:rgba(8,24,44,.97);border:1px solid rgba(143,216,255,.3);box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+.mp-list.show{display:block}
+.mp-list-head{font-size:12px;font-weight:900;color:#8fd8ff;padding:8px 10px}
+.mp-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;font-size:12px;color:#dff0ff;cursor:pointer}
+.mp-item:active{background:rgba(255,255,255,.06)}
+.mp-item.on{color:#ffd166;background:rgba(255,209,102,.1)}
+.mp-item .mp-n{width:16px;text-align:right;opacity:.6;font-size:11px}
+.mp-item .mp-nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-item .mp-play{font-size:11px;color:#8fd8ff}
 </style>
 </head>
 <body data-theme="ice">
@@ -928,6 +1108,8 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
       <div class="card glass" onclick="openFullscreen('snowman')"><div class="big">⛄</div><div class="title">Поймай снеговика</div><div class="desc">3 жизни • мандарины</div></div>
       <div class="card glass" onclick="openFullscreen('fireworks')"><div class="big"><span class="material-icons-round mi">celebration</span></div><div class="title">Фейерверк</div><div class="desc">Салют</div></div>
       <div class="card glass" onclick="showSection('calendar')"><div class="big"><span class="material-icons-round mi" style="color:#ffd166">calendar_month</span></div><div class="title">Адвент-календарь</div><div class="desc">Призы каждый день</div></div>
+      <div class="card glass" onclick="openTree3D()"><div class="big">🎄</div><div class="title">Ёлка 3D</div><div class="desc">Наряжай и прокачивай</div></div>
+      <div class="card glass" onclick="showSection('snowball')"><div class="big">❄️</div><div class="title">Лови снежок</div><div class="desc">Кидай снежки друзьям</div></div>
     </div>
   </div>
 
@@ -1003,7 +1185,12 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
   </div>
 
   <div id="sec-tree" class="section">
-    <div class="section-head"><h2><span class="material-icons-round mi">park</span>Ёлка</h2><button class="btn btn-sm back" onclick="showSection('menu')"><span class="material-icons-round mi">arrow_back</span>Назад</button><button class="btn btn-sm btn-gold" onclick="shareTree()" style="margin-left:auto"><span class="material-icons-round mi">share</span></button></div>
+    <div class="section-head"><h2><span class="material-icons-round mi">park</span>Ёлка</h2><button class="btn btn-sm btn-gold" onclick="openTree3D()" style="margin-left:auto"><span class="material-icons-round mi">view_in_ar</span>3D</button><button class="btn btn-sm back" onclick="showSection('menu')"><span class="material-icons-round mi">arrow_back</span>Назад</button><button class="btn btn-sm btn-gold" onclick="shareTree()"><span class="material-icons-round mi">share</span></button></div>
+    <div class="tree3d-banner" onclick="openTree3D()">
+      <div class="tb-ico">🎄</div>
+      <div class="tb-txt"><b>3D-ёлка</b><span>Поворачивай, наряжай со всех сторон и прокачивай уровень</span></div>
+      <div class="tb-go">Открыть</div>
+    </div>
     <div class="glass" style="padding:12px">
       <p style="color:#bcd8f0;font-size:12px;margin-bottom:8px">Выбери украшение в палитре и кликни по ёлке. Перетаскивай мышкой, двойной клик или ПКМ — убрать.<br><b style="color:#ffd166">Каждое украшение даёт силу ❄️/ч, но сбор идёт с коэффициентом ×0.5. Офлайн-начисление — не больше 12 часов.</b></p>
       <div id="treeStage"><div id="treeBg"><svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tierGrad1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3fb86e"/><stop offset="100%" stop-color="#1a6b3a"/></linearGradient><linearGradient id="tierGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a9d5c"/><stop offset="100%" stop-color="#14532d"/></linearGradient><linearGradient id="tierGrad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#217a49"/><stop offset="100%" stop-color="#0f3d1e"/></linearGradient><radialGradient id="starGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff3b0" stop-opacity="1"/><stop offset="100%" stop-color="#ffd166" stop-opacity="0"/></radialGradient></defs><rect x="138" y="340" width="24" height="48" fill="#5d3a1a" rx="3"/><rect x="138" y="340" width="24" height="6" fill="#3d2008"/><ellipse cx="150" cy="390" rx="70" ry="10" fill="#000" opacity=".35"/><polygon points="150,55 205,150 95,150" fill="url(#tierGrad1)"/><polygon points="150,120 230,240 70,240" fill="url(#tierGrad2)"/><polygon points="150,190 255,340 45,340" fill="url(#tierGrad3)"/><circle cx="150" cy="55" r="40" fill="url(#starGlow)" opacity=".7"/><polygon points="150,20 158,45 185,45 163,60 172,85 150,70 128,85 137,60 115,45 142,45" fill="#ffd166" stroke="#e6a53a" stroke-width="1"/></svg></div><div class="tree-decos" id="treeDecosLayer"></div></div>
@@ -1021,6 +1208,29 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
         <button class="btn btn-sm btn-red" onclick="resetTree()"><span class="material-icons-round mi">delete</span>Сбросить</button>
         <button class="btn btn-sm btn-gold" onclick="shareTree()"><span class="material-icons-round mi">share</span>Поделиться</button>
       </div>
+    </div>
+  </div>
+
+  <div id="sec-snowball" class="section">
+    <div class="section-head"><h2><span class="material-icons-round mi">ac_unit</span>Лови снежок</h2><button class="btn btn-sm back" onclick="showSection('menu')"><span class="material-icons-round mi">arrow_back</span>Назад</button></div>
+    <div class="glass sb-card">
+      <div class="sb-me">Мой ID: <b id="sbMyId">—</b><button class="sb-btn" onclick="copySnowballId()">Копировать</button></div>
+      <p class="sb-note">Напиши короткое сообщение и отправь другу ссылку. Имя берётся из настроек — ID друга не нужен. Ссылка срабатывает один раз для каждого игрока и не открывается у отправителя. Можно приложить подарок из магазина.</p>
+      <div class="form-row"><label>Короткое сообщение</label><input id="sbMsg" maxlength="60" placeholder="Снежок тебе! ❄️" autocomplete="off"></div>
+      <div class="form-row"><label>Подарок из магазина (необязательно)</label><select id="sbGift"><option value="" data-price="0">Без подарка</option></select></div>
+      <div class="sb-me" style="margin-bottom:10px">Отправитель: <b id="sbMyName">Игрок</b> <span style="opacity:.7">(имя из настроек)</span></div>
+      <div class="sb-ball-row">Снежков в запасе: <b id="sbStock">0</b></div>
+      <div class="sb-cost" id="sbCost">Стоимость: 1000 ❄️</div>
+      <button class="btn btn-gold btn-block" onclick="snowballSend()" style="font-size:15px;padding:13px"><span class="material-icons-round mi">ac_unit</span>Бросить снежок</button>
+      <div id="sbResult"></div>
+    </div>
+    <div class="glass sb-card">
+      <h3 style="font-size:14px;margin:0 0 8px;display:flex;align-items:center;gap:6px"><span class="material-icons-round mi" style="color:#8fd8ff">send</span>Отправленные снежки</h3>
+      <div id="sbHistory" class="sb-hist">Пока пусто</div>
+    </div>
+    <div class="glass sb-card">
+      <h3 style="font-size:14px;margin:0 0 8px">Как это работает</h3>
+      <p class="sb-note">1. Ты вводишь ID друга и короткий текст.<br>2. Игра создаёт ссылку с твоим ID, именем и текстом (utm-метки).<br>3. Отправь ссылку в мессенджер.<br>4. Друг открывает — игра видит, что снежок от тебя, и показывает его.<br><br>Нельзя кинуть снежок самому себе. Вернуть снежок тому, кто его кинул, тоже нельзя. Регистрация не нужна — ID хранится в браузере.</p>
     </div>
   </div>
 
@@ -1122,6 +1332,43 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
 <div id="gameFullscreen" class="game-fullscreen">
   <div class="game-fs-header"><h3 id="gameFsTitle">Игра</h3><button class="btn btn-sm btn-red" onclick="closeFullscreen()">Закрыть</button></div>
   <div class="game-fs-body" id="gameFsBody"></div>
+</div>
+
+<div id="tree3dOverlay">
+  <canvas id="tree3dCanvas"></canvas>
+  <div class="t3d-top">
+    <div class="t3d-title">🎄 Ёлка 3D</div>
+    <div class="t3d-mode">
+      <button id="t3dModeDeco" class="on" onclick="setTree3DMode('decorate')">Наряжать</button>
+      <button id="t3dModeView" onclick="setTree3DMode('view')">Смотреть</button>
+    </div>
+    <button class="t3d-close" onclick="closeTree3D()">✕</button>
+  </div>
+  <div class="t3d-hud glass">
+    <div class="t3d-lvl"><b id="t3dLevel">Уровень 0</b><span id="t3dPoints">0 / 50</span></div>
+    <div class="t3d-bar"><i id="t3dBar"></i></div>
+    <div class="t3d-sub" id="t3dBonus">Бонус: 0 ❄️/ч</div>
+  </div>
+  <div class="t3d-palette glass" id="t3dPalette"></div>
+  <div class="t3d-tools">
+    <button onclick="tree3dRotate(-1)" title="Повернуть влево">⟲</button>
+    <button onclick="tree3dRotate(1)" title="Повернуть вправо">⟳</button>
+    <button onclick="tree3dReset()" title="Сбросить украшения">🗑️</button>
+  </div>
+  <div class="t3d-hint" id="t3dHint">Выбери украшение, тапни по ёлке • тап по украшению — снять</div>
+</div>
+
+<div id="sbIncoming">
+  <div class="sbi-card">
+    <div class="sbi-ball">❄️</div>
+    <h3>Тебе прилетел снежок!</h3>
+    <div class="sbi-from" id="sbiFrom">от друга</div>
+    <div class="sbi-msg" id="sbiMsg">Снежок тебе!</div>
+    <div class="sbi-actions">
+      <button class="btn btn-sm btn-gold" onclick="catchIncomingSnowball()" style="flex:1">Поймать ❄️</button>
+      <button class="btn btn-sm" onclick="closeIncomingSnowball(); showSection('snowball')" style="flex:1">Кинуть другому</button>
+    </div>
+  </div>
 </div>
 
 <div id="clockFullscreen">
@@ -1348,7 +1595,7 @@ var PROMO_CODES = {
   'frosty15':{coins:150,mandarins:5,tickets:3},'ny2027':{coins:700,mandarins:30,tickets:7},
   'winter':{coins:220,mandarins:12,tickets:4},'ginger':{coins:180,mandarins:8,tickets:2},
   'bell':{coins:260,mandarins:10,tickets:6},'santa2026':{coins:500,mandarins:25,tickets:8},
-  'cold':{coins:90,mandarins:3,tickets:1},'newyear':{coins:800,mandarins:40,tickets:12},
+  'cold':{coins:90,mandarins:3,tickets:1},'fw2027':{coins:270,mandarins:13,tickets:10},'newyear':{coins:800,mandarins:40,tickets:12},
   'm4nd4r1n':{coins:10000,mandarins:441,tickets:130},
   'snow2027':{coins:2027,mandarins:27,tickets:27},
   'frostbite':{coins:1200,mandarins:60,tickets:12},
@@ -2516,7 +2763,13 @@ function renderClockStylePicker(){ document.querySelectorAll('.clock-style-btn')
 function renderCountdownStylePicker(){ document.querySelectorAll('.countdown-style-btn').forEach(function(b){ b.classList.toggle('btn-gold', b.dataset.countstyle === State.countdownStyle); }); }
 function setClockStyle(style){ State.clockStyle = style; saveAll(); renderClockStylePicker(); applyClockStyles(); Sound.click(); toast('🕰️ Стиль часов изменён'); }
 function setCountdownStyle(style){ State.countdownStyle = style; saveAll(); renderCountdownStylePicker(); applyClockStyles(); Sound.click(); toast('⏳ Стиль отсчёта изменён'); }
-function applyClockStyles(){ var face = $('clockFace'); if(face){ face.className = 'clock-face style-' + State.clockStyle; } var cd = $('countdown'); if(cd){ cd.className = 'countdown style-' + State.countdownStyle; } }
+function applyClockStyles(){
+  var face = $('clockFace'); if(face){ face.className = 'clock-face style-' + State.clockStyle; }
+  var fsFace = $('fsClockFace'); if(fsFace){ fsFace.className = 'clock-face style-' + State.clockStyle; }
+  var wrap = document.querySelector('.clock-wrap'); if(wrap){ wrap.className = 'clock-wrap style-' + State.clockStyle; }
+  var cd = $('countdown'); if(cd){ cd.className = 'countdown style-' + State.countdownStyle; }
+  var fsCd = $('fsCountdown'); if(fsCd){ fsCd.className = 'countdown style-' + State.countdownStyle; }
+}
 function renderFontPicker(){ var grid = $('fontChoiceGrid'); if(!grid) return; grid.innerHTML = UI_FONTS.map(function(f){ return '<div class="font-choice '+(State.uiFont===f.id?'selected':'')+'" onclick="setUiFont(\''+f.id+'\')"><div class="fc-sample" style="font-family:'+f.stack+'">'+f.sample+'</div><div class="fc-name">'+f.name+'</div></div>'; }).join(''); }
 function setUiFont(id){ State.uiFont = id; saveAll(); applyUiFont(); renderFontPicker(); Sound.click(); toast('🔤 Шрифт: ' + id); }
 function toggleMusic(){ Music.toggle(); toast(Music.enabled ? '🎵 Музыка включена' : '🔇 Музыка выключена'); renderSettingsTab(); }
@@ -4136,7 +4389,7 @@ function openCity3D(){
     '<div class="c3d-wrap" id="c3dWrap">' +
       '<canvas id="c3dCanvas" class="c3d-canvas"></canvas>' +
       '<div class="c3d-top">' +
-        '<div class="c3d-chip">🏙️ <b>' + escapeHtml(State.cityName) + '</b></div>' +
+        '<div class="c3d-chip" onclick="renameCity()" style="cursor:pointer" title="Переименовать город">🏙️ <b>' + escapeHtml(State.cityName) + '</b> ✏️</div>' +
         '<div class="c3d-chip">🏘️ <b>' + n + '</b> домов</div>' +
         '<button class="c3d-close" onclick="cityExit()">✕</button>' +
       '</div>' +
@@ -4174,7 +4427,7 @@ function roomBuild(resident, own){
     fireplace: true,
     fireColor: own ? '#ff9a3c' : ['#ff9a3c','#7fe3b0','#9ab8ff'][Math.floor(r()*3)%3],
     rug: own ? '#7a2f2f' : ['#7a2f2f','#2f4a7a','#2f6a4a'][Math.floor(r()*3)%3],
-    treeScale: own ? 1.15 : 1.0 + r()*0.25,
+    treeScale: own ? 1.3 : 1.12 + r()*0.22,
     shelfShift: r()
   };
 }
@@ -5453,7 +5706,7 @@ else { document.addEventListener('DOMContentLoaded', function(){ setTimeout(init
 
 <script>
 /* ===== SNOWTIMES 3D SETTINGS ===== */
-function glDefaults(){ return { drawDistance:70, quality:'auto', snow:1, sensitivity:1, minimap:true, shadows:true, fov:70, view:'third' }; }
+function glDefaults(){ return { drawDistance:45, quality:'low', snow:1, sensitivity:1, minimap:true, shadows:false, fov:66, view:'third' }; }
 function glEnsureState(){
   if(!State.gl) State.gl = glDefaults();
   Object.keys(glDefaults()).forEach(function(k){ if(State.gl[k]===undefined) State.gl[k]=glDefaults()[k]; });
@@ -6322,6 +6575,60 @@ try{
   }
 
   /* ---------- build city ---------- */
+  function buildCozyProps(scene){
+    // гирлянды между фонарями — одним облаком точек, дёшево для слабых устройств
+    var pos=[], col=[];
+    var cA=new T.Color(0xffd166), cB=new T.Color(0x8fd8ff), cC=new T.Color(0xff7b8a);
+    var pal=[cA,cB,cC];
+    EDGES.forEach(function(e){
+      var a=NODES[e.a], b=NODES[e.b], dx=b.x-a.x, dz=b.z-a.z, len=Math.hypot(dx,dz);
+      var tx=dx/len, tz=dz/len;
+      for(var s=-1;s<=1;s+=2){
+        var off=ROAD_W/2+1.15;
+        for(var t=10;t+16<len-8;t+=16){
+          var x1=a.x+tx*t+(-tz)*s*off, z1=a.z+tz*t+tx*s*off;
+          var x2=a.x+tx*(t+16)+(-tz)*s*off, z2=a.z+tz*(t+16)+tx*s*off;
+          for(var k=1;k<7;k++){
+            var u=k/7, sag=Math.sin(u*Math.PI)*.55;
+            pos.push(x1+(x2-x1)*u, 4.42-sag, z1+(z2-z1)*u);
+            var c=pal[(k+t)%pal.length];
+            col.push(c.r,c.g,c.b);
+          }
+        }
+      }
+    });
+    if(pos.length){
+      var geo=new T.BufferGeometry();
+      geo.setAttribute('position', new T.Float32BufferAttribute(pos,3));
+      geo.setAttribute('color', new T.Float32BufferAttribute(col,3));
+      var pts=new T.Points(geo,new T.PointsMaterial({size:.2,vertexColors:true,transparent:true,opacity:.95,depthWrite:false}));
+      scene.add(pts);
+      GL.festiveLights=pts;
+    }
+    // снеговики и лавочки у прогулочных мест
+    [[8,32],[-8,52],[22,84],[-30,86],[36,110],[-36,118]].forEach(function(p){
+      if(spotFree(p[0],p[1],3.2)) addSnowman(scene,p[0],p[1]);
+    });
+    [[-20,44],[20,58],[-6,92],[24,32],[-32,60]].forEach(function(p){
+      if(spotFree(p[0],p[1],4.4)) addBench(scene,p[0],p[1],Math.random()>.5?0:Math.PI);
+    });
+    // подарки и ёлочные ящики у базара
+    for(var i=0;i<6;i++){
+      var gx=16+Math.random()*8, gz=112+Math.random()*10;
+      var gift=new T.Mesh(new T.BoxGeometry(.55,.55,.55),new T.MeshStandardMaterial({color:[0xd94b4b,0x2f7a4f,0x3a5f8f,0xffd166][i%4],roughness:.7}));
+      gift.position.set(gx,.28,gz);
+      gift.rotation.y=Math.random();
+      scene.add(gift);
+    }
+    // баннеры над перекрёстками
+    [[0,44],[0,96],[26,70],[-26,70]].forEach(function(p){
+      var b=makeTextSprite('🎄 С Новым годом!', 'Снежинск');
+      b.position.set(p[0],6.4,p[1]);
+      b.scale.set(3.6,1.3,1);
+      scene.add(b);
+    });
+    return true;
+  }
   function buildCity(){
     if(GL.cityBuilt) return;
     buildTextures(); buildMaterials(); buildGeometry();
@@ -6330,17 +6637,17 @@ try{
     buildSky(GL.cityScene); buildLights(GL.cityScene);
     var ground=new T.Mesh(new T.PlaneGeometry(420,420),MAT.snow); ground.rotation.x=-Math.PI/2; ground.position.y=-.03; ground.receiveShadow=true; GL.cityScene.add(ground);
     GL.avatar=makeStickman(); GL.avatar.visible=false; GL.cityScene.add(GL.avatar);
-    buildRoads(GL.cityScene); buildHouses(GL.cityScene); buildFences(GL.cityScene); buildSnowbanks(GL.cityScene); buildLamps(GL.cityScene); buildTrees(GL.cityScene); buildCars(GL.cityScene); buildWalkers(GL.cityScene); buildSnow(GL.cityScene); buildFair(GL.cityScene); buildStreetProps(GL.cityScene);
+    buildRoads(GL.cityScene); buildHouses(GL.cityScene); buildFences(GL.cityScene); buildSnowbanks(GL.cityScene); buildLamps(GL.cityScene); buildTrees(GL.cityScene); buildCars(GL.cityScene); buildWalkers(GL.cityScene); buildSnow(GL.cityScene); buildFair(GL.cityScene); buildStreetProps(GL.cityScene); buildCozyProps(GL.cityScene);
     GL.cityBuilt=true;
   }
 
   /* ---------- renderer / camera ---------- */
   function initRenderer(canvas){
     if(GL.renderer){ try{ GL.renderer.dispose(); }catch(e){} }
-    var r=new T.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'});
+    var r=new T.WebGLRenderer({canvas:canvas,antialias:false,powerPreference:'default'});
     if(T.sRGBEncoding!==undefined) r.outputEncoding=T.sRGBEncoding;
     r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.08;
-    r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap;
+    r.shadowMap.enabled=false; r.shadowMap.type=T.BasicShadowMap;
     GL.renderer=r;
     if(!GL.camera){ GL.camera=new T.PerspectiveCamera(70,1,.08,300); }
     GL.canvas=canvas;
@@ -6363,10 +6670,10 @@ try{
     if(q==='high') dpr=Math.min(2,base*1.25);
     else if(q==='medium') dpr=Math.min(1.5,base);
     else if(q==='low') dpr=Math.min(1,base);
-    else dpr=Math.min(1.5,base);
+    else dpr=Math.min(1,base);
     if(GL.renderer) GL.renderer.setPixelRatio(dpr);
-    if(GL.renderer) GL.renderer.shadowMap.enabled=!!State.gl.shadows;
-    if(GL.sun){ GL.sun.castShadow=!!State.gl.shadows; if(GL.sun.shadow.map){ GL.sun.shadow.map.dispose(); GL.sun.shadow.map=null; } }
+    if(GL.renderer) GL.renderer.shadowMap.enabled=!!State.gl.shadows && q!=='low';
+    if(GL.sun){ GL.sun.castShadow=!!State.gl.shadows && q!=='low'; if(GL.sun.shadow.map){ GL.sun.shadow.map.dispose(); GL.sun.shadow.map=null; } }
     if(GL.cityScene && GL.cityScene.fog){ GL.cityScene.fog.far=State.gl.drawDistance; }
     if(GL.camera){ GL.camera.far=Math.max(160,State.gl.drawDistance*2.2); GL.camera.updateProjectionMatrix(); }
     if(GL.snow){ GL.snow.count=Math.round(GL.snow.max*clamp(State.gl.snow,0,1.5)); GL.snow.points.geometry.setDrawRange(0,GL.snow.count); GL.snow.points.visible=GL.snow.count>0; }
@@ -6516,6 +6823,22 @@ try{
   }
 
   /* ---------- updates ---------- */
+  function greetBubble(text){
+    var c=document.createElement('canvas'); c.width=256; c.height=96;
+    var x=c.getContext('2d');
+    x.clearRect(0,0,256,96);
+    x.fillStyle='rgba(6,20,40,.86)';
+    roundRect(x,4,4,248,70,18); x.fill();
+    x.strokeStyle='rgba(143,216,255,.5)'; x.lineWidth=3; x.stroke();
+    x.textAlign='center'; x.textBaseline='middle';
+    x.font='700 32px Inter, system-ui, sans-serif'; x.fillStyle='#eaf6ff';
+    x.fillText(text,128,39);
+    var t=new T.CanvasTexture(c);
+    if(T.sRGBEncoding!==undefined) t.encoding=T.sRGBEncoding;
+    var s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
+    s.scale.set(2.3,.86,1);
+    return s;
+  }
   function updateCity(dt){
     var p=City3D.player;
     var mx=(c3dMove.x||0)+(keys.d?1:0)-(keys.a?1:0);
@@ -6533,7 +6856,7 @@ try{
     var cam=GL.camera, third=!!(State.gl&&State.gl.view==='third');
     if(third){
       var dist=4.1, cy=Math.cos(City3D.pitch), sy=Math.sin(City3D.pitch);
-      cam.position.set(p.x-Math.sin(City3D.yaw)*dist*cy, 1.75+p.y-sy*dist, p.z-Math.cos(City3D.yaw)*dist*cy);
+      cam.position.set(p.x-Math.sin(City3D.yaw)*dist*cy, 1.75+p.y*0.35-sy*dist, p.z-Math.cos(City3D.yaw)*dist*cy);
     } else {
       cam.position.set(p.x,1.65+p.y,p.z);
     }
@@ -6541,7 +6864,7 @@ try{
     if(GL.avatar){
       GL.avatar.visible=third;
       if(third){
-        GL.avatar.position.set(p.x,0,p.z);
+        GL.avatar.position.set(p.x,p.y,p.z);
         GL.avatar.rotation.y=City3D.yaw;
         var ud=GL.avatar.userData, sw=GL.moving?Math.sin(GL.time*9)*.55:0;
         ud.legL.rotation.x=sw; ud.legR.rotation.x=-sw;
@@ -6594,6 +6917,22 @@ try{
     var now=performance.now();
     GL.walkers.forEach(function(w){
       var d=dist2(p.x,p.z,w.sprite.position.x,w.sprite.position.z);
+      if(w.state==='walk' && d<3.6 && now>(w._greetCool||0)){
+        w._greetCool=now+22000+Math.random()*14000;
+        w._greetUntil=now+2800;
+        if(!w.greetS){
+          var _greets=['👋 Привет!','🎄 С Новым годом!','❄️ Снежно!','✨ Красиво!','🎁 Праздник!'];
+          var txt=_greets[Math.floor(Math.random()*_greets.length)]; 
+          w.greetS=greetBubble(txt);
+          GL.cityScene.add(w.greetS);
+        }
+      }
+      if(w.greetS){
+        if(now<(w._greetUntil||0) && w.sprite.visible){
+          w.greetS.visible=true;
+          w.greetS.position.set(w.sprite.position.x,w.sprite.position.y+.95,w.sprite.position.z);
+        } else if(w.greetS.visible){ w.greetS.visible=false; }
+      }
       if(w.state==='walk'){
         w.t+=(w.dir*w.speed/Math.max(1,w.curve.getLength()))*dt;
         if(w.t>1) w.t-=1; if(w.t<0) w.t+=1;
@@ -7062,21 +7401,33 @@ try{
     trunkM.position.y=.35; treeG.add(trunkM);
     var needleM=new T.MeshStandardMaterial({color:0x1f6a3a,roughness:.9});
     var ts=room.treeScale||1;
-    [[1.32,.6,1.15],[1.06,1.55,1.0],[.78,2.35,.85]].forEach(function(t){
-      var cone=new T.Mesh(new T.ConeGeometry(t[0]*ts,t[1]*ts,12),needleM);
+    var roomTiers=[[1.35,1.25,.95],[1.08,1.15,1.85],[.80,1.05,2.75]];
+    roomTiers.forEach(function(t){
+      var cone=new T.Mesh(new T.ConeGeometry(t[0]*ts,t[1]*ts,16),needleM);
       cone.position.y=t[2]*ts; cone.castShadow=true; treeG.add(cone);
     });
-    var star=emojiSprite('⭐',.55); star.position.set(0,3.2*ts,0); treeG.add(star);
-    var starLight=new T.PointLight(0xffd166,.8,4,2); starLight.position.set(0,3.2*ts,0); treeG.add(starLight);
+    function roomTreeRadius(y){
+      var best=.32;
+      for(var i=0;i<roomTiers.length;i++){
+        var R0=roomTiers[i][0], H0=roomTiers[i][1], CY=roomTiers[i][2];
+        var b=CY-H0/2, tp=CY+H0/2;
+        if(y>=b && y<=tp){ var rr=R0*(1-(y-b)/H0); if(rr>best) best=rr; }
+      }
+      return best;
+    }
+    var star=emojiSprite('⭐',.6); star.position.set(0,3.34*ts,0); treeG.add(star);
+    var starLight=new T.PointLight(0xffd166,.8,4,2); starLight.position.set(0,3.34*ts,0); treeG.add(starLight);
 
     // decorations
     var decos=room.decos||[];
     for(var d=0;d<decos.length;d++){
       var dec=decos[d];
-      var ang=(dec.x||0)*1.35, hh=clamp(dec.y||.4,0,1);
-      var rad=1.18*(1-hh*.62)*ts;
+      var ang=((dec.x||0)/100)*Math.PI*2;
+      var hh=clamp(dec.y||.4,0,1);
+      var wy=(0.78+hh*2.35)*ts;
+      var rad=roomTreeRadius(wy/ts)*ts*1.02;
       var sp=emojiSprite(dec.emoji||'🔴',.34);
-      sp.position.set(Math.sin(ang)*rad, .55+hh*2.3*ts, Math.cos(ang)*rad);
+      sp.position.set(Math.sin(ang)*rad, wy, Math.cos(ang)*rad);
       treeG.add(sp);
     }
 
@@ -7213,7 +7564,7 @@ try{
     var cam=GL.camera, third=!!(State.gl&&State.gl.view==='third');
     if(third){
       var dist=3.4, cy=Math.cos(Room3D.pitch), sy=Math.sin(Room3D.pitch);
-      cam.position.set(p.x-Math.sin(Room3D.yaw)*dist*cy, 1.7+p.y-sy*dist, p.z-Math.cos(Room3D.yaw)*dist*cy);
+      cam.position.set(p.x-Math.sin(Room3D.yaw)*dist*cy, 1.7+p.y*0.35-sy*dist, p.z-Math.cos(Room3D.yaw)*dist*cy);
     } else {
       cam.position.set(p.x,1.62+p.y,p.z);
     }
@@ -7221,7 +7572,7 @@ try{
     if(R.avatar){
       R.avatar.visible=third;
       if(third){
-        R.avatar.position.set(p.x,0,p.z);
+        R.avatar.position.set(p.x,p.y,p.z);
         R.avatar.rotation.y=Room3D.yaw;
         var ud=R.avatar.userData, sw=R.moving?Math.sin(GL.time*9)*.55:0;
         ud.legL.rotation.x=sw; ud.legR.rotation.x=-sw;
@@ -7346,6 +7697,1675 @@ try{
   window.roomStop=function(){ if(GL.mode==='room') GL.stopLoop(); };
   window.roomRebuild=function(){ if(Room3D.room){ R.key=''; openRoomScene(Room3D.room); } };
 
+})();
+
+</script>
+<script>
+/* ================= SNOWTIMES · 3D ЁЛКА · СНЕЖОК · VK МУЗЫКА ================= */
+(function(){
+'use strict';
+function byId(id){ return document.getElementById(id); }
+function pickOne(a){ return a[Math.floor(Math.random()*a.length)]; }
+function safeCall(fn, arg){ try{ if(typeof window[fn]==='function') return window[fn](arg); }catch(e){ console.warn(fn, e); } }
+
+var LEVELS = [50,150,500,1000,1500,2000,2500,5000,7500,10000];
+var TYPES = {
+  ball:    { name:'Игрушка',  icon:'🔴', pts:2,  colored:true },
+  garland: { name:'Гирлянда', icon:'🌟', pts:3 },
+  tinsel:  { name:'Мишура',   icon:'✨', pts:4 },
+  gift:    { name:'Подарок',  icon:'🎁', pts:5 },
+  star:    { name:'Звезда',   icon:'⭐', pts:7 },
+  rare:    { name:'Редкая',   icon:'💎', pts:12, minLevel:2 }
+};
+var ORDER = ['ball','garland','tinsel','gift','star','rare'];
+var COLORS = [0xe63946, 0xffd166, 0x4cc9f0, 0xb5179e, 0x2a9d8f, 0xf77f00, 0xf1faee];
+var REWARDS = [
+  {coins:500,  mand:10,  tickets:1},
+  {coins:600,  mand:15,  tickets:1},
+  {coins:700,  mand:25,  tickets:2},
+  {coins:800,  mand:40,  tickets:2},
+  {coins:900,  mand:60,  tickets:3},
+  {coins:1000, mand:80,  tickets:4},
+  {coins:1200, mand:100, tickets:5},
+  {coins:1500, mand:150, tickets:6},
+  {coins:1800, mand:200, tickets:8},
+  {coins:2500, mand:300, tickets:12}
+];
+
+/* ---------------- прогресс ёлки ---------------- */
+var Store = {
+  read: function(){
+    var d = lsGet('snowtimes_tree3d', null) || {};
+    var decos = Array.isArray(d.decos) ? d.decos : [];
+    var n = 0;
+    decos = decos.filter(function(x){
+      if(!x || !TYPES[x.t] || typeof x.y !== 'number') return false;
+      n++;
+      return true;
+    });
+    decos.forEach(function(x, i){ if(!x.uid) x.uid = 'd' + i + '_' + Math.random().toString(36).slice(2,7); });
+    return { level: Math.max(0, Math.min(10, Number(d.level) || 0)), decos: decos };
+  },
+  write: function(){
+    lsSet('snowtimes_tree3d', { level: S.level, decos: S.decos });
+  }
+};
+
+var S = {
+  built: false, open: false, raf: 0, yaw: 0.35, zoom: 8.2, time: 0, last: 0,
+  mode: 'decorate', auto: false, sel: 'ball',
+  decos: [], level: 0, points: 0, points0: 0,
+  dragging: false, moved: false, px: 0, py: 0,
+  uid: 1, garlandMats: [], starMat: null
+};
+(function initStore(){
+  var d = Store.read();
+  S.decos = d.decos;
+  S.level = d.level;
+  S.points = d.decos.reduce(function(s, x){ return s + (TYPES[x.t] ? TYPES[x.t].pts : 0); }, 0);
+  S.points0 = S.points;
+})();
+
+function levelFor(points){
+  var lv = 0;
+  for(var i=0;i<LEVELS.length;i++){ if(points >= LEVELS[i]) lv = i+1; }
+  return lv;
+}
+function radiusAt(y){
+  var tiers = [[1.30,1.30,0.55],[1.02,1.20,1.35],[0.74,1.10,2.10]];
+  var best = 0.5;
+  for(var i=0;i<tiers.length;i++){
+    var r=tiers[i][0], h=tiers[i][1], b=tiers[i][2];
+    if(y >= b && y <= b + h){
+      var rr = r * (1 - (y - b) / h);
+      if(rr > best) best = rr;
+    }
+  }
+  return Math.max(0.12, best);
+}
+
+/* ---------------- сцена ---------------- */
+var THREE = window.THREE;
+var scene, camera, renderer, treeGroup, decoGroup, tiers = [], snowPts, snowPos, starGroup;
+
+function ensureBuilt(){
+  if(S.built) return true;
+  if(!THREE){ return false; }
+  var canvas = byId('tree3dCanvas');
+  if(!canvas) return false;
+  try{
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: 'default' });
+  }catch(e){ return false; }
+  renderer.setPixelRatio(1);
+  if(THREE.SRGBColorSpace !== undefined) renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = false;
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x081c34);
+  scene.fog = new THREE.Fog(0x081c34, 14, 34);
+  camera = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
+  camera.position.set(0, 2.55, S.zoom);
+  camera.lookAt(0, 1.85, 0);
+
+  scene.add(new THREE.HemisphereLight(0xbfe4ff, 0x102a45, 1.15));
+  var key = new THREE.DirectionalLight(0xffffff, 1.05); key.position.set(5, 9, 6); scene.add(key);
+  var rim = new THREE.DirectionalLight(0x8fd8ff, .55); rim.position.set(-6, 4, -5); scene.add(rim);
+  var warm = new THREE.PointLight(0xffb066, .7, 9, 2); warm.position.set(0, 1.2, 3.2); scene.add(warm);
+
+  // снежная поляна
+  var ground = new THREE.Mesh(
+    new THREE.CircleGeometry(4.4, 32),
+    new THREE.MeshStandardMaterial({ color: 0xe8f4ff, roughness: .95, metalness: 0 })
+  );
+  ground.rotation.x = -Math.PI/2;
+  ground.position.y = -0.01;
+  scene.add(ground);
+
+  // ёлка
+  treeGroup = new THREE.Group();
+  scene.add(treeGroup);
+  var trunk = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.16, 0.24, 0.6, 8),
+    new THREE.MeshStandardMaterial({ color: 0x4a2c18, roughness: .95 })
+  );
+  trunk.position.y = 0.3;
+  treeGroup.add(trunk);
+
+  var greenA = new THREE.MeshStandardMaterial({ color: 0x1b6b43, roughness: .88, metalness: .04 });
+  var greenB = new THREE.MeshStandardMaterial({ color: 0x237a4f, roughness: .88, metalness: .04 });
+  var snowM = new THREE.MeshStandardMaterial({ color: 0xeaf6ff, roughness: .9 });
+  var tierDef = [[1.30,1.30,0.55],[1.02,1.20,1.35],[0.74,1.10,2.10]];
+  tierDef.forEach(function(t, i){
+    var cone = new THREE.Mesh(new THREE.ConeGeometry(t[0], t[1], 26, 1), i%2 ? greenB : greenA);
+    cone.position.y = t[2] + t[1]/2;
+    treeGroup.add(cone);
+    tiers.push(cone);
+    var snowRing = new THREE.Mesh(new THREE.TorusGeometry(t[0]*0.94, 0.028, 5, 26), snowM);
+    snowRing.rotation.x = Math.PI/2;
+    snowRing.position.y = t[2] + 0.055;
+    treeGroup.add(snowRing);
+  });
+
+  // звезда на макушке
+  starGroup = new THREE.Group();
+  starGroup.position.y = 3.28;
+  treeGroup.add(starGroup);
+  S.starMat = new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: .75, roughness: .25, emissive: 0x8a5c00, emissiveIntensity: .55 });
+  var starGeo = makeStarGeo(0.3, 0.07);
+  var st1 = new THREE.Mesh(starGeo, S.starMat);
+  var st2 = new THREE.Mesh(starGeo, S.starMat);
+  st2.rotation.y = Math.PI/2;
+  starGroup.add(st1); starGroup.add(st2);
+  var glow = new THREE.PointLight(0xffd166, .55, 4.5, 2);
+  glow.position.y = 0.05;
+  starGroup.add(glow);
+
+  decoGroup = new THREE.Group();
+  treeGroup.add(decoGroup);
+
+  // снег
+  var count = 220, arr = new Float32Array(count*3);
+  for(var i=0;i<count;i++){
+    arr[i*3] = (Math.random()-0.5)*7;
+    arr[i*3+1] = Math.random()*6;
+    arr[i*3+2] = (Math.random()-0.5)*7;
+  }
+  var sg = new THREE.BufferGeometry();
+  sg.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  snowPos = arr;
+  snowPts = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.045, transparent: true, opacity: .85, depthWrite: false }));
+  scene.add(snowPts);
+
+  bindPointer(canvas);
+  S.built = true;
+  rebuildDecos();
+  updateHud();
+  return true;
+}
+
+function makeStarGeo(size, depth){
+  var shape = new THREE.Shape();
+  var spikes = 5, outer = size, inner = size*0.44;
+  for(var i=0;i<spikes*2;i++){
+    var r = (i%2 === 0) ? outer : inner;
+    var a = Math.PI/2 + i*Math.PI/spikes;
+    var x = Math.cos(a)*r, y = Math.sin(a)*r;
+    if(i===0) shape.moveTo(x,y); else shape.lineTo(x,y);
+  }
+  shape.closePath();
+  var g = new THREE.ExtrudeGeometry(shape, { depth: depth, bevelEnabled: false, curveSegments: 4 });
+  g.translate(0, 0, -depth/2);
+  return g;
+}
+
+var GEO = null, MAT = null;
+function geoms(){
+  if(GEO) return GEO;
+  GEO = {
+    ball: new THREE.SphereGeometry(0.115, 12, 10),
+    cap: new THREE.CylinderGeometry(0.03, 0.03, 0.05, 8),
+    hook: new THREE.TorusGeometry(0.032, 0.008, 5, 10),
+    gem: new THREE.IcosahedronGeometry(0.145, 0),
+    box: new THREE.BoxGeometry(0.3, 0.3, 0.3),
+    ribbon: new THREE.BoxGeometry(0.315, 0.315, 0.045),
+    ribbon2: new THREE.BoxGeometry(0.045, 0.315, 0.315),
+    bow: new THREE.SphereGeometry(0.045, 8, 6),
+    star: makeStarGeo(0.17, 0.05)
+  };
+  MAT = {
+    wire: new THREE.MeshStandardMaterial({ color: 0x2f4457, roughness: .7, metalness: .4 }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xffd166, roughness: .35, metalness: .85, emissive: 0x6b4a00, emissiveIntensity: .35 }),
+    silver: new THREE.MeshStandardMaterial({ color: 0xd9ecff, roughness: .3, metalness: .85, emissive: 0x24405c, emissiveIntensity: .3 }),
+    snow: new THREE.MeshStandardMaterial({ color: 0xf2faff, roughness: .9 })
+  };
+  return GEO;
+}
+function colorMat(c, emissive){
+  geoms();
+  var m = new THREE.MeshStandardMaterial({ color: c, roughness: .32, metalness: .35 });
+  if(emissive){ m.emissive = new THREE.Color(c); m.emissiveIntensity = .18; }
+  return m;
+}
+function colorHex(c){ return COLORS[(c|0) % COLORS.length]; }
+
+function buildDeco(d){
+  geoms();
+  var g = new THREE.Group();
+  g.userData.uid = d.uid;
+  g.userData.type = d.t;
+  var y = Math.max(0.55, Math.min(3.05, d.y));
+  var ang = d.a || 0;
+  var r = radiusAt(y) * 1.02;
+
+  if(d.t === 'gift'){
+    var rGift = Math.max(0.85, Math.min(2.15, d.r || 1.5));
+    g.position.set(Math.sin(ang)*rGift, 0, Math.cos(ang)*rGift);
+    g.rotation.y = ang + ((d.rot || 0));
+    var col = colorHex(d.c);
+    var box = new THREE.Mesh(GEO.box, colorMat(col));
+    box.position.y = 0.15;
+    g.add(box);
+    var rb = new THREE.Mesh(GEO.ribbon, MAT.gold); rb.position.y = 0.15; g.add(rb);
+    var rb2 = new THREE.Mesh(GEO.ribbon2, MAT.gold); rb2.position.y = 0.15; g.add(rb2);
+    var bow = new THREE.Mesh(GEO.bow, MAT.gold); bow.position.y = 0.32; bow.scale.set(1.5,.7,1.5); g.add(bow);
+    return g;
+  }
+
+  if(d.t === 'garland' || d.t === 'tinsel'){
+    var ringR = radiusAt(y) * 1.03;
+    g.position.y = y;
+    if(d.t === 'garland'){
+      var wire = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.011, 4, 40), MAT.wire);
+      wire.rotation.x = Math.PI/2;
+      g.add(wire);
+      var bulbs = [0xff4d4d, 0xffd166, 0x4cc9f0, 0x9b5de5, 0x2a9d8f];
+      for(var i=0;i<12;i++){
+        var a = i/12 * Math.PI*2;
+        var mat = new THREE.MeshStandardMaterial({
+          color: bulbs[i%bulbs.length], emissive: bulbs[i%bulbs.length],
+          emissiveIntensity: .8, roughness: .4
+        });
+        S.garlandMats.push({ m: mat, phase: Math.random()*6.28 });
+        var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), mat);
+        bulb.position.set(Math.sin(a)*ringR, Math.sin(a*3)*0.035, Math.cos(a)*ringR);
+        g.add(bulb);
+      }
+    } else {
+      var tine = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.05, 5, 36), d.c ? colorMat(colorHex(d.c), true) : MAT.gold);
+      tine.rotation.x = Math.PI/2;
+      g.add(tine);
+      var tine2 = new THREE.Mesh(new THREE.TorusGeometry(ringR*0.99, 0.035, 4, 30), MAT.silver);
+      tine2.rotation.x = Math.PI/2;
+      tine2.position.y = -0.05;
+      g.add(tine2);
+    }
+    return g;
+  }
+
+  // подвесные украшения
+  g.position.set(Math.sin(ang)*r, y, Math.cos(ang)*r);
+  g.rotation.y = ang;
+  if(d.t === 'star'){
+    var st = new THREE.Mesh(GEO.star, MAT.gold);
+    g.add(st);
+    var st2 = new THREE.Mesh(GEO.star, MAT.gold);
+    st2.rotation.y = Math.PI/2;
+    g.add(st2);
+  } else if(d.t === 'rare'){
+    var gem = new THREE.Mesh(GEO.gem, new THREE.MeshStandardMaterial({
+      color: colorHex(d.c), metalness: .55, roughness: .15, emissive: colorHex(d.c), emissiveIntensity: .45
+    }));
+    g.add(gem);
+  } else {
+    var ball = new THREE.Mesh(GEO.ball, colorMat(colorHex(d.c), true));
+    g.add(ball);
+    var cap = new THREE.Mesh(GEO.cap, MAT.gold);
+    cap.position.y = 0.145;
+    g.add(cap);
+    var hook = new THREE.Mesh(GEO.hook, MAT.gold);
+    hook.position.y = 0.19; hook.rotation.y = Math.PI/2;
+    g.add(hook);
+  }
+  return g;
+}
+
+function rebuildDecos(){
+  if(!decoGroup) return;
+  while(decoGroup.children.length) decoGroup.remove(decoGroup.children[0]);
+  S.garlandMats = [];
+  S.decos.forEach(function(d){ decoGroup.add(buildDeco(d)); });
+}
+
+/* ---------------- взаимодействие ---------------- */
+var ray;
+function bindPointer(canvas){
+  ray = new THREE.Raycaster();
+  canvas.addEventListener('pointerdown', function(e){
+    if(e.button !== undefined && e.button !== 0) return;
+    S.dragging = true; S.moved = false;
+    S.px = e.clientX; S.py = e.clientY;
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  canvas.addEventListener('pointermove', function(e){
+    if(!S.dragging) return;
+    var dx = e.clientX - S.px;
+    if(Math.abs(dx) > 3) S.moved = true;
+    S.yaw -= dx * 0.008;
+    S.px = e.clientX; S.py = e.clientY;
+  });
+  canvas.addEventListener('pointerup', function(e){
+    if(!S.dragging) return;
+    S.dragging = false;
+    try{ canvas.releasePointerCapture(e.pointerId); }catch(err){}
+    if(!S.moved) pickAt(e);
+  });
+  canvas.addEventListener('pointercancel', function(){ S.dragging = false; });
+  canvas.addEventListener('wheel', function(e){
+    e.preventDefault();
+    S.zoom = Math.max(5.4, Math.min(11, S.zoom + (e.deltaY > 0 ? 0.6 : -0.6)));
+  }, { passive: false });
+}
+
+function ndc(e){
+  var r = renderer.domElement.getBoundingClientRect();
+  return {
+    x: ((e.clientX - r.left) / r.width) * 2 - 1,
+    y: -((e.clientY - r.top) / r.height) * 2 + 1
+  };
+}
+function pickAt(e){
+  if(!ray) return;
+  var v = ndc(e);
+  ray.setFromCamera(v, camera);
+
+  var hits = ray.intersectObjects(decoGroup.children, true);
+  if(hits.length){
+    var obj = hits[0].object;
+    while(obj && !obj.userData.uid) obj = obj.parent;
+    if(obj && obj.userData.uid){ removeDeco(obj.userData.uid); return; }
+  }
+  if(S.mode !== 'decorate') return;
+
+  var tHit = ray.intersectObjects(tiers, false);
+  if(!tHit.length) return;
+  var pt = tHit[0].point.clone();
+  treeGroup.updateMatrixWorld(true);
+  var local = treeGroup.worldToLocal(pt);
+  placeAt(local);
+}
+
+function placeAt(local){
+  var ang = Math.atan2(local.x, local.z);
+  if(S.sel === 'gift'){
+    addDeco({ t:'gift', a: ang, y: 0, r: 1.15 + Math.random()*0.95, rot: (Math.random()-0.5)*1.1, c: Math.floor(Math.random()*COLORS.length) });
+    return;
+  }
+  if(S.sel === 'rare' && S.level < 2){
+    if(typeof toast === 'function') toast('Редкая игрушка откроется со 2 уровня ёлки 💎');
+    return;
+  }
+  var y = Math.max(0.6, Math.min(3.0, local.y));
+  addDeco({ t: S.sel, a: ang, y: y, c: Math.floor(Math.random()*COLORS.length) });
+}
+
+function nextUid(){ return 'd' + (++S.uid) + '_' + Date.now().toString(36).slice(-3); }
+
+function addDeco(d){
+  d.uid = nextUid();
+  S.decos.push(d);
+  if(decoGroup) decoGroup.add(buildDeco(d));
+  var before = S.level;
+  var delta = TYPES[d.t].pts;
+  S.points += delta;
+  Store.write();
+  var lv = levelFor(S.points);
+  if(lv > before){
+    S.level = lv;
+    Store.write();
+    grantLevels(before + 1, lv);
+  } else {
+    S.level = lv;
+    Store.write();
+  }
+  updateHud();
+  if(typeof Sound !== 'undefined' && Sound.click) { try{ Sound.click(); }catch(e){} }
+  updateBanner();
+}
+
+function removeDeco(uid){
+  var i = -1;
+  for(var k=0;k<S.decos.length;k++){ if(S.decos[k].uid === uid){ i = k; break; } }
+  if(i < 0) return;
+  var d = S.decos[i];
+  S.decos.splice(i,1);
+  S.points = Math.max(0, S.points - (TYPES[d.t] ? TYPES[d.t].pts : 0));
+  S.level = Math.min(S.level, levelFor(S.points));
+  Store.write();
+  rebuildDecos();
+  updateHud();
+  updateBanner();
+  if(typeof toast === 'function') toast('Украшение снято');
+}
+
+/* ---------------- уровни и награды ---------------- */
+function grantLevels(from, to){
+  var totalCoins = 0, totalMand = 0, totalTickets = 0, supply = 0;
+  var extras = [];
+  for(var lv=from; lv<=to; lv++){
+    var rew = REWARDS[lv-1] || REWARDS[REWARDS.length-1];
+    var addSupply = lv <= 8 ? 1000 : 1500;
+    supply += addSupply;
+    totalCoins += rew.coins;
+    totalMand += rew.mand;
+    totalTickets += rew.tickets;
+    if(lv >= 2 && Math.random() < 0.85) extras.push(randomExtra(lv));
+  }
+  var coins = supply + totalCoins;
+  try{ if(typeof addCoins === 'function') addCoins(coins); }catch(e){}
+  try{ if(typeof addMandarins === 'function') addMandarins(totalMand); }catch(e){}
+  try{ if(typeof addTickets === 'function') addTickets(totalTickets); }catch(e){}
+  saveAllSafe();
+  showLevelModal(from, to, { supply: supply, coins: totalCoins, mand: totalMand, tickets: totalTickets }, extras);
+}
+
+function randomExtra(lv){
+  var variants = [
+    { k:'coins', v: 300 + lv*150, label: '+' + (300 + lv*150) + ' ❄️' },
+    { k:'mandarins', v: 20 + lv*15, label: '+' + (20 + lv*15) + ' 🍊' }
+  ];
+  if(lv >= 2) variants.push({ k:'deco', label: 'редкая игрушка 🎁' });
+  if(lv >= 3) variants.push({ k:'rareDeco', label: 'редкое украшение 💎' });
+  if(lv >= 4) variants.push({ k:'wallpaper', label: 'обои для дома 🖼️' });
+  if(lv >= 5) variants.push({ k:'wish', label: 'новогоднее желание ✨' });
+  if(lv >= 6) variants.push({ k:'gift', label: 'подарок под ёлку 🎁' });
+  var v = pickOne(variants);
+  try{
+    if(v.k === 'coins' && typeof addCoins === 'function') addCoins(v.v);
+    else if(v.k === 'mandarins' && typeof addMandarins === 'function') addMandarins(v.v);
+    else if(v.k === 'deco' && window.DECO_ITEMS) State.shop.deco.push(pickOne(window.DECO_ITEMS));
+    else if(v.k === 'rareDeco' && window.RARE_DECO_ITEMS) State.shop.rareDeco.push(pickOne(window.RARE_DECO_ITEMS));
+    else if(v.k === 'wallpaper' && window.ROOM_WALLPAPERS){
+      var id = pickOne(window.ROOM_WALLPAPERS).id;
+      if(State.roomWallpapers.indexOf(id) < 0) State.roomWallpapers.push(id);
+      else return { label: 'ещё ' + (100 + lv*40) + ' ❄️' };
+    }
+    else if(v.k === 'wish' && State.shop) State.shop.wishes.push('✨ Новогоднее желание (ёлка, ур.' + lv + ')');
+    else if(v.k === 'gift' && State.wardrobe) State.wardrobe.gifts.push({ e: '🎁', n: 'Подарок с ёлки' });
+    saveAllSafe();
+  }catch(e){ console.warn('extra reward', e); }
+  return v;
+}
+
+function saveAllSafe(){ try{ if(typeof saveAll === 'function') saveAll(); }catch(e){} }
+
+function showLevelModal(from, to, sums, extras){
+  var extraHtml = extras.map(function(x){ return '<div class="lvl-extra">' + x.label + '</div>'; }).join('');
+  var html =
+    '<div style="text-align:center">' +
+      '<div style="font-size:52px;line-height:1">🎉</div>' +
+      '<h3 style="margin:6px 0 2px">' + (to > from ? 'Новые уровни: ' + from + '–' + to : 'Уровень ' + to) + '</h3>' +
+      '<p style="font-size:12px;color:#bcd8f0;margin:0 0 10px">Ёлка стала ещё красивее!</p>' +
+      '<div class="lvl-rewards">' +
+        '<div class="lvl-reward"><b>+' + sums.supply + '</b><span>❄️ в запас</span></div>' +
+        '<div class="lvl-reward"><b>+' + sums.coins + '</b><span>❄️ бонус</span></div>' +
+        '<div class="lvl-reward"><b>+' + sums.mand + '</b><span>🍊 мандарины</span></div>' +
+        '<div class="lvl-reward"><b>+' + sums.tickets + '</b><span>🎟️ билеты</span></div>' +
+      '</div>' + extraHtml +
+    '</div>';
+  if(typeof showModal === 'function'){
+    showModal(html, '<button class="btn btn-sm btn-green" onclick="closeModal()">Забрать</button>');
+  }
+}
+
+/* ---------------- HUD ---------------- */
+function updateHud(){
+  var lvlEl = byId('t3dLevel'), ptEl = byId('t3dPoints'), bar = byId('t3dBar'), bonus = byId('t3dBonus');
+  if(lvlEl) lvlEl.textContent = 'Уровень ' + S.level;
+  var prev = S.level > 0 ? LEVELS[S.level-1] : 0;
+  var next = S.level < 10 ? LEVELS[S.level] : LEVELS[9];
+  if(ptEl) ptEl.textContent = S.points + ' / ' + next;
+  if(bar){
+    var pct = S.level >= 10 ? 100 : Math.max(0, Math.min(100, ((S.points - prev) / Math.max(1, next - prev)) * 100));
+    bar.style.width = pct.toFixed(1) + '%';
+  }
+  if(bonus) bonus.textContent = 'Бонус: ' + S.points + ' ❄️/ч · украшений: ' + S.decos.length;
+  renderPalette();
+}
+function renderPalette(){
+  var host = byId('t3dPalette');
+  if(!host) return;
+  var html = '';
+  ORDER.forEach(function(k){
+    var t = TYPES[k];
+    var locked = t.minLevel && S.level < t.minLevel;
+    var count = S.decos.filter(function(d){ return d.t === k; }).length;
+    html += '<button class="t3dp' + (S.sel === k ? ' on' : '') + (locked ? ' locked' : '') + '" onclick="selectTree3DDeco(\'' + k + '\')">' +
+      '<span class="ic">' + t.icon + '</span>' +
+      '<span class="nm">' + t.name + '</span>' +
+      '<span class="pt">+' + t.pts + ' · ' + count + '</span>' +
+      (locked ? '<span class="lk">с ур.' + t.minLevel + '</span>' : '') +
+      '</button>';
+  });
+  host.innerHTML = html;
+}
+
+/* ---------------- рендер ---------------- */
+function resizeCanvas(){
+  if(!renderer) return;
+  var canvas = renderer.domElement;
+  var w = canvas.clientWidth || window.innerWidth;
+  var h = canvas.clientHeight || window.innerHeight;
+  if(w < 20 || h < 20) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h;
+  camera.updateProjectionMatrix();
+}
+
+function tick(now){
+  if(!S.open){ S.raf = 0; return; }
+  var dt = S.last ? Math.min(0.05, (now - S.last)/1000) : 0.016;
+  S.last = now;
+  S.time += dt;
+  if(S.auto && !S.dragging) S.yaw += dt*0.22;
+  if(treeGroup) treeGroup.rotation.y = S.yaw;
+  if(camera){
+    camera.position.z += (S.zoom - camera.position.z) * Math.min(1, dt*8);
+    camera.lookAt(0, 1.85, 0);
+  }
+  for(var i=0;i<S.garlandMats.length;i++){
+    var gm = S.garlandMats[i];
+    gm.m.emissiveIntensity = 0.55 + 0.45 * Math.sin(S.time*3 + gm.phase);
+  }
+  if(S.starMat) S.starMat.emissiveIntensity = 0.45 + 0.25 * Math.sin(S.time*2.2);
+  if(snowPts){
+    for(var s=0;s<snowPos.length;s+=3){
+      snowPos[s+1] -= dt * (0.28 + ((s/3)%7)*0.03);
+      if(snowPos[s+1] < 0){
+        snowPos[s+1] = 5.6;
+        snowPos[s] = (Math.random()-0.5)*7;
+        snowPos[s+2] = (Math.random()-0.5)*7;
+      }
+    }
+    snowPts.geometry.attributes.position.needsUpdate = true;
+  }
+  renderer.render(scene, camera);
+  S.raf = requestAnimationFrame(tick);
+}
+
+/* ---------------- публичное API ---------------- */
+window.openTree3D = function(){
+  var ov = byId('tree3dOverlay');
+  if(!ov) return;
+  if(!ensureBuilt()){
+    if(typeof toast === 'function') toast('3D недоступно на этом устройстве 😔');
+    return;
+  }
+  var d = Store.read();
+  if(!S.decos.length && d.decos.length){ S.decos = d.decos; rebuildDecos(); }
+  ov.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  S.open = true;
+  S.last = 0;
+  S.auto = (S.mode === 'view');
+  resizeCanvas();
+  updateHud();
+  if(!S.raf) S.raf = requestAnimationFrame(tick);
+  if(typeof Sound !== 'undefined' && Sound.pop){ try{ Sound.pop(); }catch(e){} }
+};
+window.closeTree3D = function(){
+  var ov = byId('tree3dOverlay');
+  if(ov) ov.classList.remove('show');
+  document.body.style.overflow = '';
+  S.open = false;
+  if(S.raf){ cancelAnimationFrame(S.raf); S.raf = 0; }
+  updateBanner();
+};
+window.setTree3DMode = function(mode){
+  S.mode = mode === 'view' ? 'view' : 'decorate';
+  S.auto = (S.mode === 'view');
+  var b1 = byId('t3dModeDeco'), b2 = byId('t3dModeView'), pal = byId('t3dPalette'), hint = byId('t3dHint');
+  if(b1) b1.classList.toggle('on', S.mode === 'decorate');
+  if(b2) b2.classList.toggle('on', S.mode === 'view');
+  if(pal) pal.style.display = S.mode === 'view' ? 'none' : 'flex';
+  if(hint) hint.textContent = S.mode === 'view'
+    ? 'Режим просмотра • крути ёлку пальцем или мышкой'
+    : 'Выбери украшение, тапни по ёлке • тап по украшению — снять';
+};
+window.selectTree3DDeco = function(k){
+  if(!TYPES[k]) return;
+  if(TYPES[k].minLevel && S.level < TYPES[k].minLevel){
+    if(typeof toast === 'function') toast('Редкая игрушка откроется со ' + TYPES[k].minLevel + ' уровня 💎');
+    return;
+  }
+  S.sel = k;
+  renderPalette();
+};
+window.tree3dRotate = function(dir){ S.yaw += (dir || 1) * 0.35; };
+window.tree3dReset = function(){
+  if(!S.decos.length) return;
+  if(!confirm('Снять все украшения с 3D-ёлки?')) return;
+  S.decos = [];
+  S.points = 0;
+  S.level = 0;
+  Store.write();
+  rebuildDecos();
+  updateHud();
+  updateBanner();
+  if(typeof toast === 'function') toast('Ёлка снова пустая 🎄');
+};
+window.Tree3D = {
+  bonus: function(){ return S.points; },
+  count: function(){ return S.decos.length; },
+  level: function(){ return S.level; }
+};
+function updateBanner(){
+  var sub = document.querySelector('.tree3d-banner .tb-txt span');
+  if(sub){
+    sub.textContent = S.decos.length
+      ? 'Уровень ' + S.level + ' · ' + S.decos.length + ' украшений · бонус ' + S.points + ' ❄️/ч'
+      : 'Наряди ёлку со всех сторон и получай уровни';
+  }
+}
+
+/* ================= СНЕЖОК ================= */
+var SB = {
+  KEY_ID: 'snowtimes_sb_id',
+  KEY: 'snowtimes_sb',
+  id: '',
+  data: null,
+  incoming: null,
+  load: function(){
+    this.id = lsGet(this.KEY_ID, '');
+    if(!this.id){
+      this.id = 'st' + Math.random().toString(36).slice(2,6) + Math.random().toString(36).slice(2,5);
+      lsSet(this.KEY_ID, this.id);
+    }
+    this.data = Object.assign({ sent: [], stock: 0, caught: {}, received: [], lastFrom: '', lastFromName: '' }, lsGet(this.KEY, {}));
+    if(!Array.isArray(this.data.sent)) this.data.sent = [];
+    if(!Array.isArray(this.data.received)) this.data.received = [];
+    if(!this.data.caught || typeof this.data.caught !== 'object') this.data.caught = {};
+  },
+  save: function(){ lsSet(this.KEY, this.data); },
+  baseUrl: function(){
+    return location.href.split('?')[0].split('#')[0];
+  },
+  link: function(name, msg, sbid, gift){
+    return this.baseUrl() +
+      '?sbfrom=' + encodeURIComponent(this.id) +
+      '&sbname=' + encodeURIComponent(name || 'Игрок') +
+      '&sbmsg=' + encodeURIComponent(msg || 'Снежок тебе! ❄️') +
+      '&sbid=' + encodeURIComponent(sbid) +
+      (gift ? '&sbgift=' + encodeURIComponent(gift) : '') +
+      '&utm_source=snowtimes&utm_medium=snowball&utm_campaign=throw';
+  }
+};
+
+window.getSnowballId = function(){ return SB.id; };
+
+window.sbReceivedList = function(){ return (SB.data && SB.data.received) ? SB.data.received : []; };
+window.sbReceivedCount = function(){ return window.sbReceivedList().length; };
+
+window.renderSnowballSection = function(){
+  var me = byId('sbMyId'); if(me) me.textContent = SB.id;
+  var nameEl = byId('sbMyName'); if(nameEl) nameEl.textContent = (State.profile.name || 'Игрок');
+  var stock = byId('sbStock');
+  if(stock) stock.textContent = SB.data.stock > 0 ? 'У тебя снежков: ' + SB.data.stock : 'Снежков нет';
+  var cost = byId('sbCost');
+  if(cost) cost.textContent = SB.data.stock > 0 ? 'Готов к броску ❄️' : 'Снежок стоит 1000 ❄️';
+  renderHistory();
+  renderIncomingCard();
+  if(window.sbRefreshBadge) window.sbRefreshBadge();
+};
+
+function renderHistory(){
+  var host = byId('sbHistory');
+  if(!host) return;
+  if(!SB.data.sent.length){ host.innerHTML = '<div class="sb-empty">Пока никого не засыпал ❄️</div>'; return; }
+  var html = '';
+  SB.data.sent.slice().reverse().forEach(function(s, i){
+    html += '<div class="sb-hist">' +
+      '<div class="h-txt"><b>' + (s.name || 'Игрок') + '</b><span>' + (s.msg || '') + (s.gift ? ' · ' + s.gift : '') + '</span></div>' +
+      '<button class="sb-btn" onclick="copySnowballLink(' + (SB.data.sent.length - 1 - i) + ')">Ссылка</button>' +
+    '</div>';
+  });
+  host.innerHTML = html;
+}
+window.copySnowballLink = function(idx){
+  var s = SB.data.sent[idx];
+  if(!s) return;
+  copyText(s.link, 'Ссылка на снежок скопирована');
+};
+function copyText(text, okMsg){
+  var done = function(){ if(typeof toast === 'function') toast(okMsg || 'Скопировано'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }catch(e){}
+}
+window.copySnowballId = function(){
+  copyText(SB.id, 'Твой ID скопирован: ' + SB.id);
+};
+
+window.snowballBuy = function(){
+  if(SB.data.stock > 0){ if(typeof toast === 'function') toast('Снежок уже есть ❄️'); return; }
+  if(State.coins < 1000){ if(typeof toast === 'function') toast('Не хватает снежинок. Нужно 1000 ❄️'); return; }
+  addCoins(-1000);
+  SB.data.stock += 1;
+  SB.save();
+  if(typeof toast === 'function') toast('Снежок куплен! Теперь пиши сообщение ❄️');
+  window.renderSnowballSection();
+};
+
+window.snowballSend = function(){
+  var msgEl = byId('sbMsg'), gEl = byId('sbGift');
+  var msg = ((msgEl && msgEl.value) || '').trim().slice(0, 60) || 'Снежок тебе! ❄️';
+  var gift = '';
+  var giftPrice = 0;
+  var giftName = '';
+  if(gEl && gEl.value){
+    var opt = gEl.options[gEl.selectedIndex];
+    gift = gEl.value;
+    giftPrice = parseInt(opt.getAttribute('data-price') || '0', 10) || 0;
+    giftName = opt.getAttribute('data-name') || gift;
+  }
+  var name = (State.profile.name || 'Игрок').slice(0, 24);
+  var buyCost = 0;
+  if(!SB.data.stock) buyCost = 1000;
+  var total = buyCost + giftPrice;
+  if(State.coins < total){
+    if(typeof toast === 'function') toast('Не хватает ' + (total - State.coins) + ' ❄️');
+    return;
+  }
+  if(buyCost) addCoins(-buyCost);
+  if(giftPrice) addCoins(-giftPrice);
+  if(!SB.data.stock) SB.data.stock = 1;
+  var sbid = 'sb' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var link = SB.link(name, msg, sbid, gift);
+  SB.data.stock = Math.max(0, SB.data.stock - 1);
+  SB.data.sent.push({ to: '', name: name, msg: msg, gift: giftName, sbid: sbid, link: link, ts: Date.now() });
+  SB.save();
+  var res = byId('sbResult');
+  if(res){
+    res.style.display = 'block';
+    res.innerHTML = '<div class="sb-res-t">Снежок готов! 🎯</div>' +
+      '<div class="sb-res-s">' + (gift ? 'Внутри подарок: ' + gift + ' ' + giftName + '. ' : '') +
+      'Отправь ссылку любому другу — снежок сработает один раз.</div>' +
+      '<div class="sb-res-l">' + link + '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px"><button class="sb-btn" onclick="copySnowballLink(' + (SB.data.sent.length - 1) + ')">Скопировать ссылку</button>' +
+      '<button class="sb-btn" onclick="shareSnowball(' + (SB.data.sent.length - 1) + ')">Поделиться</button></div>';
+  }
+  if(msgEl) msgEl.value = '';
+  if(gEl) gEl.selectedIndex = 0;
+  window.renderSnowballSection();
+  updateHUD();
+  if(typeof Sound !== 'undefined' && Sound.pop){ try{ Sound.pop(); }catch(e){} }
+};
+
+window.shareSnowball = function(idx){
+  var s = SB.data.sent[idx];
+  if(!s) return;
+  var text = 'Привет! Тебе снежок от ' + (s.name || 'друга') + ' ❄️ Забирай: ';
+  if(navigator.share){
+    navigator.share({ title: 'SnowTimes', text: text, url: s.link }).catch(function(){});
+  } else {
+    copyText(s.link, 'Ссылка скопирована');
+  }
+};
+
+/* приём снежка: ссылка одноразовая для каждого игрока, отправителю не открывается */
+window.catchIncomingSnowball = function(){
+  var inc = SB.incoming;
+  if(!inc) return;
+  if(inc.from === SB.id){
+    if(typeof toast === 'function') toast('Это твой собственный снежок — его ловит друг 🙂');
+    closeIncoming();
+    return;
+  }
+  if(SB.data.caught[inc.sbid]){
+    if(typeof toast === 'function') toast('Этот снежок уже пойман ❄️');
+    closeIncoming();
+    return;
+  }
+  SB.data.caught[inc.sbid] = Date.now();
+  SB.data.lastFrom = inc.from;
+  SB.data.lastFromName = inc.name || 'Игрок';
+  SB.data.received.push({
+    sbid: inc.sbid, from: inc.from, name: inc.name || 'Игрок',
+    msg: inc.msg || 'Снежок тебе! ❄️', gift: inc.gift || '', ts: Date.now()
+  });
+  if(inc.gift){
+    try{
+      if(State.shop.deco.indexOf(inc.gift) === -1) State.shop.deco.push(inc.gift);
+    }catch(e){}
+  }
+  SB.save();
+  try{ if(typeof addCoins === 'function') addCoins(200); }catch(e){}
+  saveAll();
+  if(typeof renderTree === 'function'){ try{ renderTree(); }catch(e){} }
+  if(typeof toast === 'function') toast('Ты поймал снежок! +200 ❄️' + (inc.gift ? ' и подарок ' + inc.gift : ''), true);
+  closeIncoming();
+  window.renderSnowballSection();
+  if(window.sbRefreshBadge) window.sbRefreshBadge();
+  if(window.sbRenderInbox) window.sbRenderInbox();
+};
+function closeIncoming(){
+  var ov = byId('sbIncoming');
+  if(ov) ov.classList.remove('show');
+  SB.incoming = null;
+}
+window.closeIncomingSnowball = closeIncoming;
+
+function renderIncomingCard(){
+  var host = byId('sbIncomingCard');
+  if(!host) return;
+  var list = window.sbReceivedList();
+  if(!list.length){ host.innerHTML = ''; return; }
+  var last = list[list.length - 1];
+  host.innerHTML = '<div class="sb-note">Последний снежок прилетел от <b>' + last.name + '</b>' +
+    (last.gift ? ' с подарком ' + last.gift : '') + '</div>';
+}
+
+function parseIncoming(){
+  var q = new URLSearchParams(location.search);
+  var from = q.get('sbfrom');
+  if(!from) return;
+  var name = (q.get('sbname') || 'Игрок').slice(0, 24);
+  var msg = (q.get('sbmsg') || 'Снежок тебе! ❄️').slice(0, 60);
+  var sbid = (q.get('sbid') || ('legacy_' + from)).slice(0, 40);
+  var gift = (q.get('sbgift') || '').slice(0, 8);
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
+
+  if(from === SB.id){
+    if(typeof toast === 'function') toast('Это твой снежок — открой его получатель 🙂');
+    return;
+  }
+  if(SB.data.caught[sbid]){
+    if(typeof toast === 'function') toast('Этот снежок уже пойман ❄️');
+    return;
+  }
+  SB.incoming = { from: from, name: name, msg: msg, sbid: sbid, gift: gift };
+  var ov = byId('sbIncoming');
+  if(!ov) return;
+  var fromEl = byId('sbiFrom'), msgEl = byId('sbiMsg'), ball = ov.querySelector('.sbi-ball');
+  if(fromEl) fromEl.textContent = 'от ' + name;
+  if(msgEl) msgEl.textContent = msg + (gift ? ' · подарок ' + gift : '');
+  if(ball) ball.textContent = gift || '❄️';
+  setTimeout(function(){ ov.classList.add('show'); }, 900);
+}
+
+/* ================= VK МУЗЫКА ================= */
+var VKSET = {
+  owner: 822549995,
+  playlist: 22,
+  hostId: 'vk_playlist_822549995_22',
+  loaded: false,
+  enabled: true
+};
+window.vkMusic = VKSET;
+
+function loadVkScript(cb){
+  if(window.VK && window.VK.Widgets){ if(cb) cb(); return; }
+  if(document.getElementById('vkOpenApi')){
+    var wait = setInterval(function(){
+      if(window.VK && window.VK.Widgets){ clearInterval(wait); if(cb) cb(); }
+    }, 200);
+    return;
+  }
+  var s = document.createElement('script');
+  s.id = 'vkOpenApi';
+  s.src = 'https://vk.ru/js/api/openapi.js?170';
+  s.async = true;
+  s.onload = function(){ if(cb) cb(); };
+  document.head.appendChild(s);
+}
+function mountVkMusic(){
+  var host = byId('vkMusicHost');
+  if(!host) return;
+  if(host.dataset.mounted === '1' && document.getElementById(VKSET.hostId)) return;
+  host.innerHTML = '<div id="' + VKSET.hostId + '"></div>';
+  loadVkScript(function(){
+    try{
+      if(!window.VK || !window.VK.Widgets || !window.VK.Widgets.Playlist){
+        host.innerHTML = '<div class="vk-off">Плеер недоступен. Проверь соединение.</div>';
+        return;
+      }
+      window.VK.Widgets.Playlist(VKSET.hostId, VKSET.owner, VKSET.playlist, "", {});
+      host.dataset.mounted = '1';
+    }catch(e){
+      host.innerHTML = '<div class="vk-off">Не удалось загрузить плейлист</div>';
+    }
+  });
+}
+window.toggleVkPanel = function(force){
+  var dock = byId('vkMusicDock'), panel = byId('vkMusicPanel');
+  if(!dock || !panel) return;
+  var open = typeof force === 'boolean' ? force : !dock.classList.contains('open');
+  dock.classList.toggle('open', open);
+  if(open){ mountVkMusic(); panel.classList.add('show'); }
+  else panel.classList.remove('show');
+};
+window.toggleVkMusicSetting = function(){
+  if(!State.settings) State.settings = {};
+  State.vkMusic = !State.vkMusic;
+  lsSet('snowtimes_vk_music', State.vkMusic);
+  applyVkMusicSetting();
+  renderVkSettingsCard();
+};
+
+function applyVkMusicSetting(){
+  var dock = byId('vkMusicDock');
+  if(!dock) return;
+  var on = State.vkMusic !== false;
+  dock.style.display = on ? 'block' : 'none';
+  if(!on) window.toggleVkPanel(false);
+}
+function injectVkSettings(){
+  var sec = byId('sec-settings');
+  if(!sec) return;
+  var old = byId('vkSettingsCard');
+  if(old) old.remove();
+  var card = document.createElement('div');
+  card.id = 'vkSettingsCard';
+  card.className = 'card glass';
+  card.style.marginTop = '12px';
+  sec.appendChild(card);
+  renderVkSettingsCard();
+}
+function renderVkSettingsCard(){
+  var card = byId('vkSettingsCard');
+  if(!card) return;
+  var on = State.vkMusic !== false;
+  card.innerHTML =
+    '<div class="vk-set-row">' +
+      '<div class="vk-set-ico">🎵</div>' +
+      '<div class="vk-set-txt"><b>Своя музыка</b><span>VK-плейлист прямо в игре</span></div>' +
+      '<button class="vk-switch' + (on ? ' on' : '') + '" onclick="toggleVkMusicSetting()"><i></i></button>' +
+    '</div>' +
+    '<div class="vk-set-hint">' + (on
+      ? 'Кнопка 🎵 внизу справа открывает плеер. Плейлист: 822549995 / 22'
+      : 'Плеер скрыт. Включи, чтобы слушать свою музыку.') + '</div>';
+}
+
+/* ================= ИНТЕГРАЦИЯ ================= */
+function extendRoomWalls(){
+  if(!window.ROOM3D_WALLS || !window.ROOM_WALLPAPERS) return;
+  window.ROOM_WALLPAPERS.forEach(function(w){
+    if(!w || !w.id || window.ROOM3D_WALLS[w.id]) return;
+    var hexes = String(w.css || '').match(/#[0-9a-fA-F]{6}/g) || [];
+    var bg = hexes[0] || '#d6f1ff';
+    var line = hexes[1] || hexes[0] || '#a9d8ef';
+    var pat = /repeating-linear/.test(w.css) ? 'stripes' : (/radial-gradient/.test(w.css) ? 'dots' : 'snow');
+    window.ROOM3D_WALLS[w.id] = { bg: bg, line: line, pat: pat };
+  });
+}
+function initMusicFlag(){
+  try{ State.vkMusic = lsGet('snowtimes_vk_music', true) !== false; }catch(e){ State.vkMusic = true; }
+  applyVkMusicSetting();
+}
+function hookSections(){
+  var prev = window.showSection;
+  window.showSection = function(id){
+    if(typeof prev === 'function') prev.apply(this, arguments);
+    try{
+      if(id === 'snowball') window.renderSnowballSection();
+      if(id === 'tree') updateBanner();
+    }catch(e){ console.warn('section hook', e); }
+  };
+}
+function hookHarvest(){
+  var prev = window.getTreePowerPerHour;
+  if(typeof prev === 'function'){
+    window.getTreePowerPerHour = function(){
+      var base = prev.apply(this, arguments) || 0;
+      try{ return base + S.points * 0.5; }catch(e){ return base; }
+    };
+  }
+}
+
+function start(){
+  SB.load();
+  extendRoomWalls();
+  hookSections();
+  hookHarvest();
+  updateHud();
+  updateBanner();
+  window.renderSnowballSection();
+  parseIncoming();
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();
+
+window.addEventListener('resize', function(){ if(S.open) resizeCanvas(); });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && S.open){ window.closeTree3D(); }
+});
+})();
+
+</script>
+<script>
+/* ================= SNOWTIMES · МИНИ-ПЛЕЕР ================= */
+(function(){
+'use strict';
+function byId(id){ return document.getElementById(id); }
+
+var TRACKS = [
+  { name: 'Зимний джаз',     url: 'https://region-ru2.tunio.ai/jaz.aac' },
+  { name: 'Снежный поп',     url: 'https://region-ru2.tunio.ai/pop.aac' },
+  { name: 'Праздничный фанк',url: 'https://region-ru2.tunio.ai/funk.aac' },
+  { name: 'Ледяной EDM',     url: 'https://region-ru2.tunio.ai/edm.aac' },
+  { name: 'Диско-огонёк',    url: 'https://region-ru2.tunio.ai/hop.aac' }
+];
+window.MP_TRACKS = TRACKS;
+
+var MP = {
+  audio: null, idx: 0, shuffle: false, playing: false, shown: false, listOpen: false,
+  build: function(){
+    if(byId('mpPlayer')) return;
+    var bar = document.createElement('div');
+    bar.id = 'mpPlayer';
+    bar.className = 'mp-player';
+    bar.innerHTML =
+      '<button class="mp-btn" id="mpShuffle" onclick="mpToggleShuffle()" title="Перемешать">🔀</button>' +
+      '<button class="mp-btn" id="mpListBtn" onclick="mpTogglePlaylist()" title="Плейлист">☰</button>' +
+      '<div class="mp-title" id="mpTitle">—</div>' +
+      '<button class="mp-btn" id="mpPlayBtn" onclick="mpToggle()" title="Играть / пауза">▶</button>' +
+      '<button class="mp-btn" onclick="mpNext()" title="Следующий трек">⏭</button>' +
+      '<button class="mp-close" onclick="mpClose()" title="Закрыть">✕</button>';
+    document.body.appendChild(bar);
+
+    var panel = document.createElement('div');
+    panel.id = 'mpList';
+    panel.className = 'mp-list';
+    panel.innerHTML = '<div class="mp-list-head">🎵 Плейлист</div><div id="mpItems"></div>';
+    document.body.appendChild(panel);
+    this.renderList();
+  },
+  renderList: function(){
+    var host = byId('mpItems');
+    if(!host) return;
+    host.innerHTML = TRACKS.map(function(t, i){
+      return '<div class="mp-item' + (i === MP.idx ? ' on' : '') + '" onclick="mpPlay(' + i + ')">' +
+        '<span class="mp-n">' + (i + 1) + '</span>' +
+        '<span class="mp-nm">' + t.name + '</span>' +
+        '<span class="mp-play">' + (i === MP.idx && MP.playing ? '▶' : '') + '</span>' +
+      '</div>';
+    }).join('');
+  },
+  sync: function(){
+    var title = byId('mpTitle');
+    if(title) title.textContent = TRACKS[this.idx] ? TRACKS[this.idx].name : '—';
+    var playBtn = byId('mpPlayBtn');
+    if(playBtn) playBtn.textContent = this.playing ? '⏸' : '▶';
+    var sh = byId('mpShuffle');
+    if(sh) sh.classList.toggle('on', this.shuffle);
+    var lb = byId('mpListBtn');
+    if(lb) lb.classList.toggle('on', this.listOpen);
+    this.renderList();
+  },
+  show: function(){
+    this.build();
+    var bar = byId('mpPlayer');
+    if(bar) bar.classList.add('show');
+    this.shown = true;
+    this.sync();
+  },
+  hide: function(){
+    var bar = byId('mpPlayer');
+    if(bar) bar.classList.remove('show');
+    var panel = byId('mpList');
+    if(panel) panel.classList.remove('show');
+    this.shown = false;
+    this.listOpen = false;
+  },
+  stopAudio: function(){
+    if(this.audio){
+      try{ this.audio.pause(); }catch(e){}
+      this.audio.onended = null;
+      this.audio.onerror = null;
+      this.audio.src = '';
+      this.audio = null;
+    }
+    this.playing = false;
+  },
+  playIndex: function(i){
+    if(!TRACKS.length) return;
+    this.idx = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    this.stopAudio();
+    var t = TRACKS[this.idx];
+    try{
+      var a = new Audio(t.url);
+      a.crossOrigin = 'anonymous';
+      a.volume = 0.45;
+      a.onended = function(){ MP.next(); };
+      a.onerror = function(){ MP.playing = false; MP.sync(); };
+      this.audio = a;
+      var p = a.play();
+      if(p && p.catch) p.catch(function(){ MP.playing = false; MP.sync(); });
+      this.playing = true;
+    }catch(e){ this.playing = false; }
+    try{
+      if(typeof Music !== 'undefined'){
+        Music.enabled = true;
+        Music.stream = this.streamOf(this.idx);
+        Music.save();
+      }
+    }catch(e){}
+    this.show();
+    this.sync();
+  },
+  streamOf: function(i){
+    var map = ['jazz','pop','funk','edm','disco'];
+    return map[i] || 'jazz';
+  },
+  indexOfStream: function(s){
+    var map = { jazz:0, pop:1, funk:2, edm:3, disco:4 };
+    return map[s] === undefined ? 0 : map[s];
+  },
+  toggle: function(){
+    if(!this.audio){ this.playIndex(this.idx); return; }
+    if(this.playing){
+      try{ this.audio.pause(); }catch(e){}
+      this.playing = false;
+    } else {
+      var p = this.audio.play();
+      if(p && p.catch) p.catch(function(){});
+      this.playing = true;
+    }
+    this.sync();
+  },
+  next: function(){
+    if(this.shuffle && TRACKS.length > 1){
+      var n = this.idx;
+      while(n === this.idx) n = Math.floor(Math.random() * TRACKS.length);
+      this.playIndex(n);
+    } else {
+      this.playIndex(this.idx + 1);
+    }
+  },
+  prev: function(){ this.playIndex(this.idx - 1); },
+  close: function(){
+    this.stopAudio();
+    this.hide();
+    try{
+      if(typeof Music !== 'undefined'){
+        Music.enabled = false;
+        Music.save();
+      }
+    }catch(e){}
+    if(typeof renderSettingsTab === 'function' && byId('sec-settings') && byId('sec-settings').classList.contains('active')) renderSettingsTab();
+  }
+};
+
+window.mpPlay = function(i){ MP.playIndex(i); };
+window.mpToggle = function(){ MP.toggle(); };
+window.mpNext = function(){ MP.next(); };
+window.mpPrev = function(){ MP.prev(); };
+window.mpClose = function(){ MP.close(); };
+window.mpToggleShuffle = function(){
+  MP.shuffle = !MP.shuffle;
+  MP.sync();
+  if(typeof toast === 'function') toast(MP.shuffle ? '🔀 Перемешать включено' : '🔀 Перемешать выключено');
+};
+window.mpTogglePlaylist = function(){
+  MP.build();
+  MP.listOpen = !MP.listOpen;
+  var panel = byId('mpList');
+  if(panel) panel.classList.toggle('show', MP.listOpen);
+  MP.sync();
+};
+
+function hookSettings(){
+  var prevToggle = window.toggleMusic;
+  window.toggleMusic = function(){
+    if(MP.playing){ MP.close(); }
+    else { MP.playIndex(MP.idx); MP.show(); }
+    if(typeof toast === 'function') toast(MP.playing ? '🎵 Музыка включена' : '🔇 Музыка выключена');
+    if(typeof renderSettingsTab === 'function') renderSettingsTab();
+  };
+  var prevStream = window.setMusicStream;
+  window.setMusicStream = function(s){
+    MP.playIndex(MP.indexOfStream(s));
+    if(typeof renderSettingsTab === 'function') renderSettingsTab();
+  };
+  void prevToggle; void prevStream;
+}
+
+function start(){
+  MP.build();
+  try{
+    if(typeof Music !== 'undefined' && Music.enabled){
+      MP.idx = MP.indexOfStream(Music.stream);
+      MP.show();
+      MP.sync();
+    }
+  }catch(e){}
+  hookSettings();
+  setInterval(function(){
+    if(!MP.shown) return;
+    var bar = byId('mpPlayer');
+    if(bar && !bar.classList.contains('show')) MP.shown = false;
+  }, 1000);
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();
+})();
+
+</script>
+<script>
+/* ===== СНЕЖКИ: бейдж, меню, профиль ===== */
+(function(){
+'use strict';
+function byId(id){ return document.getElementById(id); }
+
+var GIFTS = [
+  { name: 'Без подарка', emoji: '', price: 0 },
+  { name: 'Печенье', emoji: '🍪', price: 85 },
+  { name: 'Мишка', emoji: '🧸', price: 95 },
+  { name: 'Свеча', emoji: '🕯️', price: 90 },
+  { name: 'Подарок', emoji: '🎁', price: 105 },
+  { name: 'Колокольчик', emoji: '🔔', price: 110 },
+  { name: 'Снеговик', emoji: '⛄', price: 150 },
+  { name: 'Звезда', emoji: '⭐', price: 190 }
+];
+
+var CSS = '\n/* ===== СНЕЖКИ: ИНБОКС ===== */\n' +
+  '#sbInbox{position:fixed;top:calc(62px + var(--ad-top-h,0px));left:8px;z-index:310;width:min(430px,calc(100vw - 16px));max-height:64vh;display:none;flex-direction:column;background:rgba(10,26,46,.98);border:1px solid rgba(143,216,255,.35);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.6);overflow:hidden}\n' +
+  '#sbInbox.show{display:flex}\n' +
+  '.sbi-head{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px;font-weight:900;color:#eaf6ff;border-bottom:1px solid rgba(255,255,255,.12)}\n' +
+  '.sbi-head .sbi-count{color:#8fd8ff}\n' +
+  '.sbi-head button{margin-left:auto;background:none;border:none;color:#9fc0dd;font-size:15px;cursor:pointer}\n' +
+  '.sbi-search{padding:8px 10px}\n' +
+  '.sbi-search input{width:100%;padding:9px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#eaf6ff;font-size:12px;outline:none}\n' +
+  '.sbi-list{overflow:auto;padding:0 8px 10px}\n' +
+  '.sbi-item{padding:9px 10px;border-radius:12px;margin-top:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}\n' +
+  '.sbi-item .n{font-size:12px;font-weight:800;color:#fff;display:flex;gap:6px;align-items:center}\n' +
+  '.sbi-item .id{font-size:10px;color:#8fb0cf;margin-top:2px}\n' +
+  '.sbi-item .m{font-size:12px;color:#dff0ff;margin-top:5px;line-height:1.35}\n' +
+  '.sbi-item .g{font-size:12px;color:#ffd166;margin-top:4px}\n' +
+  '.sbi-empty{padding:16px;text-align:center;font-size:12px;color:#9fc0dd}\n' +
+  '.sb-rec-row{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:8px}\n' +
+  '.sb-rec-row .nm{font-size:13px;font-weight:800;color:#fff}\n' +
+  '.sb-rec-row .sid{font-size:10px;color:#8fb0cf}\n' +
+  '.sb-rec-row .ms{font-size:12px;color:#dff0ff;margin-top:3px}\n' +
+  '.sb-rec-row .gf{font-size:12px;color:#ffd166;margin-top:3px}\n';
+
+function addCss(){
+  var st = document.createElement('style');
+  st.textContent = CSS;
+  document.head.appendChild(st);
+}
+
+function addChip(){
+  var hud = byId('hud');
+  if(!hud || byId('hudSnowChip')) return;
+  var chip = document.createElement('span');
+  chip.className = 'hud-chip';
+  chip.id = 'hudSnowChip';
+  chip.style.cursor = 'pointer';
+  chip.title = 'Снежки от друзей';
+  chip.innerHTML = '<span class="material-icons-round mi">ac_unit</span><span class="num" id="hudSnowCount">0</span>';
+  chip.addEventListener('click', function(e){ e.stopPropagation(); window.toggleSbInbox(); });
+  hud.insertBefore(chip, hud.firstChild);
+}
+
+function addInbox(){
+  if(byId('sbInbox')) return;
+  var box = document.createElement('div');
+  box.id = 'sbInbox';
+  box.innerHTML =
+    '<div class="sbi-head"><span>❄️ Снежки от друзей</span><span class="sbi-count" id="sbiTotal">0</span>' +
+    '<button onclick="toggleSbInbox(false)">✕</button></div>' +
+    '<div class="sbi-search"><input id="sbiSearch" placeholder="Поиск по имени, ID или сообщению" autocomplete="off"></div>' +
+    '<div class="sbi-list" id="sbiList"></div>';
+  document.body.appendChild(box);
+  var inp = byId('sbiSearch');
+  if(inp) inp.addEventListener('input', function(){ window.sbRenderInbox(); });
+}
+
+window.sbRefreshBadge = function(){
+  var n = window.sbReceivedCount ? window.sbReceivedCount() : 0;
+  var el = byId('hudSnowCount');
+  if(el) el.textContent = n;
+  var t = byId('sbiTotal');
+  if(t) t.textContent = n ? '· ' + n : '';
+};
+
+window.sbRenderInbox = function(){
+  var host = byId('sbiList');
+  if(!host) return;
+  var q = ((byId('sbiSearch') || {}).value || '').trim().toLowerCase();
+  var all = (window.sbReceivedList ? window.sbReceivedList() : []).slice().reverse();
+  var list = q ? all.filter(function(it){
+    return ((it.name || '') + ' ' + (it.from || '') + ' ' + (it.msg || '')).toLowerCase().indexOf(q) !== -1;
+  }) : all;
+  if(!list.length){
+    host.innerHTML = '<div class="sbi-empty">' + (all.length ? 'Ничего не найдено' : 'Пока никто не кидал снежок ❄️') + '</div>';
+    return;
+  }
+  host.innerHTML = list.map(function(it){
+    var d = new Date(it.ts || Date.now());
+    var ds = d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' });
+    return '<div class="sbi-item">' +
+      '<div class="n">' + (it.name || 'Игрок') + '<span style="margin-left:auto;font-size:10px;color:#8fb0cf;font-weight:600">' + ds + '</span></div>' +
+      '<div class="id">ID: ' + (it.from || '—') + '</div>' +
+      '<div class="m">' + (it.msg || '') + '</div>' +
+      (it.gift ? '<div class="g">🎁 ' + it.gift + '</div>' : '') +
+    '</div>';
+  }).join('');
+};
+
+window.toggleSbInbox = function(force){
+  var box = byId('sbInbox');
+  if(!box) return;
+  var open = typeof force === 'boolean' ? force : !box.classList.contains('show');
+  if(open){ window.sbRenderInbox(); window.sbRefreshBadge(); }
+  box.classList.toggle('show', open);
+};
+
+function addProfileTab(){
+  var bar = byId('profileTabsBar');
+  if(!bar || document.querySelector('[data-ptab="snow"]')) return;
+  var btn = document.createElement('button');
+  btn.className = 'profile-tab-btn';
+  btn.setAttribute('data-ptab', 'snow');
+  btn.textContent = '❄️ Снежки';
+  btn.addEventListener('click', function(){ window.switchProfileTab('snow'); });
+  bar.appendChild(btn);
+  var panes = document.querySelectorAll('#sec-profile .profile-tab-content');
+  var pane = document.createElement('div');
+  pane.className = 'profile-tab-content';
+  pane.id = 'ptab-snow';
+  if(panes.length) panes[panes.length - 1].parentNode.appendChild(pane);
+}
+
+window.renderSnowTab = function(){
+  var el = byId('ptab-snow');
+  if(!el) return;
+  var list = (window.sbReceivedList ? window.sbReceivedList() : []).slice().reverse();
+  var head = '<h4 style="font-size:14px;margin-bottom:10px;color:#8fd8ff">Получено снежков: ' + list.length + '</h4>';
+  if(!list.length){ el.innerHTML = head + '<div style="font-size:12px;color:#9fc0dd;padding:14px;text-align:center">Снежков пока нет</div>'; return; }
+  el.innerHTML = head + list.map(function(it){
+    var d = new Date(it.ts || Date.now());
+    var ds = d.toLocaleDateString('ru-RU');
+    return '<div class="sb-rec-row"><div style="flex:1;min-width:0">' +
+      '<div class="nm">' + (it.name || 'Игрок') + ' <span style="font-size:10px;color:#8fb0cf;font-weight:600">' + ds + '</span></div>' +
+      '<div class="sid">ID: ' + (it.from || '—') + '</div>' +
+      '<div class="ms">' + (it.msg || '') + '</div>' +
+      (it.gift ? '<div class="gf">🎁 ' + it.gift + '</div>' : '') +
+    '</div></div>';
+  }).join('');
+};
+
+function fillGifts(){
+  var sel = byId('sbGift');
+  if(!sel || sel.dataset.filled === '1') return;
+  sel.dataset.filled = '1';
+  sel.innerHTML = '';
+  GIFTS.forEach(function(g){
+    var o = document.createElement('option');
+    o.value = g.emoji;
+    o.setAttribute('data-price', String(g.price));
+    o.setAttribute('data-name', g.name);
+    o.textContent = g.price ? g.name + ' — ' + g.price + ' ❄️' : g.name;
+    sel.appendChild(o);
+  });
+}
+
+function hookTabs(){
+  var prev = window.switchProfileTab;
+  if(typeof prev !== 'function') return;
+  window.switchProfileTab = function(tab){
+    var r = prev.apply(this, arguments);
+    if(tab === 'snow') window.renderSnowTab();
+    return r;
+  };
+  var prevRender = window.renderProfileTabs;
+  if(typeof prevRender === 'function'){
+    window.renderProfileTabs = function(){
+      var r = prevRender.apply(this, arguments);
+      window.renderSnowTab();
+      return r;
+    };
+  }
+}
+
+function start(){
+  addCss();
+  addChip();
+  addInbox();
+  addProfileTab();
+  fillGifts();
+  hookTabs();
+  window.sbRefreshBadge();
+  window.sbRenderInbox();
+  window.renderSnowTab();
+  if(typeof window.renderSnowballSection === 'function') window.renderSnowballSection();
+  document.addEventListener('click', function(e){
+    var box = byId('sbInbox');
+    if(!box || !box.classList.contains('show')) return;
+    if(box.contains(e.target) || (byId('hudSnowChip') && byId('hudSnowChip').contains(e.target))) return;
+    box.classList.remove('show');
+  });
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();
+})();
+
+</script>
+<script>
+/* ===== ГОРОД, ПРОФИЛЬ, МУЗЫКА (v3) ===== */
+(function(){
+'use strict';
+function byId(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+/* --- 1. убираем двойную музыку: старый плеер больше не запускает звук --- */
+function killLegacyMusic(){
+  try{
+    var stop = function(){
+      try{ if(Music && Music._audioEl){ Music._audioEl.pause(); Music._audioEl.onended = null; Music._audioEl.src = ''; Music._audioEl = null; } }catch(e){}
+    };
+    Music.start = function(){ stop(); };
+    Music.stop = stop;
+    Music.toggle = function(){ this.enabled = !this.enabled; this.save(); stop(); return this.enabled; };
+    Music.setStream = function(s){ this.stream = s; this.save(); stop(); };
+    stop();
+  }catch(e){}
+  var first = function(){
+    try{
+      if(Music && Music.enabled && typeof window.mpToggle === 'function'){
+        var btn = byId('mpPlayBtn');
+        if(btn && btn.textContent === '▶') window.mpToggle();
+      }
+    }catch(e){}
+    document.removeEventListener('click', first, true);
+    document.removeEventListener('touchstart', first, true);
+  };
+  document.addEventListener('click', first, true);
+  document.addEventListener('touchstart', first, true);
+}
+
+/* --- 2. своё название города --- */
+window.renameCity = function(){
+  var cur = (window.State && State.cityName) || 'Снежинск';
+  var v = prompt('Как назвать твой город?', cur);
+  if(v === null) return;
+  v = v.trim().replace(/\s+/g, ' ').slice(0, 24);
+  if(!v){ if(typeof toast === 'function') toast('Название не может быть пустым'); return; }
+  State.cityName = v;
+  try{ saveAll(); }catch(e){}
+  document.querySelectorAll('.c3d-chip, .town-chip').forEach(function(el){
+    if(/🏙️/.test(el.textContent)){
+      el.innerHTML = '🏙️ <b>' + esc(v) + '</b> ✏️';
+    }
+  });
+  if(typeof toast === 'function') toast('🏙️ Город теперь называется «' + v + '»', true);
+};
+
+document.addEventListener('click', function(e){
+  var chip = e.target.closest && e.target.closest('.c3d-chip, .town-chip');
+  if(!chip) return;
+  if(!/🏙️/.test(chip.textContent)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  window.renameCity();
+}, true);
+
+/* --- 3. ссылка на профиль с utm --- */
+window.shareProfile = function(){
+  var p = (window.State && State.profile) || {};
+  var id = window.getSnowballId ? window.getSnowballId() : '';
+  var base = location.href.split('?')[0].split('#')[0];
+  var url = base +
+    '?pf=1' +
+    '&pfid=' + encodeURIComponent(id) +
+    '&pfname=' + encodeURIComponent(p.name || 'Игрок') +
+    '&pfnick=' + encodeURIComponent(p.nick || '@user') +
+    '&pfdesc=' + encodeURIComponent(p.desc || '') +
+    '&pfquote=' + encodeURIComponent(p.quote || '') +
+    '&utm_source=snowtimes&utm_medium=profile&utm_campaign=share';
+  var text = 'Мой профиль в SnowTimes ❄️ ' + (p.name || 'Игрок') + ' ' + (p.nick || '');
+  if(navigator.share){
+    navigator.share({ title: 'SnowTimes', text: text, url: url }).catch(function(){});
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(url).then(function(){ toast('📤 Ссылка на профиль скопирована'); }, function(){ toast(url); });
+  } else { toast(url); }
+};
+
+/* --- 4. карточка профиля по ссылке --- */
+function showProfileLanding(){
+  var q = new URLSearchParams(location.search);
+  if(q.get('pf') !== '1') return;
+  var name = (q.get('pfname') || 'Игрок').slice(0, 24);
+  var nick = (q.get('pfnick') || '@user').slice(0, 24);
+  var desc = (q.get('pfdesc') || '').slice(0, 120);
+  var quote = (q.get('pfquote') || '').slice(0, 120);
+  var id = (q.get('pfid') || '').slice(0, 40);
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
+
+  var ov = document.createElement('div');
+  ov.id = 'pfLanding';
+  ov.innerHTML =
+    '<div class="pfl-box">' +
+      '<div class="pfl-ava">❄️</div>' +
+      '<div class="pfl-name">' + esc(name) + '</div>' +
+      '<div class="pfl-nick">' + esc(nick) + '</div>' +
+      (desc ? '<div class="pfl-desc">' + esc(desc) + '</div>' : '') +
+      (quote ? '<div class="pfl-quote">' + esc(quote) + '</div>' : '') +
+      '<div class="pfl-id">ID: ' + esc(id || '—') + '</div>' +
+      '<button class="btn btn-gold btn-block" id="pflSnow">❄️ Отправить снежок</button>' +
+      '<button class="btn btn-sm btn-block" id="pflClose" style="margin-top:8px">Открыть SnowTimes</button>' +
+    '</div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click', function(e){ if(e.target === ov) ov.remove(); });
+  byId('pflClose').onclick = function(){ ov.remove(); };
+  byId('pflSnow').onclick = function(){
+    ov.remove();
+    try{ showSection('snowball'); }catch(e){}
+    var msg = byId('sbMsg');
+    if(msg && !msg.value) msg.value = 'Снежок для ' + name + '! ❄️';
+    var sec = byId('sec-snowball');
+    if(sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+}
+
+function addCss(){
+  var st = document.createElement('style');
+  st.textContent =
+    '\n#pfLanding{position:fixed;inset:0;z-index:700;background:rgba(3,10,22,.86);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px)}' +
+    '.pfl-box{width:100%;max-width:380px;padding:22px;border-radius:22px;text-align:center;background:linear-gradient(160deg,rgba(24,52,90,.98),rgba(12,26,46,.99));border:1px solid rgba(143,216,255,.4);box-shadow:0 20px 60px rgba(0,0,0,.6)}' +
+    '.pfl-ava{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:radial-gradient(circle at 40% 30%,rgba(143,216,255,.45),rgba(30,70,120,.6));border:2px solid rgba(143,216,255,.6)}' +
+    '.pfl-name{font-size:22px;font-weight:900;color:#fff}' +
+    '.pfl-nick{font-size:13px;color:#8fd8ff;font-weight:700;margin-top:2px}' +
+    '.pfl-desc{font-size:13px;color:#dff0ff;margin-top:10px;line-height:1.4}' +
+    '.pfl-quote{font-size:12px;color:#ffd166;margin-top:8px;font-style:italic;line-height:1.4}' +
+    '.pfl-id{font-size:11px;color:#8fb0cf;margin:12px 0 16px}' +
+    '.btn-block{width:100%}\n';
+  document.head.appendChild(st);
+}
+
+function start(){
+  addCss();
+  killLegacyMusic();
+  showProfileLanding();
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();
+})();
+
+</script>
+<script>
+/* ===== VK ПЛЕЙЛИСТ (вариант A) ===== */
+(function(){
+'use strict';
+function byId(id){ return document.getElementById(id); }
+
+var OWNER = 822549995, PLAYLIST = 22;
+
+function addCss(){
+  if(byId('vkPlCss')) return;
+  var st = document.createElement('style');
+  st.id = 'vkPlCss';
+  st.textContent =
+    '\n#vkPlOv{position:fixed;inset:0;z-index:760;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(3,10,22,.88);backdrop-filter:blur(6px)}' +
+    '#vkPlOv.show{display:flex}' +
+    '.vkpl-box{width:100%;max-width:520px;height:min(78vh,640px);display:flex;flex-direction:column;background:rgba(12,28,50,.99);border:1px solid rgba(143,216,255,.35);border-radius:18px;overflow:hidden}' +
+    '.vkpl-head{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px;font-weight:800;color:#eaf6ff;border-bottom:1px solid rgba(255,255,255,.12)}' +
+    '.vkpl-head button{margin-left:auto;background:rgba(255,255,255,.1);border:none;color:#fff;border-radius:9px;padding:5px 10px;font-size:12px;cursor:pointer}' +
+    '.vkpl-body{flex:1;background:#fff}' +
+    '.vkpl-body iframe{width:100%;height:100%;border:0;display:block}' +
+    '.vkpl-foot{padding:8px 12px;font-size:11px;color:#9fc0dd;border-top:1px solid rgba(255,255,255,.1)}' +
+    '.vkpl-foot a{color:#8fd8ff}' +
+    '\n';
+  document.head.appendChild(st);
+}
+
+function ensureOverlay(){
+  if(byId('vkPlOv')) return;
+  var ov = document.createElement('div');
+  ov.id = 'vkPlOv';
+  ov.innerHTML =
+    '<div class="vkpl-box">' +
+      '<div class="vkpl-head">🎵 Плейлист «SnowTimes» в VK<button id="vkPlClose">Закрыть</button></div>' +
+      '<div class="vkpl-body"><iframe id="vkPlFrame" allow="autoplay; encrypted-media" loading="lazy"></iframe></div>' +
+      '<div class="vkpl-foot">Если плеер не появился — <a href="https://vk.ru/music/playlist/822549995_22" target="_blank" rel="noopener">открыть плейлист в VK</a>.</div>' +
+    '</div>';
+  document.body.appendChild(ov);
+  byId('vkPlClose').onclick = function(){ ov.classList.remove('show'); };
+  ov.addEventListener('click', function(e){ if(e.target === ov) ov.classList.remove('show'); });
+}
+
+window.openVkPlaylist = function(){
+  ensureOverlay();
+  var ov = byId('vkPlOv'), fr = byId('vkPlFrame');
+  if(!ov || !fr) return;
+  if(!fr.src){
+    fr.src = 'https://vk.ru/widget_playlist.php?oid=' + OWNER + '&id=' + PLAYLIST + '&hash=&mode=0';
+  }
+  ov.classList.add('show');
+};
+
+function addButton(){
+  var list = byId('mpList');
+  if(!list || byId('vkPlBtn')) return;
+  var btn = document.createElement('button');
+  btn.id = 'vkPlBtn';
+  btn.textContent = '🎵 Слушать плейлист VK';
+  btn.style.cssText = 'display:block;width:calc(100% - 12px);margin:8px 6px 2px;padding:10px;border-radius:12px;border:1px solid rgba(143,216,255,.4);background:rgba(143,216,255,.18);color:#eaf6ff;font-size:12px;font-weight:800;cursor:pointer';
+  btn.onclick = function(e){ e.stopPropagation(); window.openVkPlaylist(); };
+  list.appendChild(btn);
+}
+
+function start(){
+  addCss();
+  ensureOverlay();
+  var prev = window.mpTogglePlaylist;
+  if(typeof prev === 'function'){
+    window.mpTogglePlaylist = function(){
+      var r = prev.apply(this, arguments);
+      addButton();
+      return r;
+    };
+  }
+  var mo = setInterval(function(){
+    if(byId('mpList')){ addButton(); clearInterval(mo); }
+  }, 800);
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();
 })();
 
 </script>
