@@ -990,13 +990,462 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
 .mp-item .mp-nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-item .mp-play{font-size:11px;color:#8fd8ff}
 </style>
+<style id="liquid-glass-lite">
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body{background-attachment:scroll}
+.glass{background:linear-gradient(165deg,rgba(255,255,255,.15),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.16)}
+#hud{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 26px rgba(0,0,0,.16)}
+.hud-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+#navbar{background:linear-gradient(180deg,rgba(18,40,72,.94),rgba(10,26,48,.96));border-top:1px solid rgba(255,255,255,.2);box-shadow:0 -8px 26px rgba(0,0,0,.24)}
+@media (min-width:900px){#navbar{background:linear-gradient(180deg,rgba(18,40,72,.94),rgba(10,26,48,.96));border:1px solid rgba(255,255,255,.24);box-shadow:0 10px 30px rgba(0,0,0,.28)}}
+.nav-btn.active{background:linear-gradient(135deg,rgba(143,216,255,.4),rgba(74,163,224,.24));border-left:1px solid rgba(255,255,255,.2);border-right:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 14px rgba(143,216,255,.22)}
+.btn{background:linear-gradient(135deg,rgba(143,216,255,.32),rgba(74,163,224,.16));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 6px 16px rgba(0,0,0,.16)}
+.btn:hover{background:linear-gradient(135deg,rgba(143,216,255,.48),rgba(74,163,224,.3))}
+.btn-red{background:linear-gradient(135deg,rgba(230,57,70,.5),rgba(180,30,45,.3));border-color:rgba(255,130,140,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 16px rgba(180,30,45,.18)}
+.btn-green{background:linear-gradient(135deg,rgba(42,157,92,.55),rgba(28,112,66,.34));border-color:rgba(120,220,160,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 16px rgba(42,157,92,.16)}
+.btn-gold{background:linear-gradient(135deg,rgba(255,209,102,.5),rgba(214,164,55,.24));border-color:rgba(255,224,150,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(255,190,80,.16)}
+.card,.street-tile,.street-stat,.neigh-card,.fair-item,.quest-card,.gift-box,.room-tab,.shop-tab,.theme-swatch,.snow-option,.font-choice,.recipe-choice,.layout-choice,.salad-panel{background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.card:hover,.street-tile:hover,.recipe-choice:hover{background:linear-gradient(165deg,rgba(143,216,255,.22),rgba(255,255,255,.05))}
+.settings-tabs-bar,.settings-content{background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.settings-tab-btn.active,.profile-tab-btn.active{background:linear-gradient(135deg,rgba(143,216,255,.34),rgba(74,163,224,.2));border-color:rgba(143,216,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.profile-dropdown,.prizes-content,.sbi-card,.advent-mega-card,.modal{background:linear-gradient(170deg,rgba(16,36,66,.97),rgba(8,20,40,.98));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 44px rgba(0,0,0,.3)}
+.t3d-hud{background:linear-gradient(165deg,rgba(8,22,42,.86),rgba(5,14,28,.9));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 30px rgba(0,0,0,.3)}
+.c3d-chip,.r3d-who,.r3d-btn,.c3d-stick{background:rgba(7,20,40,.78);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.c3d-enter{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px rgba(255,190,80,.3)}
+.countdown{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.countdown.style-glow{background:linear-gradient(135deg,rgba(143,216,255,.26),rgba(74,163,224,.14));border-color:rgba(143,216,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 18px rgba(143,216,255,.28)}
+.toast{background:linear-gradient(135deg,rgba(143,216,255,.32),rgba(74,163,224,.2));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,0,0,.2)}
+.splash-title .word1,.splash-title .word2,.logo h1{text-shadow:0 2px 18px rgba(143,216,255,.25)}
+.sp-card{background:linear-gradient(170deg,rgba(14,30,52,.98),rgba(7,16,32,.99));border:1px solid rgba(143,216,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.3)}
+#mpPlayer,.mp-list{background:linear-gradient(170deg,rgba(10,26,46,.97),rgba(6,16,32,.98));border:1px solid rgba(143,216,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.3)}
+.garland{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.06));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.daily-box{background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+</style>
+<style id="liquid-glass-redesign">
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html{background:var(--bg-1)}
+body{background-attachment:fixed!important;background-size:cover!important;background-repeat:no-repeat!important;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 48% at 10% 2%,rgba(255,255,255,.16),transparent 62%),radial-gradient(52% 42% at 92% 10%,rgba(143,216,255,.18),transparent 64%),radial-gradient(70% 42% at 50% 108%,rgba(0,8,24,.42),transparent 70%)}
+#app{max-width:1120px;padding:14px 16px 144px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.09) 34%,rgba(255,255,255,.04) 62%,rgba(143,216,255,.13) 100%);border:1px solid rgba(255,255,255,.34);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 42px rgba(0,6,20,.28)}
+#hud{border-radius:24px;padding:9px 12px;gap:7px;margin-bottom:16px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 45%,rgba(143,216,255,.14));border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.52),0 16px 36px rgba(0,6,20,.3)}
+.hud-chip{border-radius:999px;padding:7px 12px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.34)}
+.hud-avatar{width:38px;height:38px;border:2px solid rgba(255,255,255,.82);box-shadow:0 0 0 4px rgba(255,255,255,.13)}
+.logo{margin:10px 0 18px}
+.logo h1{font-size:clamp(34px,7.5vw,64px);letter-spacing:0;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 4px 0 rgba(3,16,36,.32),0 16px 36px rgba(76,170,233,.5)}
+.logo p{display:inline-block;margin-top:10px;padding:7px 18px;border-radius:999px;font-size:13px;font-weight:600;color:#f2fbff;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.34)}
+.garland{border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.advent-banner{border-radius:28px;padding:18px;background:linear-gradient(135deg,rgba(255,214,120,.3),rgba(255,255,255,.11) 45%,rgba(143,216,255,.14));border-color:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 34px rgba(0,6,20,.22)}
+.advent-banner:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 22px 42px rgba(0,6,20,.3)}
+.advent-banner-ico{font-size:38px}
+.advent-banner-txt b{font-size:17px}
+.advent-banner-txt span{font-size:12px}
+.advent-banner-badge{padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#ffe7a3,#ffb13d);color:#3a2200;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 18px rgba(255,170,50,.32)}
+.daily-box{max-width:600px!important;padding:28px 22px!important;border-radius:32px}
+.daily-box .flame{font-size:64px}
+.daily-box .daily-title{font-size:20px;margin-top:10px}
+.daily-box .daily-sub{font-size:13px}
+.daily-reward{border-radius:999px;padding:11px 26px;background:linear-gradient(180deg,rgba(255,226,150,.5),rgba(255,170,60,.24));border-color:rgba(255,232,170,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(255,170,60,.2)}
+.daily-reward.ready{animation:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px rgba(255,170,60,.28),0 0 0 4px rgba(255,209,102,.14)}
+.daily-btn{border-radius:999px;min-height:54px;font-size:16px;padding:14px 32px}
+.section-head{padding:14px 18px;margin-bottom:18px;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.21),rgba(255,255,255,.06) 55%,rgba(143,216,255,.11));border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.46),0 14px 30px rgba(0,6,20,.22)}
+.section-head h2{font-size:clamp(20px,4vw,28px);letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,20,48,.35)}
+.section-head h2 .mi{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(143,216,255,.15));border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);font-size:24px}
+.btn{border-radius:999px;padding:12px 22px;background:linear-gradient(180deg,rgba(255,255,255,.27),rgba(255,255,255,.085));border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.56),0 10px 22px rgba(0,6,20,.24);text-shadow:0 1px 2px rgba(0,10,30,.35);transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+.btn:hover{transform:translateY(-2px) scale(1.02);background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.13));border-color:rgba(255,255,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 28px rgba(0,6,20,.28)}
+.btn:active{transform:scale(.97)}
+.btn-sm{padding:9px 16px;font-size:13px}
+.btn-gold{background:linear-gradient(180deg,#ffeaa9,#ffc257 55%,#ffa235);color:#3a2100;border-color:rgba(255,255,255,.72);text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 12px 26px rgba(255,160,40,.34)}
+.btn-gold:hover{background:linear-gradient(180deg,#fff1be,#ffcc6a 55%,#ffb04a)}
+.btn-red{background:linear-gradient(180deg,rgba(255,146,156,.62),rgba(200,42,60,.5));border-color:rgba(255,188,194,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 22px rgba(180,30,45,.22)}
+.btn-green{background:linear-gradient(180deg,rgba(126,226,168,.62),rgba(36,132,82,.52));border-color:rgba(190,246,216,.58);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 22px rgba(42,157,92,.2)}
+.grid-card{gap:14px;grid-template-columns:repeat(auto-fill,minmax(152px,1fr))}
+.card{padding:18px 14px;border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(143,216,255,.11));border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 14px 30px rgba(0,6,20,.2);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-5px) scale(1.015);border-color:rgba(255,255,255,.58);box-shadow:inset 0 1px 0 rgba(255,255,255,.56),0 20px 40px rgba(0,6,20,.3)}
+.card .big{font-size:40px}
+.card .big .mi{font-size:44px}
+.card .title{font-size:15px;font-weight:800;margin-top:8px}
+.card .desc{font-size:12px;margin-top:4px}
+.street-tile,.street-stat,.neigh-card,.fair-item,.quest-card,.gift-box,.theme-swatch,.snow-option,.font-choice,.recipe-choice,.layout-choice,.salad-panel,.wp-swatch,.fd-item,.dp-item,.sb-card{border-radius:20px}
+.street-tile,.street-stat,.neigh-card,.fair-item,.quest-card,.gift-box,.salad-panel,.sb-card{background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.street-stat{padding:12px 14px}
+.settings-tabs-bar,.profile-tabs-bar,.shop-tabs,.room-tabs{padding:6px;gap:6px;border-radius:20px;background:rgba(6,18,40,.28);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.shop-tabs,.room-tabs{margin-bottom:14px}
+.shop-tab,.room-tab,.profile-tab-btn,.settings-tab-btn{border:1px solid transparent;border-radius:14px;background:transparent;color:#d9efff}
+.settings-tab-btn.active,.profile-tab-btn.active,.shop-tab.active,.room-tab.active{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(188,232,255,.8));color:#08233e;border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(100,190,255,.3)}
+.settings-content{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 60%,rgba(143,216,255,.09));border:1px solid rgba(255,255,255,.3);border-radius:26px;padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 14px 30px rgba(0,6,20,.2)}
+.input,.textarea,.form-row input,.form-row textarea,.form-row select{border-radius:16px;background:rgba(4,16,38,.45);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.input:focus,.textarea:focus,.form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:rgba(255,255,255,.72);box-shadow:0 0 0 3px rgba(143,216,255,.2)}
+#navbar{left:10px!important;right:10px!important;transform:none!important;bottom:calc(10px + var(--safe-bottom) + var(--ad-bottom-h))!important;max-width:none!important;width:auto!important;padding:8px!important;border-radius:28px!important;border:1px solid rgba(255,255,255,.36)!important;background:linear-gradient(180deg,rgba(28,60,104,.96),rgba(7,21,46,.98))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.46),0 18px 44px rgba(0,6,20,.44)!important}
+@media (min-width:700px){#navbar{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(620px,calc(100% - 32px))!important}}
+.nav-btn{border-radius:20px;padding:8px 4px;gap:3px;color:#d7edff;transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav-btn .label{font-size:10px;font-weight:800;letter-spacing:.1px}
+.nav-btn.active{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(186,231,255,.8))!important;color:#08233e!important;border:1px solid rgba(255,255,255,.96)!important;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(120,200,255,.42)!important}
+.nav-btn.active .mi,.nav-btn.active .label{color:#08233e!important;text-shadow:none!important}
+.nav-btn.active .mi{transform:scale(1.12)}
+#mpPlayer{bottom:calc(var(--nav-h,56px) + 28px + var(--ad-bottom-h,0px))!important;border-radius:22px!important;background:linear-gradient(170deg,rgba(16,40,74,.94),rgba(6,18,38,.96))!important;border:1px solid rgba(255,255,255,.3)!important}
+.mp-list{bottom:calc(var(--nav-h,56px) + 82px + var(--ad-bottom-h,0px))!important;border-radius:22px!important}
+#vkMusicDock{bottom:calc(var(--nav-h,56px) + 30px + var(--ad-bottom-h,0px))!important}
+.game-fullscreen{bottom:calc(var(--nav-h) + var(--safe-bottom) + var(--ad-bottom-h) + 24px)!important}
+.clock-face{background:radial-gradient(circle at 38% 27%,rgba(255,255,255,.36),rgba(143,216,255,.15) 34%,rgba(6,24,54,.84) 74%);border:1px solid rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -18px 34px rgba(0,8,24,.42),0 24px 48px rgba(0,6,20,.42)}
+.countdown{border-radius:999px;padding:11px 22px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px rgba(0,6,20,.22);font-size:clamp(14px,3.2vw,17px)}
+.countdown.style-glow{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(143,216,255,.12));border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(0,6,20,.22);animation:none}
+.profile-dropdown,.prizes-content,.sbi-card,.advent-mega-card,.modal,.sp-card{background:linear-gradient(155deg,rgba(24,56,100,.95),rgba(7,20,42,.97))!important;border:1px solid rgba(255,255,255,.34)!important;border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 24px 60px rgba(0,6,20,.46)!important}
+.profile-dropdown .dd-item{border-radius:14px}
+.profile-dropdown .dd-item:hover{background:rgba(255,255,255,.14)}
+.t3d-hud,.c3d-chip,.r3d-who,.r3d-btn,.c3d-stick{background:rgba(7,22,46,.8)!important;border:1px solid rgba(255,255,255,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.t3d-title,.t3d-mode,.t3d-hint,.c3d-close,.sheet-x,.c3d-fwd,.c3d-jump,.t3d-tools button,.t3d-palette{border-radius:18px!important}
+.t3d-palette{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.3)!important}
+.c3d-sheet-card{background:linear-gradient(165deg,rgba(24,56,100,.98),rgba(7,20,42,.99))!important;border-top:1px solid rgba(255,255,255,.34)!important;border-radius:28px 28px 0 0!important}
+.toast{border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.46);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 30px rgba(0,6,20,.3);color:#fff}
+.toast.gold{background:linear-gradient(180deg,#ffeaa9,#ffc257);color:#3a2100;border-color:#fff2c9}
+#splash{background:radial-gradient(90% 70% at 50% 0%,#1d4f84 0%,#0a2347 46%,#04101f 100%)}
+.splash-title .word1,.splash-title .word2{font-family:'Segoe UI',system-ui,sans-serif;font-style:normal;letter-spacing:0}
+.splash-title .word1{background:linear-gradient(180deg,#fff,#c6ebff 58%,#7bc4f0);-webkit-background-clip:text;background-clip:text}
+.splash-title .word2{background:linear-gradient(180deg,#e9f8ff,#8fd8ff 55%,#4aa3e0);-webkit-background-clip:text;background-clip:text;padding-left:0}
+.splash-dots span{box-shadow:0 0 16px rgba(143,216,255,.55)}
+.footer{border-top-color:rgba(255,255,255,.18)}
+footer{margin-top:34px;padding:22px 12px;border-top:1px solid rgba(255,255,255,.18);color:#b9d5ec}
+.btn:focus-visible,.nav-btn:focus-visible,.shop-tab:focus-visible,.settings-tab-btn:focus-visible,.profile-tab-btn:focus-visible,.room-tab:focus-visible,.card:focus-visible,.street-tile:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:560px){#app{padding:10px 12px 136px}.glass{border-radius:24px}.section-head{border-radius:22px;padding:12px 14px}.section-head h2 .mi{width:36px;height:36px;border-radius:12px;font-size:21px}.daily-box{padding:22px 14px!important}.card{padding:15px 10px;border-radius:22px}.grid-card{gap:10px;grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.card .big{font-size:34px}.card .title{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style id="snowtimes-features">
+.tg-emj{transition:none!important}
+.tg-emj-wrap.tg-ready .tg-emj-src{display:none!important}
+.tg-emj.tg-loaded{animation:tgEmjPop .2s ease-out both}
+@keyframes tgEmjPop{from{transform:scale(.82);opacity:.45}to{transform:scale(1);opacity:1}}
+#hud{padding:5px 8px!important;gap:4px!important;margin-bottom:12px!important;border-radius:20px!important}
+.hud-chip{padding:4px 8px!important;gap:3px!important;font-size:11px!important;border-radius:999px!important}
+.hud-chip .mi{font-size:14px!important}
+.hud-chip .mi[style]{font-size:12px!important}
+#ticketTimer{font-size:9px!important}
+.hud-avatar{width:30px!important;height:30px!important}
+@media (max-width:520px){#hud{padding:4px 6px!important;gap:3px!important}.hud-chip{padding:3px 6px!important;font-size:10px!important}.hud-chip .mi{font-size:13px!important}.hud-avatar{width:28px!important;height:28px!important}}
+#splash{justify-content:flex-start;padding:22px 16px 16px;background:radial-gradient(110% 82% at 50% 0%,#2a6ba8 0%,#0d2d59 40%,#06152d 76%,#030b18 100%)}
+.splash-aurora{position:absolute;left:-30%;right:-30%;top:-45%;height:96%;z-index:0;pointer-events:none;background:conic-gradient(from 180deg at 50% 50%,transparent 0deg,rgba(143,216,255,.22) 55deg,transparent 125deg,rgba(255,209,102,.16) 190deg,transparent 260deg,rgba(143,216,255,.18) 320deg,transparent 360deg);animation:splashAurora 16s linear infinite}
+@keyframes splashAurora{to{transform:rotate(360deg)}}
+.splash-lights{position:absolute;left:10px;right:10px;top:12px;height:34px;z-index:3;display:flex;justify-content:center;gap:clamp(10px,4vw,28px);pointer-events:none}
+.splash-lights::before{content:'';position:absolute;left:4%;right:4%;top:5px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);border-radius:2px}
+.splash-lights span{width:11px;height:11px;border-radius:50%;background:#ffd166;color:#ffd166;box-shadow:0 0 12px currentColor;animation:splashBulb 1.2s ease-in-out infinite;margin-top:0}
+.splash-lights span:nth-child(4n+1){background:#8fd8ff;color:#8fd8ff}
+.splash-lights span:nth-child(4n+2){background:#ffd166;color:#ffd166;animation-delay:.2s}
+.splash-lights span:nth-child(4n+3){background:#ff7f9d;color:#ff7f9d;animation-delay:.4s}
+.splash-lights span:nth-child(4n+4){background:#7ee2a8;color:#7ee2a8;animation-delay:.6s}
+@keyframes splashBulb{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+.splash-flakes{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.splash-flakes i{position:absolute;top:-6%;left:var(--x,10%);font-style:normal;font-size:var(--s,22px);opacity:0;animation:splashFall var(--d,5s) linear infinite;animation-delay:var(--t,0s)}
+.splash-flakes i:nth-child(1){--x:6%;--s:18px;--d:5.2s;--t:-.2s}
+.splash-flakes i:nth-child(2){--x:18%;--s:26px;--d:6.1s;--t:-2.2s}
+.splash-flakes i:nth-child(3){--x:31%;--s:16px;--d:4.6s;--t:-1.1s}
+.splash-flakes i:nth-child(4){--x:44%;--s:22px;--d:5.8s;--t:-3.4s}
+.splash-flakes i:nth-child(5){--x:59%;--s:18px;--d:4.9s;--t:-.7s}
+.splash-flakes i:nth-child(6){--x:72%;--s:28px;--d:6.4s;--t:-2.7s}
+.splash-flakes i:nth-child(7){--x:85%;--s:20px;--d:5.1s;--t:-4.1s}
+.splash-flakes i:nth-child(8){--x:94%;--s:24px;--d:5.6s;--t:-1.8s}
+@keyframes splashFall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}12%{opacity:.95}100%{opacity:.75;transform:translate3d(28px,108vh,0) rotate(220deg)}}
+.splash-scene{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:660px;margin:auto 0;padding-top:26px;text-align:center}
+.splash-ornaments{position:absolute;left:0;right:0;top:40px;height:190px;z-index:1;pointer-events:none}
+.splash-ornaments .so{position:absolute;font-size:clamp(26px,6vw,42px);line-height:1;animation:splashFloat 2.8s ease-in-out infinite}
+.splash-ornaments .so1{left:7%;top:36px}
+.splash-ornaments .so2{right:8%;top:18px;animation-delay:.6s}
+.splash-ornaments .so3{left:17%;top:132px;animation-delay:1.1s}
+.splash-ornaments .so4{right:16%;top:122px;animation-delay:.3s}
+@keyframes splashFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(7deg)}}
+.splash-tree{position:relative;z-index:2;display:grid;place-items:center;width:clamp(86px,22vh,134px);height:clamp(86px,22vh,134px);font-size:clamp(86px,22vh,134px);line-height:1;margin:0 auto 4px;animation:splashTree 2.4s ease-in-out infinite}
+.splash-tree::before{content:'';position:absolute;inset:4%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.36),rgba(143,216,255,.14) 46%,transparent 72%);animation:splashGlow 2.4s ease-in-out infinite}
+@keyframes splashTree{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}50%{transform:translateY(-10px) rotate(2deg) scale(1.04)}}
+@keyframes splashGlow{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+.splash-title{position:relative;z-index:2;animation:splashTitleIn .8s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes splashTitleIn{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+.splash-title .word1{font-size:clamp(42px,11vh,86px);letter-spacing:1px;line-height:.95}
+.splash-title .word2{font-size:clamp(36px,9.5vh,76px);letter-spacing:2px;margin-top:-4px;padding-left:0;line-height:.95}
+.splash-sub{position:relative;z-index:2;margin-top:12px;padding:7px 18px;border-radius:999px;font-size:clamp(11px,2.6vw,14px);font-weight:700;color:#eef9ff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.34);animation:splashTitleIn .8s ease .15s both}
+.splash-dots{margin-top:20px}
+.splash-dots span{width:12px;height:12px}
+.splash-progress{width:min(250px,64vw);height:6px;margin-top:16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);overflow:hidden;position:relative}
+.splash-progress span{position:absolute;top:0;bottom:0;left:0;width:42%;border-radius:inherit;background:linear-gradient(90deg,#8fd8ff,#fff,#ffd166);animation:splashBar 1.45s ease-in-out infinite}
+@keyframes splashBar{0%{transform:translateX(-120%)}100%{transform:translateX(280%)}}
+.splash-gifts{position:relative;z-index:2;display:flex;gap:20px;align-items:flex-end;margin-top:10px;font-size:clamp(28px,7vw,44px);line-height:1}
+.splash-gifts span{animation:splashGift 1.5s ease-in-out infinite}
+.splash-gifts span:nth-child(2){animation-delay:.22s}
+.splash-gifts span:nth-child(3){animation-delay:.44s}
+@keyframes splashGift{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+.splash-footer{position:relative;z-index:2;margin-top:14px;font-size:10px;color:#a9c9e6}
+.daily-box{max-width:640px!important}
+.daily-collect{margin-top:16px;padding:14px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.daily-collect-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.daily-collect-name{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:#fff}
+.daily-collect-name .mi{font-size:19px;color:#8fd8ff}
+.daily-cycle-badge{font-size:10px;font-weight:800;color:#dff3ff;padding:4px 9px;border-radius:999px;background:rgba(143,216,255,.16);border:1px solid rgba(143,216,255,.32)}
+.daily-cycle-badge.mand{color:#ffe9c8;background:rgba(255,179,71,.16);border-color:rgba(255,179,71,.38)}
+.daily-cycle{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:12px}
+.daily-cycle span{min-height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 1px;border-radius:10px;font-size:9px;font-weight:700;line-height:1;color:#bcd8f0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:center}
+.daily-cycle span b{font-size:11px;font-weight:900;color:#fff;line-height:1}
+.daily-cycle span.cur{background:linear-gradient(180deg,rgba(255,227,150,.42),rgba(255,170,60,.2));border-color:rgba(255,230,170,.85);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 0 2px rgba(255,209,102,.12)}
+.daily-cycle.mand span.cur{background:linear-gradient(180deg,rgba(255,190,110,.45),rgba(255,120,40,.22));border-color:rgba(255,200,130,.85)}
+.daily-cycle span.done{opacity:.68;background:rgba(42,157,92,.22);border-color:rgba(126,226,168,.5)}
+.daily-sep{height:1px;margin:16px 0 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent)}
+.daily-reward.mandarin{background:linear-gradient(180deg,rgba(255,205,130,.5),rgba(255,120,40,.24));border-color:rgba(255,214,160,.72);color:#fff3dd;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(255,140,50,.2)}
+.daily-reward.mandarin.ready{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px rgba(255,140,50,.26),0 0 0 4px rgba(255,179,71,.12)}
+.daily-collect .daily-btn{width:100%;margin-top:8px}
+.daily-collect .daily-reward{margin-top:2px}
+.pack-overlay{position:fixed;inset:0;z-index:9600;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 50% 46%,rgba(20,52,96,.52),rgba(3,10,24,.8));animation:packOverlayIn .25s ease both,packOverlayOut .5s ease 2.95s forwards}
+@keyframes packOverlayIn{from{opacity:0}to{opacity:1}}
+@keyframes packOverlayOut{to{opacity:0}}
+.pack-stage{position:relative;width:min(400px,92vw);height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:packStageOut .5s ease 2.95s forwards}
+@keyframes packStageOut{to{opacity:0;transform:scale(1.06)}}
+.pack-glow{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.3),rgba(143,216,255,.12) 48%,transparent 72%);animation:packGlow 2.6s ease-in-out infinite}
+@keyframes packGlow{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+.pack-label{position:relative;z-index:3;font-size:16px;font-weight:900;color:#fff;text-align:center;text-shadow:0 2px 12px rgba(0,10,30,.7);margin-bottom:2px}
+.pack-items{position:relative;width:100%;height:132px;z-index:2;pointer-events:none}
+.pack-item{position:absolute;left:50%;top:52%;font-size:30px;line-height:1;opacity:0;transform:translate(-50%,-50%);animation:packItemFly 1.12s cubic-bezier(.25,.8,.35,1) both;animation-delay:calc(var(--i) * .07s + .12s)}
+@keyframes packItemFly{0%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - 150px)) rotate(var(--rot)) scale(.3)}20%{opacity:1}58%{opacity:1;transform:translate(calc(-50% + var(--dx) * .28),calc(-50% - 82px)) rotate(calc(var(--rot) * .5)) scale(1.08)}100%{opacity:0;transform:translate(-50%,10px) rotate(0deg) scale(.32)}}
+.pack-box{position:relative;z-index:4;width:164px;height:124px;margin-top:-10px;animation:packBoxIn .4s cubic-bezier(.2,.9,.3,1.25) both,packBoxBounce .55s ease 1.18s,packFlyUp .95s cubic-bezier(.45,-.15,.3,1) 2.08s forwards}
+@keyframes packBoxIn{from{opacity:0;transform:translateY(34px) scale(.74)}to{opacity:1;transform:none}}
+@keyframes packBoxBounce{0%,100%{transform:scale(1)}35%{transform:scale(1.09,.91)}70%{transform:scale(.93,1.07)}}
+@keyframes packFlyUp{0%{transform:translateY(0) scale(1);opacity:1}25%{transform:translateY(12px) scale(.94)}100%{transform:translateY(-86vh) scale(.5) rotate(10deg);opacity:0}}
+.pack-box-body{position:absolute;left:0;right:0;bottom:0;height:96px;border-radius:10px 10px 18px 18px;border:2px solid rgba(255,255,255,.58);box-shadow:inset 0 2px 0 rgba(255,255,255,.52),inset 0 -10px 18px rgba(0,30,70,.25),0 16px 30px rgba(0,0,0,.34);display:grid;place-items:center}
+.pack-box.snow .pack-box-body{background:linear-gradient(145deg,#b9e9ff,#4d9fe0 55%,#2368ae)}
+.pack-box.mandarin .pack-box-body{background:linear-gradient(145deg,#ffb45a,#ff7a22 55%,#c84310)}
+.pack-mark{font-size:42px;line-height:1}
+.pack-lid{position:absolute;left:-8px;right:-8px;top:0;height:36px;border-radius:11px;border:2px solid rgba(255,255,255,.66);box-shadow:inset 0 2px 0 rgba(255,255,255,.66),0 7px 14px rgba(0,0,0,.24);transform-origin:50% 100%;animation:packLidOpen 1.3s ease both;z-index:2}
+.pack-box.snow .pack-lid{background:linear-gradient(180deg,#e0f6ff,#6cb9ec)}
+.pack-box.mandarin .pack-lid{background:linear-gradient(180deg,#ffe0b0,#f39a45)}
+@keyframes packLidOpen{0%,100%{transform:translateY(0) rotate(0)}28%,72%{transform:translateY(-18px) rotate(-7deg)}}
+.pack-ribbon-v{position:absolute;left:50%;top:2px;bottom:2px;width:18px;margin-left:-9px;border-radius:4px;background:linear-gradient(180deg,#fff6cf,#ffd166);transform-origin:50% 0;animation:packRibbonV .32s ease 1.1s both;z-index:3}
+@keyframes packRibbonV{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pack-ribbon-h{position:absolute;left:2px;right:2px;top:56px;height:18px;border-radius:4px;background:linear-gradient(90deg,#fff6cf,#ffd166);transform-origin:0 50%;animation:packRibbonH .32s ease 1.22s both;z-index:3}
+@keyframes packRibbonH{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pack-bow{position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-size:30px;line-height:1;z-index:5;opacity:0;animation:packBow .32s cubic-bezier(.2,.9,.3,1.4) 1.2s both}
+@keyframes packBow{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.pack-amount{position:relative;z-index:4;margin-top:14px;padding:8px 22px;border-radius:999px;font-size:20px;font-weight:900;color:#fff;background:rgba(8,26,52,.72);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 24px rgba(0,6,20,.3);opacity:0;animation:packAmount .45s cubic-bezier(.2,.9,.3,1.3) 1.45s both}
+@keyframes packAmount{from{opacity:0;transform:translateY(14px) scale(.7)}to{opacity:1;transform:none}}
+@media (min-width:900px){
+  #sec-menu.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,336px);column-gap:22px;row-gap:0;align-items:start}
+  #sec-menu > .logo{grid-column:1/-1;grid-row:1}
+  #sec-menu > #garland{grid-column:1/-1;grid-row:2}
+  #sec-menu > .garland-hint{grid-column:1/-1;grid-row:3}
+  #sec-menu > #nyGiftBanner{grid-column:1/-1;grid-row:4}
+  #sec-menu > #adventBanner{grid-column:1;grid-row:5;margin-bottom:12px}
+  #sec-menu > .daily-box{grid-column:1;grid-row:6;max-width:none!important;margin-bottom:12px}
+  #sec-menu > #dailyQuestsBox{grid-column:1;grid-row:7;margin-top:0!important;margin-bottom:0}
+  #sec-menu > .clock-wrap{grid-column:2;grid-row:5/span 3;align-self:start;position:sticky;top:92px;margin-top:0;padding:20px 16px 18px;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 55%,rgba(143,216,255,.1));border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.46),0 18px 42px rgba(0,6,20,.26)}
+  #sec-menu > .clock-wrap .clock-face{width:212px;height:212px}
+  #sec-menu > .clock-wrap .countdown{font-size:13px;padding:9px 14px;white-space:normal;text-align:center;line-height:1.35}
+  #sec-menu > #menuDisclaimer{grid-column:1/-1;grid-row:8;margin-top:18px!important}
+}
+.fishing-card{position:relative;overflow:hidden}
+.fishing-card .soon-badge{position:absolute;top:10px;right:10px;z-index:3;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.3px;color:#3a2200;background:linear-gradient(180deg,#ffe7a3,#ffb13d);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 14px rgba(255,160,40,.26)}
+.fishing-card .big .mi{color:#8fd8ff}
+.fishing-inner{padding:14px!important;overflow:hidden}
+.fishing-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-shrink:0}
+.fishing-head .fh-title{font-size:16px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px}
+.fishing-head .fh-title .mi{font-size:22px;color:#8fd8ff}
+.fishing-head .fh-sub{display:block;font-size:11px;color:#a9cbe8;margin-top:2px;font-weight:600}
+.fishing-soon-badge{padding:5px 12px;border-radius:999px;font-size:11px;font-weight:900;color:#3a2200;background:linear-gradient(180deg,#ffe7a3,#ffb13d);border:1px solid rgba(255,255,255,.7);white-space:nowrap;flex-shrink:0}
+.fishing-stage{position:relative;flex:1;min-height:260px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.28);background:#09203d;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.fishing-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fishing-caption{position:absolute;left:12px;right:12px;bottom:10px;z-index:3;padding:7px 12px;border-radius:999px;background:rgba(5,18,38,.76);border:1px solid rgba(255,255,255,.22);color:#e6f6ff;font-size:11px;font-weight:700;text-align:center;pointer-events:none}
+.fishing-svg .fish-swim{animation:fishSwim linear infinite}
+.fishing-svg .fish1{animation-duration:12s;animation-delay:-2s}
+.fishing-svg .fish2{animation-duration:15s;animation-delay:-8s}
+.fishing-svg .fish3{animation-duration:10.5s;animation-delay:-5s}
+.fishing-svg .fish4{animation-duration:17s;animation-delay:-11s}
+.fishing-svg .fish5{animation-duration:13.5s;animation-delay:-6.5s}
+@keyframes fishSwim{0%{transform:translateX(-220px)}100%{transform:translateX(1280px)}}
+.fishing-svg .fish-bite{animation:fishBite 7.5s ease-in-out infinite}
+@keyframes fishBite{0%,100%{transform:translate(1180px,598px) rotate(-5deg)}30%{transform:translate(860px,548px) rotate(-5deg)}48%{transform:translate(778px,530px) rotate(0deg)}54%{transform:translate(780px,543px) rotate(8deg)}60%{transform:translate(778px,530px) rotate(0deg)}78%{transform:translate(860px,548px) rotate(-5deg)}}
+.fishing-svg .fisher-bob{animation:fisherBob 2.6s ease-in-out infinite}
+@keyframes fisherBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.fishing-svg .rod-jerk{transform-origin:505px 372px;animation:rodJerk 7.5s ease-in-out infinite}
+@keyframes rodJerk{0%,44%,62%,100%{transform:rotate(0deg)}50%{transform:rotate(-5deg)}56%{transform:rotate(3deg)}}
+.fishing-svg .bobber-dip{animation:bobberDip 7.5s ease-in-out infinite}
+@keyframes bobberDip{0%,42%,64%,100%{transform:translateY(0)}50%{transform:translateY(14px)}56%{transform:translateY(4px)}}
+.fishing-svg .ripple{transform-box:fill-box;transform-origin:center;animation:ripple 7.5s ease-out infinite}
+.fishing-svg .ripple2{animation-delay:.6s}
+@keyframes ripple{0%,40%,100%{opacity:0;transform:scale(.5)}48%{opacity:.85;transform:scale(1)}66%{opacity:0;transform:scale(1.5)}}
+.fishing-svg .star-twinkle{animation:starTwinkle2 2.6s ease-in-out infinite}
+.fishing-svg .star-twinkle:nth-child(2n){animation-delay:.9s}
+.fishing-svg .star-twinkle:nth-child(3n){animation-delay:1.5s}
+@keyframes starTwinkle2{0%,100%{opacity:.35}50%{opacity:1}}
+.fishing-svg .flake-fall{animation:flakeFall 6s linear infinite}
+.fishing-svg .flake-fall:nth-child(2n){animation-delay:-2.4s}
+.fishing-svg .flake-fall:nth-child(3n){animation-delay:-4.1s}
+@keyframes flakeFall{0%{opacity:0;transform:translateY(-20px)}15%{opacity:.9}100%{opacity:.6;transform:translateY(520px) translateX(26px)}}
+@media (max-width:560px){.splash-ornaments{top:26px;height:150px}.splash-tree{width:clamp(76px,20vh,108px);height:clamp(76px,20vh,108px);font-size:clamp(76px,20vh,108px)}.splash-gifts{margin-top:6px}.daily-box{padding:18px 12px!important}.daily-collect{padding:12px 10px;border-radius:18px}.daily-collect-name{font-size:14px}.daily-cycle span{min-height:38px;font-size:8px}.daily-cycle span b{font-size:10px}.fishing-head .fh-sub{display:none}}
+</style>
+<style id="snowtimes-v2-css">
+.tg-emj-wrap.tg-orange{width:1.08em;height:1.08em;vertical-align:-.16em}
+.tg-fruit-body{position:relative;display:block;width:.84em;height:.84em;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,247,214,.96) 0 8%,#ffc45a 24%,#ff9a1f 56%,#ec6c08 83%,#b54600 100%);border:1px solid rgba(255,238,200,.92);box-shadow:inset -.08em -.1em .16em rgba(130,45,0,.42),inset .07em .08em .12em rgba(255,255,255,.62),0 .05em .1em rgba(0,0,0,.3)}
+.tg-fruit-body::after{content:'';position:absolute;left:21%;top:17%;width:.2em;height:.11em;border-radius:50%;background:rgba(255,255,255,.8);transform:rotate(-28deg)}
+.tg-fruit-leaf{position:absolute;right:.01em;top:.01em;width:.35em;height:.17em;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#a8ea7a,#2f8f4e);border:1px solid rgba(225,255,205,.7);transform:rotate(-26deg);box-shadow:0 1px 2px rgba(0,0,0,.25);z-index:2;display:block}
+.daily-cycle > span{min-height:52px;gap:4px}
+.daily-cycle .tg-emj-wrap{display:inline-flex!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;width:1.22em!important;height:1.22em!important;font-size:18px!important;border-radius:0!important;gap:0!important;color:inherit!important;line-height:1!important}
+.daily-cycle .tg-emj-wrap .tg-emj-src{min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font-size:1em!important;display:inline-flex!important;width:100%!important;height:100%!important;color:inherit!important;border-radius:0!important}
+.daily-cycle .tg-emj-wrap.tg-ready .tg-emj-src{display:none!important}
+@media (max-width:560px){.daily-cycle > span{min-height:46px}.daily-cycle .tg-emj-wrap{font-size:16px!important}}
+.share-progress-box{margin-top:14px;padding:16px;border-radius:24px}
+.share-progress-title{font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.share-progress-desc{font-size:11px;color:#a9c8e4;line-height:1.5;margin-bottom:10px}
+.share-link-output{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}
+.share-link-output.show{display:flex}
+.share-link-output input{flex:1;min-width:200px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(4,16,38,.55);color:#dff3ff;font-size:11px;font-family:ui-monospace,Consolas,monospace;user-select:text}
+.shared-progress-card{text-align:center}
+.sp-avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 5px rgba(143,216,255,.16);object-fit:cover;background:#0b2545;image-rendering:auto;display:block}
+.sp-name{font-size:21px;font-weight:900;color:#fff}
+.sp-nick{font-size:13px;font-weight:700;color:var(--accent,#8fd8ff);margin-top:2px}
+.sp-date{font-size:11px;color:#a9c8e4;margin-top:6px}
+.sp-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.sp-stat{padding:10px 8px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.sp-stat b{display:block;font-size:17px;font-weight:900;color:#fff;line-height:1.2}
+.sp-stat span{font-size:10px;color:#a9c8e4;font-weight:700}
+.sp-ach-title{font-size:12px;font-weight:800;color:#cfe7ff;margin-top:4px}
+.sp-ach-list{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}
+.sp-ach{font-size:10px;font-weight:700;color:#eaf6ff;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.clock-preview-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px 14px;margin-bottom:14px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.clock-preview-face{width:150px!important;height:150px!important;cursor:default!important;transform:none!important;border-width:5px!important}
+.clock-preview-face:hover{transform:none!important}
+#sec-settings .clock-preview-face,#sec-settings .csc-face{display:block!important}
+.csc-face:hover{transform:none!important}
+#sec-settings .clock-preview-wrap{display:flex!important}
+.clock-preview-name{font-size:13px;font-weight:800;color:#fff}
+.clock-style-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:8px;margin-top:8px}
+.clock-style-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 5px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);cursor:pointer;font-family:var(--ui-font);color:#dff3ff;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.clock-style-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45)}
+.clock-style-card.selected{border-color:var(--accent,#8fd8ff);background:rgba(143,216,255,.16);box-shadow:0 0 0 2px rgba(143,216,255,.16)}
+.csc-face{width:58px!important;height:58px!important;cursor:pointer!important;margin:0!important;border-width:3px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 12px rgba(0,0,0,.25)!important;flex-shrink:0}
+.csc-face::after{display:none!important}
+.csc-face .hand{position:absolute!important;left:50%!important;top:50%!important;transform-origin:0 100%!important;display:block!important}
+.csc-face .hand.hour{width:3px!important}
+.csc-face .hand.minute{width:2px!important}
+.csc-face .hand.second{width:1px!important}
+.csc-face .clock-center{width:6px!important;height:6px!important}
+.csc-name{font-size:11px;font-weight:800;text-align:center;line-height:1.15}
+.clock-face.style-ocean{background:radial-gradient(circle at 50% 38%,#0f5f8f,#05243f 76%);border-color:rgba(126,226,255,.75);box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 0 28px rgba(64,201,240,.38)}
+.clock-face.style-ocean .hand.hour{background:linear-gradient(180deg,#fff,#8fe5ff);box-shadow:0 0 12px rgba(64,201,240,.6)}
+.clock-face.style-ocean .hand.minute{background:linear-gradient(180deg,#e6f8ff,#64c9f0);box-shadow:0 0 10px rgba(64,201,240,.5)}
+.clock-face.style-ocean .hand.second{background:#ffd166;box-shadow:0 0 8px rgba(255,209,102,.8)}
+.clock-face.style-ocean .clock-center{background:radial-gradient(circle,#fff,#64c9f0)}
+.clock-face.style-ocean .tick.major{background:#8fe5ff}.clock-wrap.style-ocean .clock-digital{color:#8fe5ff}
+.clock-face.style-aurora{background:radial-gradient(circle at 30% 25%,#1b6b7a,#15234f 55%,#07142b 82%);border-color:rgba(126,226,190,.75);box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 0 32px rgba(94,234,180,.32)}
+.clock-face.style-aurora .hand.hour{background:linear-gradient(180deg,#eafff5,#7ee2c2);box-shadow:0 0 12px rgba(126,226,194,.7)}
+.clock-face.style-aurora .hand.minute{background:linear-gradient(180deg,#f0e6ff,#c9a3ff);box-shadow:0 0 10px rgba(201,163,255,.65)}
+.clock-face.style-aurora .hand.second{background:#ffe08a;box-shadow:0 0 8px rgba(255,224,138,.85)}
+.clock-face.style-aurora .clock-center{background:radial-gradient(circle,#fff,#7ee2c2)}
+.clock-face.style-aurora .tick.major{background:#7ee2c2}.clock-wrap.style-aurora .clock-digital{color:#a8f5dd}
+.clock-face.style-sunset{background:radial-gradient(circle at 50% 35%,#f08a5d,#8e3b6b 52%,#2b1640 82%);border-color:rgba(255,200,140,.75);box-shadow:0 14px 40px rgba(60,10,50,.55),inset 0 0 30px rgba(255,160,90,.32)}
+.clock-face.style-sunset .hand.hour{background:linear-gradient(180deg,#fff6e8,#ffc07a);box-shadow:0 0 12px rgba(255,170,90,.65)}
+.clock-face.style-sunset .hand.minute{background:linear-gradient(180deg,#fff,#ffd9a8);box-shadow:0 0 10px rgba(255,190,120,.55)}
+.clock-face.style-sunset .hand.second{background:#6ff0e0;box-shadow:0 0 8px rgba(111,240,224,.8)}
+.clock-face.style-sunset .clock-center{background:radial-gradient(circle,#fff,#ffb36b)}
+.clock-face.style-sunset .tick.major{background:#ffd9a8}.clock-wrap.style-sunset .clock-digital{color:#ffd0a0}
+.clock-face.style-emerald{background:radial-gradient(circle at 50% 36%,#1f7a55,#0b3a2a 62%,#041a12 84%);border-color:rgba(255,214,120,.7);box-shadow:0 14px 40px rgba(0,15,10,.55),inset 0 0 30px rgba(255,209,102,.22)}
+.clock-face.style-emerald .hand.hour{background:linear-gradient(180deg,#fff7d6,#ffd166);box-shadow:0 0 12px rgba(255,209,102,.65)}
+.clock-face.style-emerald .hand.minute{background:linear-gradient(180deg,#f2fff8,#9becc4);box-shadow:0 0 10px rgba(155,236,196,.55)}
+.clock-face.style-emerald .hand.second{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.clock-face.style-emerald .clock-center{background:radial-gradient(circle,#fff,#ffd166)}
+.clock-face.style-emerald .tick.major{background:#ffd166}.clock-wrap.style-emerald .clock-digital{color:#b8f5d4}
+.clock-face.style-galaxy{background:radial-gradient(circle at 30% 25%,#5b3fa8,#241a5c 52%,#090b24 82%);border-color:rgba(201,163,255,.75);box-shadow:0 14px 40px rgba(5,4,30,.6),inset 0 0 34px rgba(160,120,255,.32)}
+.clock-face.style-galaxy .hand.hour{background:linear-gradient(180deg,#fff,#d9c4ff);box-shadow:0 0 12px rgba(180,140,255,.7)}
+.clock-face.style-galaxy .hand.minute{background:linear-gradient(180deg,#ffe6fb,#ff9ed8);box-shadow:0 0 10px rgba(255,158,216,.65)}
+.clock-face.style-galaxy .hand.second{background:#8fe5ff;box-shadow:0 0 8px rgba(143,229,255,.85)}
+.clock-face.style-galaxy .clock-center{background:radial-gradient(circle,#fff,#c9a3ff)}
+.clock-face.style-galaxy .tick.major{background:#d9c4ff}.clock-wrap.style-galaxy .clock-digital{color:#d9c4ff}
+.clock-face.style-iceglass{background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.92),rgba(190,233,255,.72) 38%,rgba(84,160,220,.78) 78%,rgba(23,82,142,.9));border-color:rgba(255,255,255,.95);box-shadow:0 14px 40px rgba(10,40,80,.4),inset 0 2px 0 rgba(255,255,255,.85),inset 0 -14px 26px rgba(20,70,130,.3)}
+.clock-face.style-iceglass .hand.hour{background:linear-gradient(180deg,#0b2d52,#2f78b5);box-shadow:none}
+.clock-face.style-iceglass .hand.minute{background:linear-gradient(180deg,#123e6c,#4f9ad8);box-shadow:none}
+.clock-face.style-iceglass .hand.second{background:#e63946;box-shadow:none}
+.clock-face.style-iceglass .clock-center{background:radial-gradient(circle,#fff,#2f78b5);box-shadow:none}
+.clock-face.style-iceglass .tick.major{background:#0b2d52}.clock-face.style-iceglass .tick.minor{background:rgba(11,45,82,.5)}.clock-wrap.style-iceglass .clock-digital{color:#dff5ff}
+.clock-face.style-retro{background:radial-gradient(circle at 50% 38%,#fbf1d9,#e6d2a8 70%,#b99a62 100%);border-color:#5c4a2a;box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 6px rgba(92,74,42,.18),inset 0 0 26px rgba(120,85,40,.22)}
+.clock-face.style-retro .hand.hour{background:linear-gradient(180deg,#2a2a2a,#0c1c22);box-shadow:none}
+.clock-face.style-retro .hand.minute{background:linear-gradient(180deg,#1b2e36,#0c1c22);box-shadow:none}
+.clock-face.style-retro .hand.second{background:#d9532f;box-shadow:none}
+.clock-face.style-retro .clock-center{background:radial-gradient(circle,#fff,#5c4a2a);box-shadow:none}
+.clock-face.style-retro .tick.major{background:#3a2d1a}.clock-face.style-retro .tick.minor{background:rgba(58,45,26,.55)}.clock-face.style-retro::after{border-color:rgba(58,45,26,.3)}.clock-wrap.style-retro .clock-digital{color:#ffe6b0}
+.clock-face.style-crimson{background:radial-gradient(circle at 50% 38%,#a3233a,#5a1024 58%,#220711 84%);border-color:rgba(255,209,102,.78);box-shadow:0 14px 40px rgba(30,0,10,.6),inset 0 0 30px rgba(255,120,120,.25)}
+.clock-face.style-crimson .hand.hour{background:linear-gradient(180deg,#fff3b0,#ffd166);box-shadow:0 0 12px rgba(255,209,102,.7)}
+.clock-face.style-crimson .hand.minute{background:linear-gradient(180deg,#ffe8e8,#ffb3b3);box-shadow:0 0 10px rgba(255,150,150,.6)}
+.clock-face.style-crimson .hand.second{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.85)}
+.clock-face.style-crimson .clock-center{background:radial-gradient(circle,#fff,#ffd166)}
+.clock-face.style-crimson .tick.major{background:#ffd166}.clock-wrap.style-crimson .clock-digital{color:#ffd1a8}
+.lottery-reveal-overlay{position:fixed;inset:0;z-index:9550;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(26,62,110,.5),rgba(3,10,24,.78));animation:lrOverlayIn .25s ease both,lrOverlayOut .5s ease 3s forwards}
+@keyframes lrOverlayIn{from{opacity:0}to{opacity:1}}
+@keyframes lrOverlayOut{to{opacity:0}}
+.lr-stage{position:relative;width:min(430px,92vw);min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:lrStageOut .5s ease 3s forwards}
+@keyframes lrStageOut{to{opacity:0;transform:scale(1.08)}}
+.lr-rays{position:absolute;width:350px;height:350px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 8deg,rgba(255,209,102,.32) 8deg 14deg,transparent 14deg 30deg,rgba(143,216,255,.28) 30deg 36deg,transparent 36deg 60deg);animation:lrSpin 9s linear infinite;opacity:.92}
+.lr-stage.rare .lr-rays{background:conic-gradient(from 0deg,transparent 0 7deg,rgba(255,209,102,.58) 7deg 15deg,transparent 15deg 28deg,rgba(255,120,200,.4) 28deg 36deg,transparent 36deg 54deg);animation-duration:4.5s}
+.lr-rays::after{content:'';position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.26),transparent 68%)}
+@keyframes lrSpin{to{transform:rotate(360deg)}}
+.lr-cap{position:absolute;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff2c0,#ffb347 45%,#e65c19 82%);border:2px solid #fff3cf;box-shadow:0 10px 30px rgba(255,170,60,.45),inset 0 2px 4px rgba(255,255,255,.7);animation:lrCap .75s cubic-bezier(.2,.9,.3,1.2) both,lrCapOut .3s ease 1.05s forwards;z-index:3}
+@keyframes lrCap{0%{opacity:0;transform:scale(.2) rotate(-40deg)}55%{opacity:1;transform:scale(1.25) rotate(10deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes lrCapOut{to{opacity:0;transform:scale(2.2)}}
+.lr-card{position:relative;z-index:2;min-width:238px;max-width:min(360px,86vw);padding:22px 26px 24px;border-radius:28px;text-align:center;background:linear-gradient(155deg,rgba(28,62,108,.96),rgba(8,22,46,.98));border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 60px rgba(0,0,0,.5);color:#fff;opacity:0;transform:scale(.2) rotate(-16deg);animation:lrCard .6s cubic-bezier(.18,.9,.3,1.35) 1.05s both}
+.lr-stage.rare .lr-card{border-color:#ffe08a;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 24px 60px rgba(0,0,0,.5),0 0 42px rgba(255,209,102,.42)}
+@keyframes lrCard{0%{opacity:0;transform:scale(.2) rotate(-16deg)}65%{opacity:1;transform:scale(1.07) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.lr-kicker{font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#ffd166;margin-bottom:10px}
+.lr-card > div:first-of-type{font-size:54px;line-height:1.15}
+.lr-card .label{font-size:15px;font-weight:800;color:#eaf6ff;margin-top:6px}
+.lr-spark{position:absolute;z-index:4;font-size:24px;opacity:0;animation:lrSpark 1.3s ease-out 1s both}
+.lr-spark:nth-child(1){left:12%;top:18%;--sx:-38px;--sy:-42px}
+.lr-spark:nth-child(2){right:12%;top:20%;--sx:40px;--sy:-38px;animation-delay:1.1s}
+.lr-spark:nth-child(3){left:16%;bottom:18%;--sx:-42px;--sy:38px;animation-delay:1.2s}
+.lr-spark:nth-child(4){right:14%;bottom:16%;--sx:38px;--sy:44px;animation-delay:1.3s}
+@keyframes lrSpark{0%{opacity:0;transform:translate(0,0) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.1) rotate(60deg)}}
+.hole{font-size:54px;touch-action:manipulation;user-select:none}
+.hole .mole{font-size:54px;line-height:1;transition:opacity .12s ease,transform .16s ease}
+.hole.active{background:radial-gradient(circle at 50% 35%,#2a5d8a,#071a33 78%);border-color:#ffd166;box-shadow:0 0 0 4px rgba(255,209,102,.28),inset 0 0 18px rgba(255,209,102,.25)}
+.hole .mole.active{transform:translateY(0) scale(1.1)}
+.flake-fly{font-size:46px!important;width:62px;height:62px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;z-index:2;line-height:1;border-radius:50%;background:radial-gradient(circle,rgba(143,216,255,.2),transparent 70%);transition:top 5.2s linear,transform .14s ease}
+.flake-fly:hover,.flake-fly:active{transform:scale(1.12)}
+.t3dp.empty{opacity:.55;border-color:rgba(255,255,255,.12)}
+.t3dp .pt{font-size:9px}
+.t3dp .stock-badge{font-size:9px;font-weight:900;color:#8fd8ff;line-height:1.1}
+.t3dp.empty .stock-badge{color:#ffb3a8}
+.tree3d-shop-card .inv{font-size:11px;color:var(--accent,#8fd8ff);font-weight:800;margin-top:4px}
+.section-head h2 .mi{color:#fff!important;border-color:var(--accent)!important;background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px color-mix(in srgb,var(--accent) 32%,transparent)!important;text-shadow:0 1px 2px rgba(0,10,30,.38)}
+.section-head{border-color:color-mix(in srgb,var(--accent) 34%,rgba(255,255,255,.32))!important}
+.logo p{border-color:color-mix(in srgb,var(--accent) 55%,#fff)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 0 20px color-mix(in srgb,var(--accent) 24%,transparent)!important}
+.hud-chip{border-color:color-mix(in srgb,var(--accent) 36%,rgba(255,255,255,.28))!important}
+.hud-chip .mi,.hud-chip .mi.coin,.hud-chip .mi.mand,.hud-chip .mi.ticket,.hud-chip .mi.streak{color:var(--accent)!important}
+#hud{box-shadow:inset 0 1px 0 rgba(255,255,255,.52),0 14px 34px rgba(0,6,20,.3),0 0 0 1px color-mix(in srgb,var(--accent) 32%,transparent)!important}
+.btn:not(.btn-gold):not(.btn-red):not(.btn-green){background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 38%,#ffffff),color-mix(in srgb,var(--accent-2) 28%,rgba(255,255,255,.08)))!important;border-color:color-mix(in srgb,var(--accent) 55%,#ffffff)!important}
+.btn:not(.btn-gold):not(.btn-red):not(.btn-green):hover{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 52%,#ffffff),color-mix(in srgb,var(--accent-2) 38%,rgba(255,255,255,.12)))!important}
+.nav-btn.active{background:linear-gradient(180deg,rgba(255,255,255,.97),color-mix(in srgb,var(--accent) 46%,#ffffff))!important;box-shadow:inset 0 1px 0 #fff,0 10px 24px color-mix(in srgb,var(--accent) 36%,transparent)!important}
+#navbar{border-color:color-mix(in srgb,var(--accent) 42%,rgba(255,255,255,.36))!important}
+.settings-tab-btn.active,.profile-tab-btn.active,.shop-tab.active,.room-tab.active{background:linear-gradient(180deg,rgba(255,255,255,.95),color-mix(in srgb,var(--accent) 42%,#ffffff))!important;border-color:var(--accent)!important;color:#08233e!important}
+.shop-tab:hover,.room-tab:hover,.settings-tab-btn:hover,.profile-tab-btn:hover{color:var(--accent)!important}
+.input:focus,.textarea:focus,.form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)!important}
+label .mi,.street-stat .mi,.advent-banner-txt b,.q-reward,.mp-item.on,.mp-list-head,.mp-item .mp-play{color:var(--accent)!important}
+a,footer a{color:var(--accent)}
+.card:hover,.street-tile:hover{border-color:color-mix(in srgb,var(--accent) 55%,#fff)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.56),0 20px 40px rgba(0,6,20,.3),0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)!important}
+.daily-cycle-badge{border-color:color-mix(in srgb,var(--accent) 45%,transparent)!important;color:color-mix(in srgb,var(--accent) 30%,#ffffff)!important}
+.daily-cycle > span.cur{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 44%,rgba(255,255,255,.2)),color-mix(in srgb,var(--accent-2) 26%,transparent))!important;border-color:color-mix(in srgb,var(--accent) 70%,#ffffff)!important}
+.daily-cycle > span.done{background:color-mix(in srgb,var(--accent) 20%,rgba(42,157,92,.18))!important;border-color:color-mix(in srgb,var(--accent) 45%,rgba(126,226,168,.5))!important}
+.daily-reward{border-color:color-mix(in srgb,var(--accent) 58%,#ffffff)!important}
+.daily-reward .mi{color:var(--accent)!important}
+.btn:focus-visible,.nav-btn:focus-visible,.shop-tab:focus-visible,.settings-tab-btn:focus-visible,.profile-tab-btn:focus-visible,.room-tab:focus-visible,.card:focus-visible,.street-tile:focus-visible{outline-color:var(--accent)!important}
+.clock-style-card.selected{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 18%,rgba(255,255,255,.06))!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)!important}
+.progress-acc,.coll-bar .fill,.harvest-progress .fill,.salad-progress-bar .fill{background:linear-gradient(90deg,var(--accent-2),var(--accent))!important}
+</style>
 </head>
 <body data-theme="ice">
 
 <div id="splash">
-  <div class="splash-snow"></div>
-  <div class="splash-title"><span class="word1">Snow</span><span class="word2">Times</span></div>
-  <div class="splash-dots"><span></span><span></span><span></span></div>
+  <div class="splash-aurora"></div>
+  <div class="splash-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="splash-flakes" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
+  <div class="splash-scene">
+    <div class="splash-ornaments" aria-hidden="true"><span class="so so1">✨</span><span class="so so2">⭐</span><span class="so so3">🔔</span><span class="so so4">🎁</span></div>
+    <div class="splash-tree" aria-hidden="true">🎄</div>
+    <div class="splash-title"><span class="word1">Snow</span><span class="word2">Times</span></div>
+    <div class="splash-sub">Волшебство уже рядом…</div>
+    <div class="splash-dots"><span></span><span></span><span></span></div>
+    <div class="splash-progress"><span></span></div>
+    <div class="splash-gifts" aria-hidden="true"><span>🎁</span><span>🧸</span><span>🎁</span></div>
+  </div>
   <div class="splash-footer"><b>«SnowTimes»</b> – развлекательная веб игра.<br>Все совпадения с существующими играми случайны.</div>
 </div>
 
@@ -1076,12 +1525,23 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
     </div>
     <div class="glass daily-box">
       <div class="flame">🔥</div>
-      <div class="daily-title"><span class="material-icons-round mi">local_fire_department</span>Ежедневный сбор снежинок</div>
-      <div class="daily-sub" id="dailyHint">Заходи каждый день и собирай награду серии!</div>
-      <div class="daily-reward ready" id="dailyReward"><span class="material-icons-round mi">ac_unit</span><span id="dailyRewardNum">+10</span></div>
-      <button class="btn btn-gold daily-btn" id="dailyClaimBtn" onclick="claimStreakReward()"><span class="material-icons-round mi">redeem</span><span id="dailyBtnText">Забрать награду</span></button>
+      <div class="daily-title"><span class="material-icons-round mi">local_fire_department</span>Ежедневные сборы</div>
+      <div class="daily-sub" id="dailyHint">Заходи каждый день: серия из 7 наград повторяется каждую неделю!</div>
+      <div class="daily-collect" id="dailySnowBlock">
+        <div class="daily-collect-head"><span class="daily-collect-name"><span class="material-icons-round mi">ac_unit</span>Сбор снежинок</span><span class="daily-cycle-badge" id="dailySnowDayBadge">День 1 из 7</span></div>
+        <div class="daily-cycle" id="dailySnowCycle"></div>
+        <div class="daily-reward ready" id="dailyReward"><span class="material-icons-round mi">ac_unit</span><span id="dailyRewardNum">+100</span></div>
+        <button class="btn btn-gold daily-btn" id="dailyClaimBtn" onclick="claimStreakReward()"><span class="material-icons-round mi">redeem</span><span id="dailyBtnText">Забрать снежинки</span></button>
+      </div>
+      <div class="daily-sep"></div>
+      <div class="daily-collect" id="dailyMandBlock">
+        <div class="daily-collect-head"><span class="daily-collect-name"><span class="material-icons-round mi" style="color:#ffb347">circle</span>Сбор мандаринов</span><span class="daily-cycle-badge mand" id="dailyMandDayBadge">День 1 из 7</span></div>
+        <div class="daily-cycle mand" id="dailyMandCycle"></div>
+        <div class="daily-reward mandarin" id="mandarinDailyReward"><span class="material-icons-round mi" style="color:#ffb347">circle</span><span id="mandarinDailyRewardNum">+10</span></div>
+        <button class="btn btn-gold daily-btn" id="mandarinDailyClaimBtn" onclick="claimMandarinReward()"><span class="material-icons-round mi">redeem</span><span id="mandarinDailyBtnText">Забрать мандарины</span></button>
+      </div>
     </div>
-    <div class="glass" style="padding:14px;margin-top:12px">
+    <div class="glass" id="dailyQuestsBox" style="padding:14px;margin-top:12px">
       <h3 style="font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px"><span class="material-icons-round mi" style="color:#ffd166">assignment</span>Ежедневные квесты</h3>
       <div id="dailyQuestsList"></div>
     </div>
@@ -1096,7 +1556,7 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
       <div class="clock-hint"><span class="material-icons-round mi">fullscreen</span>Нажми на часы, чтобы открыть</div>
       <div class="countdown style-glow" id="countdown">До Нового года: --д --ч --м --с</div>
     </div>
-    <div style="text-align:center;font-size:10px;color:#5f7a94;margin-top:16px;line-height:1.5">«SnowTimes» – развлекательная веб игра.<br>Все совпадения с существующими играми случайны.</div>
+    <div id="menuDisclaimer" style="text-align:center;font-size:10px;color:#5f7a94;margin-top:16px;line-height:1.5">«SnowTimes» – развлекательная веб игра.<br>Все совпадения с существующими играми случайны.</div>
   </div>
 
   <div id="sec-games" class="section">
@@ -1110,6 +1570,7 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
       <div class="card glass" onclick="showSection('calendar')"><div class="big"><span class="material-icons-round mi" style="color:#ffd166">calendar_month</span></div><div class="title">Адвент-календарь</div><div class="desc">Призы каждый день</div></div>
       <div class="card glass" onclick="openTree3D()"><div class="big">🎄</div><div class="title">Ёлка 3D</div><div class="desc">Наряжай и прокачивай</div></div>
       <div class="card glass" onclick="showSection('snowball')"><div class="big">❄️</div><div class="title">Лови снежок</div><div class="desc">Кидай снежки друзьям</div></div>
+      <div class="card glass fishing-card" onclick="openFullscreen('fishing')"><span class="soon-badge">Скоро</span><div class="big"><span class="material-icons-round mi">phishing</span></div><div class="title">Рыбалка</div><div class="desc">Скоро • ловля в проруби</div></div>
     </div>
   </div>
 
@@ -1290,6 +1751,7 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
       <div class="shop-tab active" data-tab="skins" onclick="switchShopTab('skins')"><span class="material-icons-round mi">theater_comedy</span>Персонажи</div>
       <div class="shop-tab" data-tab="wallpapers" onclick="switchShopTab('wallpapers')"><span class="material-icons-round mi">image</span>Обои</div>
       <div class="shop-tab" data-tab="deco" onclick="switchShopTab('deco')"><span class="material-icons-round mi">park</span>Украшения</div>
+      <div class="shop-tab" data-tab="tree3d" onclick="switchShopTab('tree3d')"><span class="material-icons-round mi">park</span>Ёлка 3D</div>
       <div class="shop-tab" data-tab="colors" onclick="switchShopTab('colors')"><span class="material-icons-round mi">palette</span>Цвета</div>
       <div class="shop-tab" data-tab="icons" onclick="switchShopTab('icons')"><span class="material-icons-round mi">star</span>Иконки</div>
       <div class="shop-tab" data-tab="homestuff" onclick="switchShopTab('homestuff')"><span class="material-icons-round mi">cottage</span>Дом</div>
@@ -1318,6 +1780,16 @@ footer .disclaimer{font-size:10px;color:#5f7a94;margin-top:10px;line-height:1.5}
         <button class="settings-tab-btn" data-stab="about" onclick="switchSettingsTab('about')">О приложении</button>
       </div>
       <div class="settings-content" id="settingsContent"></div>
+    </div>
+    <div class="glass share-progress-box" id="shareProgressBox">
+      <div class="share-progress-title"><span class="material-icons-round mi">share</span>Поделиться прогрессом</div>
+      <div class="share-progress-desc">Ссылка с зашифрованными достижениями, снежинками, мандаринами, билетами, датой отправки и фото профиля 32×32 — при открытии показывается как профиль.</div>
+      <button class="btn btn-gold" id="shareProgressBtn" onclick="shareProgress()"><span class="material-icons-round mi">share</span>Поделиться прогрессом</button>
+      <div class="share-link-output" id="shareLinkOutput">
+        <input id="shareLinkInput" readonly aria-label="Ссылка прогресса">
+        <button class="btn btn-sm btn-green" onclick="copyShareLink()">Копировать</button>
+        <a class="btn btn-sm" id="shareLinkOpen" target="_blank" rel="noopener">Открыть</a>
+      </div>
     </div>
   </div>
 
@@ -1620,6 +2092,14 @@ var PROMO_CODES = {
 var SKIN_PRICES = {snowman:0, santa:0, tree:0, penguin:50, deer:65, bird:75, snowwoman:80, gnome:120, elf:140, bear:200, bunny:250, gingerbread:290, owl:320, fox:360, husky:420, cat:460, dog:500, unicorn:700, dragon:850, snowqueen:950, knight:1100};
 var WALLPAPER_PRICE = 150;
 var DECO_PRICE = 60;
+var TREE3D_SHOP = [
+  {k:'ball', name:'Шар', price:80, icon:'🔴', desc:'+2 к силе 3D-ёлки'},
+  {k:'garland', name:'Гирлянда', price:140, icon:'🌟', desc:'+3 к силе 3D-ёлки'},
+  {k:'tinsel', name:'Мишура', price:190, icon:'✨', desc:'+4 к силе 3D-ёлки'},
+  {k:'gift', name:'Подарок', price:260, icon:'🎁', desc:'+5 к силе 3D-ёлки'},
+  {k:'star', name:'Звезда', price:420, icon:'⭐', desc:'+7 к силе 3D-ёлки'},
+  {k:'rare', name:'Редкая игрушка', price:700, icon:'💎', desc:'+12 к силе 3D-ёлки'}
+];
 var COLOR_PRICE = 90;
 var ICON_PRICES = {'❄':60,'🌲':80,'🍊':100,'🎇':120,'🎅':140,'🎰':160,'✳️':180,'🎉':45,'🕯️':90,'🔔':110,'🎄':130,'⛄':150,'🌟':170,'⭐':190,'💫':210,'✨':230,'🎆':250,'🧊':270,'❄️':290,'🌨️':310,'🍪':85,'🧸':95,'🎁':105,'🍩':115,'🧣':70,'🦌':175,'🐧':205,'☃️':225,'🕊️':245,'🔮':260,'🎯':330,'🛷':350};
 var DECO_POWER = {'🔔':5,'🎈':3,'⭐':15,'🎀':4,'🍬':3,'🎊':8,'🎉':8,'🕯️':6,'🧦':4,'🍭':4,'🎁':10,'❄️':8,'🌟':18,'🪅':6,'🎄':12,'🔴':3,'🟢':3,'🔵':3,'🟡':3,'🟣':3,'⚪':3,'🟠':3,'🟤':3,'🔶':4,'🔷':4,'🔸':4,'🔹':4,'💎':20,'👑':20,'🌈':15,'🦄':50,'🔮':80,'🌠':120,'🪐':100,'✨':60,'🏆':100,'🥇':80,'🍇':7,'🥂':22,'🧸':6,'🍫':5,'🎵':9,'🎶':9,'🕊️':7,'☃️':14,'🌲':11,'🍊':6,'💠':16,'🪩':26};
@@ -1708,15 +2188,23 @@ var PROTECTION_TYPES = {
   none: {label:'Нет защиты', duration: 0}
 };
 var DAILY_QUESTS = [
-  {id:'q_lottery_3', name:'Прокрути лотерею 3 раза', icon:'🎰', target:3, reward:30, stat:'_lotterySpins'},
-  {id:'q_catch_15', name:'Поймай 15 подарков', icon:'🎁', target:15, reward:25, stat:'_caughtGiftsTotal'},
-  {id:'q_snowman_5', name:'Поймай 5 снеговиков', icon:'⛄', target:5, reward:30, stat:'_snowmenCaught'},
-  {id:'q_eat_3', name:'Съешь 3 мандарина', icon:'🍊', target:3, reward:25, stat:'_eatenToday'},
-  {id:'q_salad_1', name:'Приготовь 1 салат', icon:'🥗', target:1, reward:35, stat:'_saladsToday'},
-  {id:'q_visit_1', name:'Сходи в гости 1 раз', icon:'🏠', target:1, reward:30, stat:'_visitsToday'},
-  {id:'q_fireplace', name:'Подложи дрова в камин', icon:'🔥', target:1, reward:20, stat:'_fireplaceActionsToday'},
-  {id:'q_wardrobe', name:'Открой шкаф подарков', icon:'🚪', target:1, reward:20, stat:'_wardrobeOpensToday'}
+  {id:'q_lottery_3', name:'Прокрути лотерею 3 раза', icon:'🎰', target:3, reward:10, stat:'_lotterySpins'},
+  {id:'q_lottery_1', name:'Прокрути лотерею 1 раз', icon:'🎰', target:1, reward:4, stat:'_lotterySpins'},
+  {id:'q_catch_15', name:'Поймай 15 подарков', icon:'🎁', target:15, reward:12, stat:'_caughtGiftsTotal'},
+  {id:'q_catch_5', name:'Поймай 5 подарков', icon:'🎁', target:5, reward:5, stat:'_caughtGiftsTotal'},
+  {id:'q_snowman_5', name:'Поймай 5 снеговиков', icon:'⛄', target:5, reward:12, stat:'_snowmenCaught'},
+  {id:'q_snowman_2', name:'Поймай 2 снеговиков', icon:'⛄', target:2, reward:6, stat:'_snowmenCaught'},
+  {id:'q_eat_3', name:'Съешь 3 мандарина', icon:'🍊', target:3, reward:8, stat:'_eatenToday'},
+  {id:'q_eat_1', name:'Съешь 1 мандарин', icon:'🍊', target:1, reward:3, stat:'_eatenToday'},
+  {id:'q_salad_1', name:'Приготовь 1 салат', icon:'🥗', target:1, reward:10, stat:'_saladsToday'},
+  {id:'q_visit_1', name:'Сходи в гости 1 раз', icon:'🏠', target:1, reward:8, stat:'_visitsToday'},
+  {id:'q_visit_3', name:'Сходи в гости 3 раза', icon:'🏠', target:3, reward:14, stat:'_visitsToday'},
+  {id:'q_raid_1', name:'Сыграй в налёт на мандарины', icon:'🎪', target:1, reward:6, stat:'_raids'},
+  {id:'q_fireplace', name:'Подложи дрова в камин', icon:'🔥', target:1, reward:5, stat:'_fireplaceActionsToday'},
+  {id:'q_wardrobe', name:'Открой шкаф подарков', icon:'🚪', target:1, reward:5, stat:'_wardrobeOpensToday'}
 ];
+var SNOW_DAILY_REWARDS = [100, 200, 500, 500, 1000, 2000, 5000];
+var MANDARIN_DAILY_REWARDS = [10, 20, 50, 75, 100, 150, 250];
 
 /* ============ STATE ============ */
 var State = {
@@ -1728,7 +2216,7 @@ var State = {
   profile: { name:'Игрок', nick:'@user', desc:'Зимний путник SnowTimes ❄️', quote:'«Пусть каждый день будет снежным чудом»', icon:'', color:'', photo:'', avatarPhoto:'', deco:'', decoPos:'top', layout:'center' },
   stats: { wins:0, draws:0, losses:0 },
   achievements: {},
-  visitDays: [], streak: 0, lastStreakClaim: 0,
+  visitDays: [], streak: 0, lastStreakClaim: 0, lastMandarinClaim: 0,
   eatenMandarins: 0, saladsMade: 0,
   newYearGiftClaimed: false,
   ticketBuyCount: 0, ticketBuyDay: '',
@@ -1764,6 +2252,7 @@ var State = {
   questsDay: '',
   questsProgress: {},
   questsClaimed: [],
+  dailyQuestIds: [],
   lastSnowmanGame: 0,
   visitorLog: [],
   activeRoom: 'living',
@@ -1803,6 +2292,7 @@ function loadState(){
   State.visitDays = lsGet('snowtimes_visit_days', []);
   State.streak = lsGet('snowtimes_streak', 0);
   State.lastStreakClaim = lsGet('snowtimes_last_streak_claim', 0);
+  State.lastMandarinClaim = lsGet('snowtimes_last_mandarin_claim', 0);
   State.eatenMandarins = lsGet('snowtimes_eaten_mandarins', 0);
   State.saladsMade = lsGet('snowtimes_salads_made', 0);
   State.newYearGiftClaimed = lsGet('snowtimes_newyear_gift_2027', false);
@@ -1846,6 +2336,7 @@ function loadState(){
   State.questsDay = lsGet('snowtimes_quests_day', '');
   State.questsProgress = lsGet('snowtimes_quests_progress', {});
   State.questsClaimed = lsGet('snowtimes_quests_claimed', []);
+  State.dailyQuestIds = lsGet('snowtimes_daily_quest_ids', []);
   State.lastSnowmanGame = lsGet('snowtimes_last_snowman_game', 0);
   State.visitorLog = lsGet('snowtimes_visitor_log', []);
   State.activeRoom = lsGet('snowtimes_active_room', 'living');
@@ -1875,7 +2366,7 @@ function saveAll(){
   lsSet('snowtimes_skin', State.skin); lsSet('snowtimes_shop', State.shop);
   lsSet('snowtimes_wallpaper', State.wallpaper); lsSet('snowtimes_wallpaper_mode', State.wallpaperMode);
   lsSet('snowtimes_profile', State.profile); lsSet('snowtimes_stats', State.stats); lsSet('snowtimes_achievements', State.achievements);
-  lsSet('snowtimes_visit_days', State.visitDays); lsSet('snowtimes_streak', State.streak); lsSet('snowtimes_last_streak_claim', State.lastStreakClaim);
+  lsSet('snowtimes_visit_days', State.visitDays); lsSet('snowtimes_streak', State.streak); lsSet('snowtimes_last_streak_claim', State.lastStreakClaim); lsSet('snowtimes_last_mandarin_claim', State.lastMandarinClaim);
   lsSet('snowtimes_eaten_mandarins', State.eatenMandarins); lsSet('snowtimes_salads_made', State.saladsMade);
   lsSet('snowtimes_newyear_gift_2027', State.newYearGiftClaimed);
   lsSet('snowtimes_ticket_buy_count', State.ticketBuyCount); lsSet('snowtimes_ticket_buy_day', State.ticketBuyDay);
@@ -1910,6 +2401,7 @@ function saveAll(){
   lsSet('snowtimes_quests_day', State.questsDay);
   lsSet('snowtimes_quests_progress', State.questsProgress);
   lsSet('snowtimes_quests_claimed', State.questsClaimed);
+  lsSet('snowtimes_daily_quest_ids', State.dailyQuestIds);
   lsSet('snowtimes_last_snowman_game', State.lastSnowmanGame);
   lsSet('snowtimes_visitor_log', State.visitorLog);
   lsSet('snowtimes_active_room', State.activeRoom);
@@ -1942,6 +2434,7 @@ function checkDailyReset(){
     State.questsDay = today;
     State.questsProgress = {};
     State.questsClaimed = [];
+    State.dailyQuestIds = pickDailyQuests(today);
     State._eatenToday = 0;
     State._saladsToday = 0;
     State._visitsToday = 0;
@@ -2026,22 +2519,51 @@ function generateFirewoodPrice(){
 }
 
 /* ============ КВЕСТЫ ============ */
+function hashDaySeed(str){
+  var h = 2166136261;
+  for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function pickDailyQuests(day){
+  var seed = hashDaySeed('snowtimes-quests-' + day);
+  var pool = DAILY_QUESTS.slice();
+  for(var i=pool.length-1;i>0;i--){
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    var j = seed % (i+1); var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+  }
+  var chosen = [], usedStats = {};
+  for(var k=0;k<pool.length && chosen.length<5;k++){
+    var q = pool[k];
+    if(usedStats[q.stat]) continue;
+    usedStats[q.stat] = 1; chosen.push(q.id);
+  }
+  return chosen;
+}
+function ensureDailyQuests(){
+  var today = todayStr();
+  if(State.questsDay !== today) checkDailyReset();
+  if(!State.dailyQuestIds || !State.dailyQuestIds.length){ State.dailyQuestIds = pickDailyQuests(today); saveAll(); }
+  return State.dailyQuestIds;
+}
+function getTodayQuests(){
+  var ids = ensureDailyQuests();
+  return ids.map(function(id){ return DAILY_QUESTS.find(function(q){ return q.id === id; }); }).filter(Boolean);
+}
 function getQuestProgress(q){
   if(q.stat.charAt(0) === '_') return State[q.stat] || 0;
   return State.questsProgress[q.id] || 0;
 }
 function renderQuests(){
   var list = $('dailyQuestsList'); if(!list) return;
-  var today = todayStr();
-  if(State.questsDay !== today) checkDailyReset();
-  list.innerHTML = DAILY_QUESTS.map(function(q){
+  var quests = getTodayQuests();
+  list.innerHTML = quests.map(function(q){
     var prog = Math.min(getQuestProgress(q), q.target);
     var done = prog >= q.target;
     var claimed = State.questsClaimed.indexOf(q.id) !== -1;
     return '<div class="quest-card '+(claimed?'done':'')+'">' +
       '<div class="q-icon">'+q.icon+'</div>' +
       '<div class="q-info"><div class="q-name">'+q.name+'</div><div class="q-progress">'+prog+'/'+q.target+(done && !claimed ? ' • Готово!' : '')+'</div></div>' +
-      '<div class="q-reward">+'+q.reward+' ❄️</div>' +
+      '<div class="q-reward">+'+q.reward+' 🍊</div>' +
       (claimed ? '<span style="color:#7ee2a8;font-weight:800;font-size:11px">✅</span>' : done ? '<button class="q-btn" onclick="claimQuest(\''+q.id+'\')">Забрать</button>' : '') +
     '</div>';
   }).join('');
@@ -2052,9 +2574,9 @@ function claimQuest(id){
   if(prog < q.target){ toast('Квест ещё не выполнен'); return; }
   if(State.questsClaimed.indexOf(id) !== -1){ toast('Уже получено'); return; }
   State.questsClaimed.push(id);
-  addCoins(q.reward);
+  addMandarins(q.reward);
   Sound.win();
-  toast('🏆 Квест выполнен: +'+q.reward+' ❄️', true);
+  toast('🍊 Квест выполнен: +'+q.reward+' 🍊', true);
   saveAll(); renderQuests();
 }
 
@@ -2207,6 +2729,7 @@ function spinLottery(){
   else if(p.type==='firewood'){ var fwAmount = rndInt(1,3); for(var i=0;i<fwAmount;i++) State.firewoodBasket.push('🪵'); resultHtml = '<div>🪵</div><div class="label">+'+fwAmount+' дрова</div><div class="label" style="color:#ffd166;font-size:12px">РЕДКО!</div>'; isRare = true; }
   saveAll(); updateHUD(); renderLotteryUI();
   var res = $('lotteryResult'); if(res){ res.style.display = 'block'; res.className = 'prize-reveal' + (isRare?' rare':''); res.innerHTML = resultHtml; }
+  if(typeof window.playLotteryReveal === 'function') window.playLotteryReveal(resultHtml, isRare);
   if(isRare) Sound.win(); else Sound.ding();
   checkAchievements();
 }
@@ -2759,7 +3282,34 @@ function renderSnowPicker(){ var grid = $('snowSettingGrid'); if(!grid) return; 
 function setTheme(id){ State.theme = id; saveAll(); applyTheme(); renderThemePicker(); Sound.click(); toast('🎨 Тема применена!'); }
 function setAccentColor(id){ State.accentColor = id; saveAll(); applyTheme(); renderAccentPicker(); Sound.click(); toast('🎨 Цвет применён!'); }
 function setSnowMode(mode){ State.snowMode = mode; saveAll(); renderSnowPicker(); SnowSystem.updateMode(mode); Sound.click(); var names = {calm:'Спокойный', blizzard:'Метель', none:'Без снега'}; toast('❄️ Снегопад: ' + names[mode]); }
-function renderClockStylePicker(){ document.querySelectorAll('.clock-style-btn').forEach(function(b){ b.classList.toggle('btn-gold', b.dataset.clockstyle === State.clockStyle); }); }
+var CLOCK_STYLE_LIST = [
+  {id:'classic', name:'Классика'}, {id:'gold', name:'Золото'}, {id:'candy', name:'Карамель'},
+  {id:'forest', name:'Лес'}, {id:'neon', name:'Неон'}, {id:'snow', name:'Снег'},
+  {id:'wood', name:'Дерево'}, {id:'royal', name:'Корона'}, {id:'matrix', name:'Матрица'},
+  {id:'minimal', name:'Минимал'}, {id:'ocean', name:'Океан'}, {id:'aurora', name:'Сияние'},
+  {id:'sunset', name:'Закат'}, {id:'emerald', name:'Изумруд'}, {id:'galaxy', name:'Галактика'},
+  {id:'iceglass', name:'Лёд-стекло'}, {id:'retro', name:'Ретро'}, {id:'crimson', name:'Багрянец'}
+];
+function clockStyleName(id){ var s = CLOCK_STYLE_LIST.find(function(x){ return x.id === id; }); return s ? s.name : 'Классика'; }
+function clockStylePreviewHtml(style){
+  return '<span class="csc-face clock-face style-' + style + '">' +
+    '<i class="hand hour" style="transform:translate(-50%,-100%) rotate(305deg)"></i>' +
+    '<i class="hand minute" style="transform:translate(-50%,-100%) rotate(60deg)"></i>' +
+    '<i class="hand second" style="transform:translate(-50%,-100%) rotate(180deg)"></i>' +
+    '<i class="clock-center"></i></span>';
+}
+function renderClockStylePicker(){
+  var grid = $('clockStyleGrid');
+  if(grid){
+    grid.innerHTML = CLOCK_STYLE_LIST.map(function(s){
+      return '<button class="clock-style-card ' + (State.clockStyle === s.id ? 'selected' : '') + '" data-clockstyle="' + s.id + '" onclick="setClockStyle(\'' + s.id + '\')">' + clockStylePreviewHtml(s.id) + '<span class="csc-name">' + s.name + '</span></button>';
+    }).join('');
+  }
+  document.querySelectorAll('.clock-style-btn').forEach(function(b){ b.classList.toggle('btn-gold', b.dataset.clockstyle === State.clockStyle); });
+  var prevFace = $('clockPreviewFace');
+  if(prevFace){ prevFace.className = 'clock-face clock-preview-face style-' + (State.clockStyle || 'classic'); }
+  var prevName = $('clockPreviewName'); if(prevName) prevName.textContent = clockStyleName(State.clockStyle);
+}
 function renderCountdownStylePicker(){ document.querySelectorAll('.countdown-style-btn').forEach(function(b){ b.classList.toggle('btn-gold', b.dataset.countstyle === State.countdownStyle); }); }
 function setClockStyle(style){ State.clockStyle = style; saveAll(); renderClockStylePicker(); applyClockStyles(); Sound.click(); toast('🕰️ Стиль часов изменён'); }
 function setCountdownStyle(style){ State.countdownStyle = style; saveAll(); renderCountdownStylePicker(); applyClockStyles(); Sound.click(); toast('⏳ Стиль отсчёта изменён'); }
@@ -2800,8 +3350,23 @@ function renderSettingsTab(){
   } else if(tab === 'profile'){
     content.innerHTML = '<h3 style="font-size:16px;margin-bottom:12px">Профиль</h3><label>Расположение профиля</label><div class="layout-choice-grid" id="layoutChoiceGrid"><div class="layout-choice" data-layout="left" onclick="setProfileLayout(\'left\')"><div class="lc-name">Аватар слева</div></div><div class="layout-choice" data-layout="center" onclick="setProfileLayout(\'center\')"><div class="lc-name">Аватар по центру</div></div></div><label style="margin-top:14px">Фон профиля</label><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><button class="btn btn-sm" onclick="document.getElementById(\'profilePhotoInput\').click()">Загрузить</button><input type="file" id="profilePhotoInput" accept="image/*" style="display:none" onchange="uploadProfilePhoto(event)"><button class="btn btn-sm btn-red" onclick="clearProfilePhoto()" id="clearPhotoBtn" style="display:none">Убрать</button></div><img class="photo-preview hidden" id="profilePhotoPreview" alt="Предпросмотр фона"><div id="profilePhotoPreviewActions" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn btn-sm btn-green" onclick="confirmProfilePhoto()">Сохранить</button><button class="btn btn-sm btn-red" onclick="cancelProfilePhoto()">Отмена</button></div><label>Аватар</label><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><button class="btn btn-sm" onclick="document.getElementById(\'avatarPhotoInput\').click()">Загрузить</button><input type="file" id="avatarPhotoInput" accept="image/*" style="display:none" onchange="uploadAvatarPhoto(event)"><button class="btn btn-sm btn-red" onclick="clearAvatarPhoto()" id="clearAvatarBtn" style="display:none">Убрать</button></div><img class="photo-preview hidden" id="avatarPhotoPreview" alt="Предпросмотр аватара" style="max-width:200px;max-height:200px"><div id="avatarPhotoPreviewActions" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn btn-sm btn-green" onclick="confirmAvatarPhoto()">Сохранить</button><button class="btn btn-sm btn-red" onclick="cancelAvatarPhoto()">Отмена</button></div><label>Имя</label><input class="input" id="profileNameInput" maxlength="30" placeholder="Твоё имя" style="margin-bottom:10px"><label>Никнейм</label><input class="input" id="profileNickInput" maxlength="30" placeholder="@user" style="margin-bottom:10px"><label>Описание</label><textarea class="textarea" id="profileDescInput" rows="2" maxlength="120" style="margin-bottom:10px"></textarea><label>Цитата</label><input class="input" id="profileQuoteInput" maxlength="80" style="margin-bottom:12px"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn btn-sm btn-green" onclick="saveProfile()">Сохранить</button><button class="btn btn-sm btn-gold" onclick="exportProfilePNG()">PNG</button><button class="btn btn-sm" onclick="shareProfile()">Поделиться</button></div>';
     renderLayoutChoice(); populateProfileFields();
+    var cityRow = document.createElement('div'); cityRow.className = 'form-row'; cityRow.style.marginTop = '14px';
+    cityRow.innerHTML = '<label>Название города</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="input" id="settingsCityNameInput" maxlength="24" value="' + escapeHtml(State.cityName || 'Снежинск') + '" style="flex:1;min-width:160px"><button class="btn btn-sm btn-gold" onclick="saveCityNameFromSettings()">Сохранить</button></div><div style="font-size:10px;color:#9fc0dd;margin-top:4px">Город отображается на улице, в городе и в 3D-режиме.</div>';
+    content.appendChild(cityRow);
   } else if(tab === 'clock'){
-    content.innerHTML = '<h3 style="font-size:16px;margin-bottom:12px">Часы</h3><label>Стиль циферблата</label><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px" id="clockStyleGrid">' + ['classic','gold','candy','forest','neon','snow','wood','royal','matrix','minimal'].map(function(s){return '<button class="btn btn-sm clock-style-btn" data-clockstyle="'+s+'" onclick="setClockStyle(\''+s+'\')">'+s+'</button>';}).join('') + '</div><label style="margin-top:12px">Стиль отсчёта</label><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' + ['plain','glow','gold','candy','forest','neon','matrix','minimal'].map(function(s){return '<button class="btn btn-sm countdown-style-btn" data-countstyle="'+s+'" onclick="setCountdownStyle(\''+s+'\')">'+s+'</button>';}).join('') + '</div>';
+    content.innerHTML = '<h3 style="font-size:16px;margin-bottom:12px">Часы</h3>' +
+      '<label>Предпросмотр дизайна</label>' +
+      '<div class="clock-preview-wrap" id="clockPreviewWrap">' +
+        '<div class="clock-face clock-preview-face style-' + (State.clockStyle || 'classic') + '" id="clockPreviewFace">' +
+          '<div class="hand hour" style="transform:translate(-50%,-100%) rotate(305deg)"></div>' +
+          '<div class="hand minute" style="transform:translate(-50%,-100%) rotate(60deg)"></div>' +
+          '<div class="hand second" style="transform:translate(-50%,-100%) rotate(180deg)"></div>' +
+          '<div class="clock-center"></div>' +
+        '</div>' +
+        '<div class="clock-preview-name" id="clockPreviewName">' + clockStyleName(State.clockStyle) + '</div>' +
+      '</div>' +
+      '<label>Стиль циферблата</label><div class="clock-style-grid" id="clockStyleGrid"></div>' +
+      '<label style="margin-top:14px">Стиль отсчёта</label><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' + ['plain','glow','gold','candy','forest','neon','matrix','minimal'].map(function(s){return '<button class="btn btn-sm countdown-style-btn" data-countstyle="'+s+'" onclick="setCountdownStyle(\''+s+'\')">'+s+'</button>';}).join('') + '</div>';
     renderClockStylePicker(); renderCountdownStylePicker();
   } else if(tab === 'snow'){
     content.innerHTML = '<h3 style="font-size:16px;margin-bottom:12px">Снегопад</h3><div class="snow-setting-grid" id="snowSettingGrid"><div class="snow-option" data-snow="calm" onclick="setSnowMode(\'calm\')"><div class="snow-name">Спокойный</div></div><div class="snow-option" data-snow="blizzard" onclick="setSnowMode(\'blizzard\')"><div class="snow-name">Метель</div></div><div class="snow-option" data-snow="none" onclick="setSnowMode(\'none\')"><div class="snow-name">Нет снега</div></div></div>';
@@ -2895,7 +3460,7 @@ function startMiniGame(type){
     var mgArea = $('mgCatchArea');
     var score = 0, timeLeft = 30, running = true;
     var endTime = Date.now()+30000;
-    var spawnInterval = setInterval(function(){ if(!running) return; var f = document.createElement('div'); f.className = 'flake-fly'; f.textContent = '❄️'; f.style.left = rnd(5,85)+'%'; f.style.top = '-40px'; f.style.position = 'absolute'; f.style.transition = 'top 3s linear'; f.style.willChange = 'top'; mgArea.appendChild(f); requestAnimationFrame(function(){ f.style.top = '105%'; }); setTimeout(function(){f.remove();}, 3200); f.onclick = function(){ if(!running) return; score++; var s = $('mgScore'); if(s) s.textContent = score; f.remove(); Sound.coin(); }; }, 400);
+    var spawnInterval = setInterval(function(){ if(!running) return; var f = document.createElement('div'); f.className = 'flake-fly'; f.textContent = '❄️'; f.style.left = rnd(6,82)+'%'; f.style.top = '-46px'; f.style.position = 'absolute'; f.style.transition = 'top 5.2s linear'; f.style.willChange = 'top'; mgArea.appendChild(f); requestAnimationFrame(function(){ f.style.top = '104%'; }); setTimeout(function(){f.remove();}, 5500); f.onclick = function(){ if(!running) return; score++; var s = $('mgScore'); if(s) s.textContent = score; f.remove(); Sound.coin(); }; }, 520);
     var timerInt = setInterval(function(){ timeLeft = Math.max(0, Math.ceil((endTime-Date.now())/1000)); var t = $('mgTimer'); if(t) t.textContent = timeLeft; if(timeLeft <= 0){ clearInterval(timerInt); clearInterval(spawnInterval); running=false; endMinigame('catch', score); } }, 200);
     minigame = {cleanup:function(){clearInterval(spawnInterval);clearInterval(timerInt);running=false;}};
   } else if(type==='memory'){
@@ -3075,24 +3640,33 @@ function startSnowmanGame(){
   snowmanGameScore = 0; snowmanGameLives = 3;
   updateSnowmanUI();
   if(snowmanGameInterval) clearInterval(snowmanGameInterval);
-  snowmanGameInterval = setInterval(function(){
-    if(!$('holeGrid')){ clearInterval(snowmanGameInterval); return; }
-    var holes = document.querySelectorAll('.hole .mole');
-    holes.forEach(function(h){ h.classList.remove('active'); h.dataset.type = ''; });
+  var spawnSnowman = function(){
+    if(!$('holeGrid')) return;
+    var cellList = document.querySelectorAll('.hole');
+    var moles = document.querySelectorAll('.hole .mole');
+    cellList.forEach(function(h){ h.classList.remove('active'); });
+    moles.forEach(function(h){ h.classList.remove('active'); h.dataset.type = ''; });
     var idx = rndInt(0,8);
-    var mole = holes[idx]; if(!mole) return;
-    var isBomb = Math.random() < 0.2;
+    var mole = moles[idx]; if(!mole) return;
+    var isBomb = Math.random() < 0.14;
     mole.textContent = isBomb ? '💣' : '⛄';
     mole.dataset.type = isBomb ? 'bomb' : 'snowman';
     mole.classList.add('active');
-    setTimeout(function(){ if(mole) mole.classList.remove('active'); }, 900);
-  }, 1000);
+    if(mole.parentNode) mole.parentNode.classList.add('active');
+    setTimeout(function(){ if(mole){ mole.classList.remove('active'); if(mole.parentNode) mole.parentNode.classList.remove('active'); } }, 1650);
+  };
+  spawnSnowman();
+  snowmanGameInterval = setInterval(function(){
+    if(!$('holeGrid')){ clearInterval(snowmanGameInterval); snowmanGameInterval = null; return; }
+    spawnSnowman();
+  }, 1750);
 }
 function hitSnowmanHole(idx){
   var holes = document.querySelectorAll('.hole .mole');
   var mole = holes[idx]; if(!mole || !mole.classList.contains('active')) return;
   var type = mole.dataset.type;
   mole.classList.remove('active');
+  if(mole.parentNode) mole.parentNode.classList.remove('active');
   if(type === 'snowman'){ snowmanGameScore++; addMandarins(1); Sound.ding(); }
   else if(type === 'bomb'){ snowmanGameLives--; addMandarins(-5); Sound.hit(); toast('💣 Бомба! -5 🍊'); }
   updateSnowmanUI();
@@ -3190,6 +3764,7 @@ function renderShop(){
   }
   else if(currentShopTab==='wallpapers'){ grid.innerHTML = WALLPAPERS.map(function(w){ var owned = w.id==='wp1'||w.id==='wp2'||w.id==='wpFireplace'||w.id==='wpTree'||w.id==='wpRoof'||State.shop.wallpapers.indexOf(w.id)!==-1; return '<div class="card glass"><div style="height:55px;border-radius:10px;background:'+w.css+'"></div><div class="title">'+w.name+'</div><div style="margin-top:6px">'+(owned ? ('<button class="btn btn-sm" onclick="applyWallpaperChoice(\''+w.id+'\')">Применить</button>') : ('<button class="btn btn-sm btn-gold" onclick="buyWallpaper(\''+w.id+'\')">'+WALLPAPER_PRICE+' ❄️</button>'))+'</div></div>'; }).join(''); }
   else if(currentShopTab==='deco'){ var owned2 = State.shop.deco; var available = DECO_ITEMS.filter(function(d){return owned2.indexOf(d)===-1;}); grid.innerHTML = available.length ? available.map(function(d){ var power = getDecoPower(d); return '<div class="card glass"><div class="big">'+d+'</div><div class="title">Украшение</div><div class="desc" style="color:#ffd166;font-weight:700">⚡ '+power+' ❄️/ч</div><button class="btn btn-sm btn-gold" style="margin-top:6px" onclick="buyDeco(\''+d+'\')">'+DECO_PRICE+' ❄️</button></div>'; }).join('') : '<p style="color:#9fc0dd;padding:14px">Все обычные украшения собраны!</p>'; }
+  else if(currentShopTab==='tree3d'){ var stockInv = (window.Tree3D && window.Tree3D.inventory) ? window.Tree3D.inventory() : {}; grid.innerHTML = '<div class="glass" style="padding:12px 14px;grid-column:1/-1;font-size:12px;color:#cfe7ff;line-height:1.5">Украшения для 3D-ёлки: запас уменьшается, когда ты вешаешь игрушку, и возвращается, когда снимаешь её с ёлки.</div>' + TREE3D_SHOP.map(function(it){ var have = Number(stockInv[it.k] || 0); return '<div class="card glass tree3d-shop-card"><div class="big">' + it.icon + '</div><div class="title">' + it.name + '</div><div class="desc">' + it.desc + '</div><div class="inv">В запасе: ' + have + ' шт.</div><button class="btn btn-sm btn-gold" style="margin-top:6px" onclick="buyTree3DDeco(\'' + it.k + '\')">' + it.price + ' ❄️</button></div>'; }).join(''); }
   else if(currentShopTab==='colors'){ grid.innerHTML = PROFILE_COLORS.map(function(c){ var owned = State.shop.colors.indexOf(c)!==-1; return '<div class="card glass" style="'+(owned&&State.profile.color===c?'border-color:#ffd166':'')+'"><div style="height:40px;border-radius:10px;background:'+c+'"></div>'+(owned ? ('<button class="btn btn-sm" style="margin-top:6px" onclick="State.profile.color=\''+c+'\';saveAll();renderShop();toast(\'Цвет применён!\')">Применить</button>') : ('<button class="btn btn-sm btn-gold" style="margin-top:6px" onclick="buyColor(\''+c+'\')">'+COLOR_PRICE+' ❄️</button>'))+'</div>'; }).join(''); }
   else if(currentShopTab==='icons'){ grid.innerHTML = Object.keys(ICON_PRICES).map(function(icon){ var price = ICON_PRICES[icon]; var owned = State.shop.icons.indexOf(icon)!==-1; return '<div class="card glass '+(State.profile.icon===icon?'selected':'')+'"><div class="big">'+icon+'</div><div class="desc">'+price+' 🍊</div>'+(owned ? ('<button class="btn btn-sm" onclick="State.profile.icon=\''+icon+'\';saveAll();renderShop();renderProfile();toast(\'Иконка выбрана!\')">Выбрать</button>') : ('<button class="btn btn-sm btn-gold" onclick="buyIcon(\''+icon+'\','+price+')">Купить</button>'))+'</div>'; }).join(''); }
   else if(currentShopTab==='homestuff'){
@@ -3219,6 +3794,7 @@ function buySkin(id){ var s = SKINS.find(function(x){return x.id===id;}); if(!s)
 function selectSkin(id){ State.skin = id; State.profile.avatarPhoto = ''; saveAll(); updateHUD(); renderShop(); Sound.click(); toast('Персонаж выбран!'); }
 function buyWallpaper(id){ if(State.coins < WALLPAPER_PRICE){ toast('Недостаточно снежинок!'); return; } State.coins -= WALLPAPER_PRICE; State.shop.wallpapers.push(id); saveAll(); updateHUD(); renderShop(); Sound.win(); toast('Обои куплены!'); }
 function buyDeco(d){ if(State.coins < DECO_PRICE){ toast('Недостаточно снежинок!'); return; } State.coins -= DECO_PRICE; State.shop.deco.push(d); saveAll(); updateHUD(); renderShop(); renderTree(); Sound.win(); toast('Украшение куплено!'); }
+function buyTree3DDeco(k){ var it = TREE3D_SHOP.find(function(x){ return x.k === k; }); if(!it) return; if(State.coins < it.price){ toast('Недостаточно снежинок!'); return; } if(!window.Tree3D || !window.Tree3D.addStock){ toast('Магазин 3D-ёлки ещё загружается'); return; } State.coins -= it.price; window.Tree3D.addStock(k, 1); saveAll(); updateHUD(); renderShop(); Sound.win(); toast('Куплено для 3D-ёлки: ' + it.name + '!'); }
 function buyColor(c){ if(State.coins < COLOR_PRICE){ toast('Недостаточно снежинок!'); return; } State.coins -= COLOR_PRICE; State.shop.colors.push(c); saveAll(); updateHUD(); renderShop(); Sound.win(); toast('Цвет куплен!'); }
 function buyIcon(icon, price){ if(State.mandarins < price){ toast('Недостаточно мандаринов!'); return; } State.mandarins -= price; State.shop.icons.push(icon); saveAll(); updateHUD(); renderShop(); checkAchievements(); Sound.win(); toast('Иконка куплена!', true); }
 function exchangeMandarinsToCoins(){ var el = $('mandarinExchangeAmount'); var amt = parseInt(el.value)||0; if(amt <= 0){ toast('Введите число'); return; } if(State.mandarins < amt){ toast('Недостаточно мандаринов!'); return; } State.mandarins -= amt; State.coins += amt*10; saveAll(); updateHUD(); renderShop(); Sound.coin(); toast('Обмен: '+amt+' 🍊 → +'+(amt*10)+' ❄️'); }
@@ -3256,34 +3832,111 @@ function processVisitStreak(){
     saveAll();
   }
 }
+function dailyStreakIndex(){
+  var streak = Math.max(1, Number(State.streak) || 1);
+  return (streak - 1) % 7;
+}
+function dailyCycleHtml(rewards, idx, icon){
+  return rewards.map(function(v, i){
+    var cls = i < idx ? 'done' : (i === idx ? 'cur' : '');
+    return '<span class="'+cls+'"><b>'+fmtNum(v)+'</b>'+icon+'</span>';
+  }).join('');
+}
 function renderDailyBox(){
-  var reward = $('dailyReward'), btn = $('dailyClaimBtn'), hint = $('dailyHint');
+  var reward = $('dailyReward'), btn = $('dailyClaimBtn'), mReward = $('mandarinDailyReward'), mBtn = $('mandarinDailyClaimBtn');
   if(!reward || !btn) return;
-  var timePassed = Date.now() - State.lastStreakClaim;
-  var ready = timePassed >= STREAK_COOLDOWN;
-  var amount = Math.max(10, State.streak*10);
-  if(ready){
-    reward.innerHTML = '<span class="material-icons-round mi">ac_unit</span><span id="dailyRewardNum">+'+amount+'</span>';
+  var idx = dailyStreakIndex();
+  var day = idx + 1;
+  var snowAmount = SNOW_DAILY_REWARDS[idx];
+  var mandAmount = MANDARIN_DAILY_REWARDS[idx];
+  var snowCycle = $('dailySnowCycle'), mandCycle = $('dailyMandCycle');
+  var cycleKey = String(idx);
+  if(snowCycle && snowCycle.getAttribute('data-idx') !== cycleKey){ snowCycle.innerHTML = dailyCycleHtml(SNOW_DAILY_REWARDS, idx, '❄'); snowCycle.setAttribute('data-idx', cycleKey); }
+  if(mandCycle && mandCycle.getAttribute('data-idx') !== cycleKey){ mandCycle.innerHTML = dailyCycleHtml(MANDARIN_DAILY_REWARDS, idx, '🍊'); mandCycle.setAttribute('data-idx', cycleKey); }
+  var snowBadge = $('dailySnowDayBadge'), mandBadge = $('dailyMandDayBadge');
+  if(snowBadge) snowBadge.textContent = 'День ' + day + ' из 7';
+  if(mandBadge) mandBadge.textContent = 'День ' + day + ' из 7';
+  var snowReady = Date.now() - State.lastStreakClaim >= STREAK_COOLDOWN;
+  if(snowReady){
+    reward.innerHTML = '<span class="material-icons-round mi">ac_unit</span><span id="dailyRewardNum">+'+fmtNum(snowAmount)+'</span>';
     reward.classList.add('ready'); btn.disabled = false;
-    btn.innerHTML = '<span class="material-icons-round mi">redeem</span><span id="dailyBtnText">Забрать награду</span>';
-    if(hint) hint.textContent = 'Награда готова!';
+    btn.innerHTML = '<span class="material-icons-round mi">redeem</span><span id="dailyBtnText">Забрать снежинки</span>';
   } else {
-    var rem = STREAK_COOLDOWN - timePassed;
+    var rem = STREAK_COOLDOWN - (Date.now() - State.lastStreakClaim);
     reward.classList.remove('ready');
-    reward.innerHTML = '<span class="material-icons-round mi">ac_unit</span><span id="dailyRewardNum">Следующая: +'+amount+'</span>';
+    reward.innerHTML = '<span class="material-icons-round mi">ac_unit</span><span id="dailyRewardNum">Следующая: +'+fmtNum(snowAmount)+'</span>';
     btn.disabled = true;
     btn.innerHTML = '<span class="material-icons-round mi">schedule</span><span id="dailyBtnText">'+fmtTime(rem)+'</span>';
-    if(hint) hint.textContent = 'Через '+fmtTime(rem)+'.';
   }
+  if(mReward && mBtn){
+    var mandReady = Date.now() - State.lastMandarinClaim >= STREAK_COOLDOWN;
+    if(mandReady){
+      mReward.innerHTML = '<span class="material-icons-round mi" style="color:#ffb347">circle</span><span id="mandarinDailyRewardNum">+'+fmtNum(mandAmount)+'</span>';
+      mReward.classList.add('ready'); mBtn.disabled = false;
+      mBtn.innerHTML = '<span class="material-icons-round mi">redeem</span><span id="mandarinDailyBtnText">Забрать мандарины</span>';
+    } else {
+      var rem2 = STREAK_COOLDOWN - (Date.now() - State.lastMandarinClaim);
+      mReward.classList.remove('ready');
+      mReward.innerHTML = '<span class="material-icons-round mi" style="color:#ffb347">circle</span><span id="mandarinDailyRewardNum">Следующая: +'+fmtNum(mandAmount)+'</span>';
+      mBtn.disabled = true;
+      mBtn.innerHTML = '<span class="material-icons-round mi">schedule</span><span id="mandarinDailyBtnText">'+fmtTime(rem2)+'</span>';
+    }
+  }
+  var hint = $('dailyHint');
+  if(hint) hint.textContent = 'Серия: ' + Math.max(1, State.streak || 1) + ' дн. • Награды идут по кругу каждые 7 дней.';
 }
 var dailyInterval = null;
 function startDailyTimer(){ if(dailyInterval) return; dailyInterval = setInterval(function(){ var sm = $('sec-menu'); if(sm && sm.classList.contains('active') && document.visibilityState === 'visible') renderDailyBox(); }, 2000); }
+function playRewardPackAnimation(kind, amount){
+  var old = $('packRewardOverlay'); if(old && old.parentNode) old.parentNode.removeChild(old);
+  var isSnow = kind === 'snow';
+  var item = isSnow ? '❄️' : '🍊';
+  var n = isSnow ? 10 : 8;
+  var items = '';
+  for(var i=0;i<n;i++){
+    var dx = Math.round((i - (n-1)/2) * (isSnow ? 26 : 33));
+    var rot = ((i % 2 ? 1 : -1) * (20 + (i*17) % 35));
+    items += '<span class="pack-item" style="--i:'+i+';--dx:'+dx+'px;--rot:'+rot+'deg">'+item+'</span>';
+  }
+  var overlay = document.createElement('div');
+  overlay.id = 'packRewardOverlay';
+  overlay.className = 'pack-overlay';
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.innerHTML =
+    '<div class="pack-stage">'+
+      '<div class="pack-glow"></div>'+
+      '<div class="pack-label">'+(isSnow ? 'Упаковываем снежинки…' : 'Упаковываем мандарины…')+'</div>'+
+      '<div class="pack-items">'+items+'</div>'+
+      '<div class="pack-box '+(isSnow ? 'snow' : 'mandarin')+'">'+
+        '<div class="pack-lid"></div>'+
+        '<div class="pack-box-body"><span class="pack-mark">'+(isSnow ? '❄️' : '🍊')+'</span></div>'+
+        '<div class="pack-ribbon-v"></div>'+
+        '<div class="pack-ribbon-h"></div>'+
+        '<div class="pack-bow">🎀</div>'+
+      '</div>'+
+      '<div class="pack-amount">+'+fmtNum(amount)+' '+(isSnow ? '❄️' : '🍊')+'</div>'+
+    '</div>';
+  document.body.appendChild(overlay);
+  if(window.TgEmoji && typeof window.TgEmoji.refresh === 'function'){ try{ window.TgEmoji.refresh(); }catch(e){} }
+  setTimeout(function(){ if(overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 3550);
+}
 function claimStreakReward(){
   var timePassed = Date.now() - State.lastStreakClaim;
   if(timePassed < STREAK_COOLDOWN){ toast('Подожди '+fmtTime(STREAK_COOLDOWN-timePassed)); return; }
-  var reward = Math.max(10, State.streak * 10);
+  var reward = SNOW_DAILY_REWARDS[dailyStreakIndex()];
   addCoins(reward); State.lastStreakClaim = Date.now(); saveAll();
-  toast('🔥 Награда: +'+reward+' ❄️', true); renderDailyBox();
+  Sound.win();
+  playRewardPackAnimation('snow', reward);
+  toast('❄️ Награда: +'+fmtNum(reward)+' снежинок', true); renderDailyBox(); updateHUD();
+}
+function claimMandarinReward(){
+  var timePassed = Date.now() - State.lastMandarinClaim;
+  if(timePassed < STREAK_COOLDOWN){ toast('Подожди '+fmtTime(STREAK_COOLDOWN-timePassed)); return; }
+  var reward = MANDARIN_DAILY_REWARDS[dailyStreakIndex()];
+  addMandarins(reward); State.lastMandarinClaim = Date.now(); saveAll();
+  Sound.win();
+  playRewardPackAnimation('mandarin', reward);
+  toast('🍊 Награда: +'+fmtNum(reward)+' мандаринов', true); renderDailyBox(); updateHUD();
 }
 
 /* ============ НОВОГОДНИЙ ПОДАРОК ============ */
@@ -5134,6 +5787,61 @@ function openFullscreen(type){
     title.textContent = 'Фейерверк';
     body.innerHTML = '<div class="glass fs-inner"><canvas id="fwCanvas"></canvas><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0"><button class="btn btn-sm" onclick="clearFireworks()">Очистить</button><span style="font-size:12px;color:#9fc0dd;align-self:center">Кликни по полю — салют!</span></div></div>';
     initFireworks();
+  } else if(type==='fishing'){
+    title.textContent = 'Рыбалка';
+    body.innerHTML = '<div class="glass fs-inner fishing-inner">'+
+      '<div class="fishing-head"><div><div class="fh-title"><span class="material-icons-round mi">phishing</span>Рыбалка</div><span class="fh-sub">Зимняя прорубь, удочка и стайка рыбок под льдом</span></div><span class="fishing-soon-badge">Скоро</span></div>'+
+      '<div class="fishing-stage">'+
+        '<svg class="fishing-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Анимация: рыбак с удочкой ловит рыбу в проруби">'+
+          '<defs>'+
+            '<linearGradient id="fsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081a38"/><stop offset=".55" stop-color="#123e70"/><stop offset="1" stop-color="#2c6fa6"/></linearGradient>'+
+            '<linearGradient id="fsWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4f86"/><stop offset=".5" stop-color="#0a3566"/><stop offset="1" stop-color="#041d3c"/></linearGradient>'+
+            '<linearGradient id="fsIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fcff"/><stop offset="1" stop-color="#a9d8f3"/></linearGradient>'+
+            '<radialGradient id="fsMoon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#ffd166"/></radialGradient>'+
+            '<linearGradient id="fsCoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f26b4e"/><stop offset="1" stop-color="#b8342d"/></linearGradient>'+
+          '</defs>'+
+          '<rect width="1200" height="700" fill="url(#fsSky)"/>'+
+          '<circle cx="960" cy="118" r="82" fill="#ffd166" opacity=".12"/><circle cx="960" cy="118" r="48" fill="url(#fsMoon)" opacity=".96"/>'+
+          '<circle class="star-twinkle" cx="140" cy="86" r="3" fill="#ffffff"/><circle class="star-twinkle" cx="310" cy="140" r="2.5" fill="#d6f3ff"/><circle class="star-twinkle" cx="520" cy="70" r="3.2" fill="#ffffff"/><circle class="star-twinkle" cx="700" cy="132" r="2.4" fill="#fff1b8"/><circle class="star-twinkle" cx="1100" cy="80" r="3" fill="#ffffff"/><circle class="star-twinkle" cx="840" cy="60" r="2.4" fill="#d6f3ff"/>'+
+          '<path d="M0 436 Q 170 350 350 420 T 720 404 T 1200 372 L1200 500 L0 500 Z" fill="#8bb9dc" opacity=".72"/>'+
+          '<path d="M0 458 Q 220 392 430 452 T 820 446 T 1200 430 L1200 520 L0 520 Z" fill="#dff3ff"/>'+
+          '<ellipse cx="430" cy="500" rx="52" ry="11" fill="#0a2342" opacity=".22"/>'+
+          '<rect x="0" y="470" width="1200" height="58" fill="url(#fsIce)"/>'+
+          '<path d="M0 514 Q 180 504 360 514 T 760 514 T 1200 512 L1200 534 L0 534 Z" fill="#89bfe2"/>'+
+          '<rect x="0" y="532" width="1200" height="168" fill="url(#fsWater)"/>'+
+          '<path d="M0 546 Q 120 532 240 546 T 480 546 T 720 546 T 960 546 T 1200 546 L1200 576 L0 576 Z" fill="#1a629e" opacity=".55"/>'+
+          '<ellipse class="ripple" cx="778" cy="492" rx="86" ry="22" fill="none" stroke="#d6f3ff" stroke-width="3"/>'+
+          '<ellipse class="ripple ripple2" cx="778" cy="492" rx="66" ry="15" fill="none" stroke="#8fd8ff" stroke-width="2.5"/>'+
+          '<ellipse cx="778" cy="492" rx="82" ry="21" fill="#04162e"/><ellipse cx="778" cy="492" rx="70" ry="15" fill="#0b4a84"/><ellipse cx="778" cy="496" rx="48" ry="8" fill="#0a3566" opacity=".8"/>'+
+          '<g transform="translate(0,558)"><g class="fish fish-swim fish1"><ellipse cx="0" cy="0" rx="34" ry="16" fill="#ffb347"/><polygon points="30,0 58,-15 58,15" fill="#ff8a2a"/><path d="M-6 -14 Q 6 -30 16 -13 Z" fill="#ffd28a"/><circle cx="-19" cy="-4" r="3.2" fill="#06213d"/><path d="M-10 -2 Q -4 4 4 -2" fill="none" stroke="#b9671c" stroke-width="2.4" stroke-linecap="round"/></g></g>'+
+          '<g transform="translate(0,600)"><g class="fish fish-swim fish2"><ellipse cx="0" cy="0" rx="30" ry="14" fill="#7ee2a8"/><polygon points="26,0 50,-13 50,13" fill="#42b77e"/><circle cx="-16" cy="-4" r="3" fill="#06213d"/><path d="M-6 -12 Q 4 -24 14 -11 Z" fill="#b8f5d1"/></g></g>'+
+          '<g transform="translate(0,636)"><g class="fish fish-swim fish3"><ellipse cx="0" cy="0" rx="27" ry="12.5" fill="#ffd166"/><polygon points="24,0 46,-12 46,12" fill="#f0a536"/><circle cx="-14" cy="-3" r="2.8" fill="#06213d"/><path d="M-4 -11 Q 4 -21 12 -10 Z" fill="#fff0b8"/></g></g>'+
+          '<g transform="translate(0,674)"><g class="fish fish-swim fish4"><ellipse cx="0" cy="0" rx="24" ry="11" fill="#ff9db0"/><polygon points="21,0 40,-10 40,10" fill="#e0647d"/><circle cx="-12" cy="-3" r="2.6" fill="#06213d"/></g></g>'+
+          '<g transform="translate(0,618)"><g class="fish fish-swim fish5"><ellipse cx="0" cy="0" rx="20" ry="9" fill="#9fd8ff"/><polygon points="17,0 34,-9 34,9" fill="#5aa7de"/><circle cx="-10" cy="-2.5" r="2.3" fill="#06213d"/></g></g>'+
+          '<g class="fish-bite"><ellipse cx="0" cy="0" rx="32" ry="15" fill="#8fd8ff"/><polygon points="28,0 54,-14 54,14" fill="#4b96d1"/><path d="M-6 -13 Q 6 -27 15 -12 Z" fill="#d6f3ff"/><circle cx="-18" cy="-4" r="3" fill="#06213d"/></g>'+
+          '<g class="fisher-bob">'+
+            '<rect x="424" y="424" width="24" height="52" rx="8" fill="#17324f"/><rect x="464" y="424" width="24" height="52" rx="8" fill="#17324f"/>'+
+            '<ellipse cx="434" cy="480" rx="23" ry="8" fill="#0d223a"/><ellipse cx="478" cy="480" rx="23" ry="8" fill="#0d223a"/>'+
+            '<path d="M420 346 Q 468 314 516 346 L 526 454 Q 470 474 412 454 Z" fill="url(#fsCoat)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>'+
+            '<rect x="416" y="406" width="100" height="11" rx="5" fill="#2a2a3a" opacity=".65"/>'+
+            '<path d="M412 452 Q 470 472 526 452" fill="none" stroke="#fff3df" stroke-width="11" stroke-linecap="round" opacity=".92"/>'+
+            '<rect x="438" y="334" width="64" height="17" rx="8" fill="#ffd166"/><rect x="500" y="347" width="14" height="34" rx="7" fill="#ffd166"/>'+
+            '<circle cx="470" cy="310" r="31" fill="#ffd7b3"/><circle cx="458" cy="311" r="3.2" fill="#1a2a3d"/><path d="M461 323 Q 470 330 480 322" fill="none" stroke="#9b4d3a" stroke-width="2.8" stroke-linecap="round"/>'+
+            '<path d="M436 296 Q 470 264 504 296 L 502 312 L 438 312 Z" fill="#d94a3d"/><rect x="430" y="306" width="80" height="13" rx="6.5" fill="#f6f9ff"/><circle cx="470" cy="268" r="10" fill="#ffffff"/>'+
+            '<path d="M505 356 Q 522 366 532 382" fill="none" stroke="#e85743" stroke-width="24" stroke-linecap="round"/><circle cx="536" cy="386" r="14" fill="#ffd166" stroke="#fff3df" stroke-width="3"/>'+
+            '<g class="rod-jerk">'+
+              '<path d="M528 388 L 742 268" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>'+
+              '<path d="M512 398 L 548 378" fill="none" stroke="#3a2412" stroke-width="10" stroke-linecap="round"/>'+
+              '<circle cx="556" cy="386" r="12" fill="#d6f1ff" stroke="#0d2a4a" stroke-width="3"/>'+
+              '<path d="M742 268 Q 770 300 776 360 L780 488" fill="none" stroke="#e6f6ff" stroke-width="2.2" stroke-linecap="round" opacity=".92"/>'+
+              '<g class="bobber-dip"><circle cx="780" cy="490" r="10" fill="#ff5a5f" stroke="#ffffff" stroke-width="3"/><circle cx="780" cy="482" r="5" fill="#ffffff"/></g>'+
+            '</g>'+
+          '</g>'+
+          '<circle class="flake-fall" cx="160" cy="-10" r="4" fill="#ffffff" opacity=".85"/><circle class="flake-fall" cx="360" cy="-20" r="3" fill="#ffffff" opacity=".8"/><circle class="flake-fall" cx="610" cy="-10" r="3.5" fill="#ffffff" opacity=".85"/><circle class="flake-fall" cx="890" cy="-20" r="3" fill="#ffffff" opacity=".8"/><circle class="flake-fall" cx="1090" cy="-10" r="4" fill="#ffffff" opacity=".85"/>'+
+        '</svg>'+
+        '<div class="fishing-caption">Анимация-превью • полная игра появится совсем скоро</div>'+
+      '</div>'+
+    '</div>';
   }
 }
 function closeFullscreen(){
@@ -5245,6 +5953,7 @@ window.buySkin = buySkin;
 window.selectSkin = selectSkin;
 window.buyWallpaper = buyWallpaper;
 window.buyDeco = buyDeco;
+window.buyTree3DDeco = buyTree3DDeco;
 window.buyColor = buyColor;
 window.buyIcon = buyIcon;
 window.exchangeMandarinsToCoins = exchangeMandarinsToCoins;
@@ -5258,6 +5967,8 @@ window.shareAchievementsTop = shareAchievementsTop;
 window.shareAchievements = shareAchievements;
 window.renderDailyBox = renderDailyBox;
 window.claimStreakReward = claimStreakReward;
+window.claimMandarinReward = claimMandarinReward;
+window.playRewardPackAnimation = playRewardPackAnimation;
 window.checkNewYearBanner = checkNewYearBanner;
 window.openNewYearGift = openNewYearGift;
 window.buildGarland = buildGarland;
@@ -5399,7 +6110,7 @@ function init(){
     setTimeout(function(){ Ads.showBanner('bottom'); }, 1500);
     var adTopClose = $('adTopClose'); if(adTopClose) adTopClose.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); Ads.closeBanner('top'); });
     var adBottomClose = $('adBottomClose'); if(adBottomClose) adBottomClose.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); Ads.closeBanner('bottom'); });
-    setTimeout(function(){ var splash = $('splash'); if(splash){ splash.classList.add('hide'); setTimeout(function(){ if(splash.parentNode) splash.remove(); }, 700); } }, 2200);
+    setTimeout(function(){ var splash = $('splash'); if(splash){ splash.classList.add('hide'); setTimeout(function(){ if(splash.parentNode) splash.remove(); }, 700); } }, 3200);
     document.addEventListener('keydown', function(e){
       if(e.key !== 'Escape') return;
       var cfs = $('clockFullscreen'); if(cfs && cfs.classList.contains('show')){ closeClockFullscreen(); return; }
@@ -7718,6 +8429,7 @@ var TYPES = {
   rare:    { name:'Редкая',   icon:'💎', pts:12, minLevel:2 }
 };
 var ORDER = ['ball','garland','tinsel','gift','star','rare'];
+var DEFAULT_INV = { ball: 12, garland: 3, tinsel: 2, gift: 3, star: 2, rare: 0 };
 var COLORS = [0xe63946, 0xffd166, 0x4cc9f0, 0xb5179e, 0x2a9d8f, 0xf77f00, 0xf1faee];
 var REWARDS = [
   {coins:500,  mand:10,  tickets:1},
@@ -7744,27 +8456,42 @@ var Store = {
       return true;
     });
     decos.forEach(function(x, i){ if(!x.uid) x.uid = 'd' + i + '_' + Math.random().toString(36).slice(2,7); });
-    return { level: Math.max(0, Math.min(10, Number(d.level) || 0)), decos: decos };
+    var inv = {};
+    Object.keys(TYPES).forEach(function(k){
+      var raw = d.inv && typeof d.inv[k] === 'number' ? d.inv[k] : DEFAULT_INV[k];
+      inv[k] = Math.max(0, Math.floor(raw || 0));
+    });
+    return { level: Math.max(0, Math.min(10, Number(d.level) || 0)), decos: decos, inv: inv };
   },
   write: function(){
-    lsSet('snowtimes_tree3d', { level: S.level, decos: S.decos });
+    lsSet('snowtimes_tree3d', { level: S.level, decos: S.decos, inv: S.inv });
   }
 };
 
 var S = {
   built: false, open: false, raf: 0, yaw: 0.35, zoom: 8.2, time: 0, last: 0,
   mode: 'decorate', auto: false, sel: 'ball',
-  decos: [], level: 0, points: 0, points0: 0,
+  decos: [], inv: {}, level: 0, points: 0, points0: 0,
   dragging: false, moved: false, px: 0, py: 0,
   uid: 1, garlandMats: [], starMat: null
 };
 (function initStore(){
   var d = Store.read();
   S.decos = d.decos;
+  S.inv = d.inv;
   S.level = d.level;
   S.points = d.decos.reduce(function(s, x){ return s + (TYPES[x.t] ? TYPES[x.t].pts : 0); }, 0);
   S.points0 = S.points;
 })();
+function invCount(k){ return Math.max(0, Math.floor((S.inv && S.inv[k]) || 0)); }
+function addStock(k, n){
+  if(!TYPES[k]) return false;
+  S.inv[k] = Math.max(0, invCount(k) + (Number(n) || 0));
+  Store.write();
+  updateHud();
+  updateBanner();
+  return true;
+}
 
 function levelFor(points){
   var lv = 0;
@@ -8093,6 +8820,12 @@ function placeAt(local){
 function nextUid(){ return 'd' + (++S.uid) + '_' + Date.now().toString(36).slice(-3); }
 
 function addDeco(d){
+  if(!TYPES[d.t]) return false;
+  if(invCount(d.t) < 1){
+    if(typeof toast === 'function') toast('Украшения закончились — купи ещё в магазине «Ёлка 3D»');
+    return false;
+  }
+  S.inv[d.t] = invCount(d.t) - 1;
   d.uid = nextUid();
   S.decos.push(d);
   if(decoGroup) decoGroup.add(buildDeco(d));
@@ -8120,6 +8853,7 @@ function removeDeco(uid){
   if(i < 0) return;
   var d = S.decos[i];
   S.decos.splice(i,1);
+  if(TYPES[d.t]) S.inv[d.t] = invCount(d.t) + 1;
   S.points = Math.max(0, S.points - (TYPES[d.t] ? TYPES[d.t].pts : 0));
   S.level = Math.min(S.level, levelFor(S.points));
   Store.write();
@@ -8220,11 +8954,12 @@ function renderPalette(){
   ORDER.forEach(function(k){
     var t = TYPES[k];
     var locked = t.minLevel && S.level < t.minLevel;
-    var count = S.decos.filter(function(d){ return d.t === k; }).length;
-    html += '<button class="t3dp' + (S.sel === k ? ' on' : '') + (locked ? ' locked' : '') + '" onclick="selectTree3DDeco(\'' + k + '\')">' +
+    var have = invCount(k);
+    var empty = have < 1 && !locked;
+    html += '<button class="t3dp' + (S.sel === k ? ' on' : '') + (locked ? ' locked' : '') + (empty ? ' empty' : '') + '" onclick="selectTree3DDeco(\'' + k + '\')">' +
       '<span class="ic">' + t.icon + '</span>' +
       '<span class="nm">' + t.name + '</span>' +
-      '<span class="pt">+' + t.pts + ' · ' + count + '</span>' +
+      '<span class="pt">+' + t.pts + ' · ' + have + ' шт.</span>' +
       (locked ? '<span class="lk">с ур.' + t.minLevel + '</span>' : '') +
       '</button>';
   });
@@ -8311,12 +9046,16 @@ window.setTree3DMode = function(mode){
   if(pal) pal.style.display = S.mode === 'view' ? 'none' : 'flex';
   if(hint) hint.textContent = S.mode === 'view'
     ? 'Режим просмотра • крути ёлку пальцем или мышкой'
-    : 'Выбери украшение, тапни по ёлке • тап по украшению — снять';
+    : 'Выбери украшение (запас уменьшается), тапни по ёлке • тап по украшению — снять';
 };
 window.selectTree3DDeco = function(k){
   if(!TYPES[k]) return;
   if(TYPES[k].minLevel && S.level < TYPES[k].minLevel){
     if(typeof toast === 'function') toast('Редкая игрушка откроется со ' + TYPES[k].minLevel + ' уровня 💎');
+    return;
+  }
+  if(invCount(k) < 1){
+    if(typeof toast === 'function') toast('Украшения закончились — купи их в магазине «Ёлка 3D»');
     return;
   }
   S.sel = k;
@@ -8326,6 +9065,7 @@ window.tree3dRotate = function(dir){ S.yaw += (dir || 1) * 0.35; };
 window.tree3dReset = function(){
   if(!S.decos.length) return;
   if(!confirm('Снять все украшения с 3D-ёлки?')) return;
+  S.decos.forEach(function(d){ if(TYPES[d.t]) S.inv[d.t] = invCount(d.t) + 1; });
   S.decos = [];
   S.points = 0;
   S.level = 0;
@@ -8338,7 +9078,10 @@ window.tree3dReset = function(){
 window.Tree3D = {
   bonus: function(){ return S.points; },
   count: function(){ return S.decos.length; },
-  level: function(){ return S.level; }
+  level: function(){ return S.level; },
+  stock: function(k){ return invCount(k); },
+  inventory: function(){ return Object.assign({}, S.inv); },
+  addStock: function(k, n){ return addStock(k, n); }
 };
 function updateBanner(){
   var sub = document.querySelector('.tree3d-banner .tb-txt span');
@@ -9366,6 +10109,604 @@ function start(){
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else start();
+})();
+
+</script>
+<style id="tg-emoji-css">
+.tg-emj-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;width:1.08em;height:1.08em;vertical-align:-.16em;line-height:1;flex:0 0 auto;text-indent:0;overflow:visible}
+.tg-emj-src{display:inline-flex;align-items:center;justify-content:center;width:100%;height:100%;line-height:1;font-size:1em}
+.tg-emj{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;opacity:0;transition:opacity .16s ease;pointer-events:none;user-select:none;-webkit-user-drag:none;border-radius:.18em}
+.tg-emj.tg-loaded{opacity:1}
+.tg-emj-wrap.tg-failed .tg-emj{display:none}
+.tg-emj-wrap.tg-failed .tg-emj-src{display:inline-flex}
+</style>
+<script id="tg-emoji-fx">
+(function(){
+'use strict';
+if(window.__tgEmojiFx) return;
+window.__tgEmojiFx = true;
+var BASE = 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/';
+var MAP = {
+'🐻‍❄':'Animals and Nature/Polar Bear.webp',
+'👨‍🍳':'Food and Drink/Cooking.webp',
+'🧑‍🍳':'Food and Drink/Cooking.webp',
+'🧑‍🎄':'People/Mx Claus.webp',
+'☃':'Animals and Nature/Snowman.webp',
+'☕':'Food and Drink/Hot Beverage.webp',
+'⚙':'Objects/Toolbox.webp',
+'⚠':'Symbols/Exclamation Mark.webp',
+'⚡':'Animals and Nature/High Voltage.webp',
+'⚪':'Symbols/White Heart.webp',
+'⛄':'Animals and Nature/Snowman Without Snow.webp',
+'⛑':'Objects/Military Helmet.webp',
+'✅':'Symbols/Check Mark Button.webp',
+'✏':'Objects/Pencil.webp',
+'✨':'Activity/Sparkles.webp',
+'❄':'Animals and Nature/Snowflake.webp',
+'❌':'Symbols/Cross Mark.webp',
+'❓':'Symbols/Question Mark.webp',
+'⭐':'Animals and Nature/Star.webp',
+'🌆':'Travel and Places/House.webp',
+'🌈':'Animals and Nature/Rainbow.webp',
+'🌌':'Travel and Places/Rocket.webp',
+'🌙':'Animals and Nature/Waxing Crescent Moon.webp',
+'🌟':'Animals and Nature/Glowing Star.webp',
+'🌠':'Animals and Nature/Glowing Star.webp',
+'🌨':'Animals and Nature/Cloud With Snow.webp',
+'🌭':'Food and Drink/Hot Dog.webp',
+'🌰':'Food and Drink/Cookie.webp',
+'🌲':'Animals and Nature/Evergreen Tree.webp',
+'🌳':'Animals and Nature/Deciduous Tree.webp',
+'🌸':'Animals and Nature/Cherry Blossom.webp',
+'🌾':'Animals and Nature/Herb.webp',
+'🌿':'Animals and Nature/Herb.webp',
+'🍅':'Food and Drink/Strawberry.webp',
+'🍇':'Food and Drink/Strawberry.webp',
+'🍊':'Symbols/Orange Heart.webp',
+'🍋':'Food and Drink/Banana.webp',
+'🍎':'Food and Drink/Strawberry.webp',
+'🍗':'Food and Drink/Poultry Leg.webp',
+'🍩':'Food and Drink/Doughnut.webp',
+'🍪':'Food and Drink/Cookie.webp',
+'🍫':'Food and Drink/Chocolate Bar.webp',
+'🍬':'Food and Drink/Lollipop.webp',
+'🍭':'Food and Drink/Lollipop.webp',
+'🍳':'Food and Drink/Cooking.webp',
+'🍽':'Food and Drink/Fork And Knife With Plate.webp',
+'🎀':'Symbols/Heart With Ribbon.webp',
+'🎁':'Objects/Shopping Bags.webp',
+'🎄':'Activity/Christmas Tree.webp',
+'🎅':'People/Santa Claus.webp',
+'🎆':'Activity/Fireworks.webp',
+'🎇':'Activity/Sparkler.webp',
+'🎈':'Activity/Balloon.webp',
+'🎉':'Activity/Party Popper.webp',
+'🎊':'Activity/Confetti Ball.webp',
+'🎎':'Activity/Performing Arts.webp',
+'🎏':'Activity/Balloon.webp',
+'🎐':'Activity/Sparkles.webp',
+'🎓':'Objects/Graduation Cap.webp',
+'🎟':'Activity/Admission Tickets.webp',
+'🎠':'Animals and Nature/Horse.webp',
+'🎡':'Travel and Places/Roller Coaster.webp',
+'🎥':'Objects/Television.webp',
+'🎨':'Activity/Artist Palette.webp',
+'🎩':'Objects/Top Hat.webp',
+'🎪':'Activity/Performing Arts.webp',
+'🎭':'Activity/Performing Arts.webp',
+'🎮':'Activity/Video Game.webp',
+'🎯':'Symbols/Check Mark Button.webp',
+'🎰':'Activity/Video Game.webp',
+'🎵':'Objects/Musical Note.webp',
+'🎶':'Objects/Musical Notes.webp',
+'🏅':'Activity/Sports Medal.webp',
+'🏆':'Activity/Trophy.webp',
+'🏘':'Travel and Places/House.webp',
+'🏙':'Travel and Places/Classical Building.webp',
+'🏠':'Travel and Places/House.webp',
+'🏦':'Travel and Places/Classical Building.webp',
+'🏪':'Objects/Shopping Bags.webp',
+'🏮':'Objects/Light Bulb.webp',
+'🏰':'Travel and Places/Classical Building.webp',
+'🐟':'Animals and Nature/Fish.webp',
+'🐦':'Animals and Nature/Bird.webp',
+'🐧':'Animals and Nature/Penguin.webp',
+'🐰':'Animals and Nature/Rabbit Face.webp',
+'🐱':'Animals and Nature/Cat Face.webp',
+'🐲':'Smileys/Goblin.webp',
+'🐶':'Animals and Nature/Dog Face.webp',
+'🐺':'Animals and Nature/Fox.webp',
+'👆':'People/Backhand Index Pointing Up.webp',
+'👋':'People/Waving Hand.webp',
+'👑':'Objects/Crown.webp',
+'👒':'Objects/Top Hat.webp',
+'👤':'People/Bust In Silhouette.webp',
+'👥':'People/Busts In Silhouette.webp',
+'👸':'Objects/Crown.webp',
+'👽':'Smileys/Alien.webp',
+'💌':'Symbols/Love Letter.webp',
+'💎':'Objects/Gem Stone.webp',
+'💠':'Objects/Gem Stone.webp',
+'💡':'Objects/Light Bulb.webp',
+'💣':'Objects/Bomb.webp',
+'💨':'Symbols/Dizzy.webp',
+'💩':'Smileys/Pile Of Poo.webp',
+'💫':'Symbols/Dizzy.webp',
+'💰':'Objects/Money Bag.webp',
+'💾':'Objects/Laptop.webp',
+'📄':'Objects/Memo.webp',
+'📅':'Objects/Tear Off Calendar.webp',
+'📝':'Objects/Memo.webp',
+'📢':'Objects/Megaphone.webp',
+'📤':'Objects/Outbox Tray.webp',
+'📦':'Objects/Toolbox.webp',
+'📮':'Objects/Incoming Envelope.webp',
+'📷':'Objects/Television.webp',
+'📸':'Objects/Television.webp',
+'🔀':'Symbols/Currency Exchange.webp',
+'🔇':'Smileys/Zipper Mouth Face.webp',
+'🔊':'Objects/Musical Notes.webp',
+'🔒':'Objects/Locked With Key.webp',
+'🔓':'Objects/Key.webp',
+'🔔':'Objects/Megaphone.webp',
+'🔤':'Objects/Keyboard.webp',
+'🔥':'Animals and Nature/Fire.webp',
+'🔪':'Food and Drink/Fork And Knife With Plate.webp',
+'🔭':'Objects/Telescope.webp',
+'🔮':'Activity/Crystal Ball.webp',
+'🔴':'Symbols/Red Heart.webp',
+'🔵':'Symbols/Blue Heart.webp',
+'🔶':'Symbols/Orange Heart.webp',
+'🔷':'Symbols/Blue Heart.webp',
+'🔸':'Animals and Nature/Star.webp',
+'🔹':'Animals and Nature/Glowing Star.webp',
+'🕊':'Animals and Nature/Dove.webp',
+'🕯':'Animals and Nature/Fire.webp',
+'🕰':'Objects/Hourglass Done.webp',
+'🕵':'Smileys/Disguised Face.webp',
+'🕸':'Animals and Nature/Spider Web.webp',
+'🖱':'Objects/Keyboard.webp',
+'🖼':'Activity/Artist Palette.webp',
+'🗑':'Objects/Inbox Tray.webp',
+'🗼':'Travel and Places/Classical Building.webp',
+'😔':'Smileys/Pensive Face.webp',
+'🙂':'Smileys/Slightly Smiling Face.webp',
+'🚀':'Travel and Places/Rocket.webp',
+'🚪':'Travel and Places/House.webp',
+'🛋':'Travel and Places/House.webp',
+'🛏':'Smileys/Sleeping Face.webp',
+'🛡':'Objects/Locked With Key.webp',
+'🛷':'People/Santa Claus.webp',
+'🟠':'Symbols/Orange Heart.webp',
+'🟡':'Symbols/Yellow Heart.webp',
+'🟢':'Symbols/Green Heart.webp',
+'🟣':'Symbols/Purple Heart.webp',
+'🟤':'Symbols/Brown Heart.webp',
+'🥂':'Food and Drink/Clinking Glasses.webp',
+'🥇':'Activity/1st Place Medal.webp',
+'🥒':'Animals and Nature/Herb.webp',
+'🥔':'Food and Drink/French Fries.webp',
+'🥕':'Food and Drink/Strawberry.webp',
+'🥗':'Food and Drink/Fork And Knife With Plate.webp',
+'🥚':'Food and Drink/Cooking.webp',
+'🥛':'Food and Drink/Glass Of Milk.webp',
+'🥣':'Food and Drink/Oden.webp',
+'🥫':'Food and Drink/Canned Food.webp',
+'🥬':'Animals and Nature/Herb.webp',
+'🥾':'People/Foot.webp',
+'🦄':'Animals and Nature/Unicorn.webp',
+'🦉':'Animals and Nature/Owl.webp',
+'🦊':'Animals and Nature/Fox.webp',
+'🦌':'Animals and Nature/Deer.webp',
+'🧀':'Food and Drink/Pizza.webp',
+'🧊':'Animals and Nature/Snowflake.webp',
+'🧙':'People/Mx Claus.webp',
+'🧝':'People/Mx Claus.webp',
+'🧠':'Smileys/Nerd Face.webp',
+'🧢':'Smileys/Cowboy Hat Face.webp',
+'🧣':'Smileys/Cold Face.webp',
+'🧤':'People/Raised Hand.webp',
+'🧦':'People/Foot.webp',
+'🧨':'Activity/Firecracker.webp',
+'🧱':'Travel and Places/Classical Building.webp',
+'🧸':'Animals and Nature/Bear.webp',
+'🧺':'Objects/Shopping Bags.webp',
+'🪅':'Activity/Party Popper.webp',
+'🪐':'Travel and Places/Rocket.webp',
+'🪓':'Objects/Toolbox.webp',
+'🪔':'Objects/Light Bulb.webp',
+'🪖':'Objects/Military Helmet.webp',
+'🪨':'Objects/Sponge.webp',
+'🪩':'Activity/Mirror Ball.webp',
+'🪴':'Animals and Nature/Seedling.webp',
+'🪵':'Animals and Nature/Evergreen Tree.webp',
+'🫛':'Animals and Nature/Herb.webp'
+};
+var KEYS = Object.keys(MAP).sort(function(a,b){ return b.length - a.length; });
+function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+var RE = new RegExp('(' + KEYS.map(esc).join('|') + ')\\uFE0F?', 'g');
+var SKIP = { SCRIPT:1, STYLE:1, NOSCRIPT:1, TEXTAREA:1, OPTION:1, INPUT:1, TITLE:1, TEMPLATE:1 };
+var io = null;
+function loaded(img){
+  img.classList.add('tg-loaded');
+  var w = img.parentNode;
+  if(w) w.classList.add('tg-ready');
+}
+function failed(img){
+  var w = img.parentNode;
+  if(!w) return;
+  w.classList.remove('tg-pending');
+  w.classList.add('tg-failed');
+  if(img.parentNode) img.parentNode.removeChild(img);
+}
+function startLoad(img){
+  if(img.getAttribute('data-tg-started')) return;
+  img.setAttribute('data-tg-started', '1');
+  img.onload = function(){ loaded(img); };
+  img.onerror = function(){ failed(img); };
+  img.src = BASE + img.getAttribute('data-path');
+}
+function watch(img){
+  if(!io){ startLoad(img); return; }
+  img._tgStart = function(){ startLoad(img); };
+  io.observe(img);
+}
+function makeOrangeFruit(full){
+  var wrap = document.createElement('span');
+  wrap.className = 'tg-emj-wrap tg-ready tg-orange';
+  wrap.setAttribute('data-tg-key', '🍊');
+  var src = document.createElement('span');
+  src.className = 'tg-emj-src';
+  src.textContent = full;
+  var body = document.createElement('span');
+  body.className = 'tg-fruit-body';
+  body.setAttribute('aria-hidden', 'true');
+  var leaf = document.createElement('i');
+  leaf.className = 'tg-fruit-leaf';
+  body.appendChild(leaf);
+  wrap.appendChild(src);
+  wrap.appendChild(body);
+  return wrap;
+}
+function makeWrap(full, key){
+  if(key === '🍊') return makeOrangeFruit(full);
+  var wrap = document.createElement('span');
+  wrap.className = 'tg-emj-wrap tg-pending';
+  wrap.setAttribute('data-tg-key', key);
+  var text = document.createElement('span');
+  text.className = 'tg-emj-src';
+  text.textContent = full;
+  var img = document.createElement('img');
+  img.className = 'tg-emj';
+  img.alt = '';
+  img.decoding = 'async';
+  img.draggable = false;
+  img.setAttribute('aria-hidden', 'true');
+  img.setAttribute('data-path', MAP[key]);
+  wrap.appendChild(text);
+  wrap.appendChild(img);
+  watch(img);
+  return wrap;
+}
+function insideSkip(node){
+  var el = node ? node.parentNode : null;
+  while(el && el.nodeType === 1){
+    if(el.classList && (el.classList.contains('tg-emj-wrap') || el.classList.contains('tg-emj'))) return true;
+    if(SKIP[el.tagName]) return true;
+    if(el.isContentEditable) return true;
+    if(el.getAttribute && el.getAttribute('data-no-emoji') === '1') return true;
+    el = el.parentNode;
+  }
+  return false;
+}
+function processText(node){
+  if(!node || node.nodeType !== 3) return;
+  var txt = node.nodeValue;
+  if(!txt || txt.length > 2500) return;
+  RE.lastIndex = 0;
+  if(!RE.test(txt)){ RE.lastIndex = 0; return; }
+  RE.lastIndex = 0;
+  if(insideSkip(node)) return;
+  var frag = document.createDocumentFragment();
+  var last = 0, m, changed = false;
+  while((m = RE.exec(txt)) !== null){
+    if(!m[0]){ RE.lastIndex++; continue; }
+    if(m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+    frag.appendChild(makeWrap(m[0], m[1]));
+    last = RE.lastIndex;
+    changed = true;
+  }
+  if(!changed) return;
+  if(last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+  node.parentNode.replaceChild(frag, node);
+}
+function scan(root){
+  if(!root) return;
+  if(root.nodeType === 3){ processText(root); return; }
+  if(root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+  if(root.nodeType === 1 && root.parentNode && insideSkip({ parentNode: root })) return;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){ return insideSkip(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+  });
+  var nodes = [], n;
+  while((n = walker.nextNode())) nodes.push(n);
+  for(var i = 0; i < nodes.length; i++) processText(nodes[i]);
+}
+function loadInView(){
+  var imgs = document.querySelectorAll('.tg-emj[data-tg-started=""], .tg-emj:not([data-tg-started])');
+  var vw = window.innerWidth || 1200, vh = window.innerHeight || 800;
+  for(var i = 0; i < imgs.length; i++){
+    var img = imgs[i];
+    if(img.getAttribute('data-tg-started')) continue;
+    var r = img.getBoundingClientRect();
+    if(!r.width || !r.height) continue;
+    if(r.bottom > -280 && r.top < vh + 280 && r.right > -80 && r.left < vw + 80){
+      if(io){ try{ io.unobserve(img); }catch(e){} }
+      if(img._tgStart) img._tgStart();
+    }
+  }
+}
+var checkTimer = null;
+function scheduleCheck(){
+  if(checkTimer) return;
+  checkTimer = setTimeout(function(){ checkTimer = null; loadInView(); }, 140);
+}
+var mo = new MutationObserver(function(muts){
+  for(var i = 0; i < muts.length; i++){
+    var mu = muts[i];
+    if(mu.type === 'characterData'){ processText(mu.target); continue; }
+    if(mu.type !== 'childList') continue;
+    for(var j = 0; j < mu.addedNodes.length; j++){
+      var n = mu.addedNodes[j];
+      if(!n || !n.parentNode) continue;
+      if(n.nodeType === 3){ processText(n); }
+      else if(n.nodeType === 1){
+        if(n.classList && (n.classList.contains('tg-emj-wrap') || n.classList.contains('tg-emj'))) continue;
+        scan(n);
+      }
+    }
+  }
+  scheduleCheck();
+});
+function init(){
+  if(!document.body) return;
+  if('IntersectionObserver' in window){
+    io = new IntersectionObserver(function(entries){
+      for(var i = 0; i < entries.length; i++){
+        var en = entries[i];
+        if(en.isIntersecting){
+          io.unobserve(en.target);
+          if(en.target._tgStart) en.target._tgStart();
+        }
+      }
+    }, { rootMargin: '280px 0px' });
+  }
+  scan(document.body);
+  mo.observe(document.body, { childList:true, subtree:true, characterData:true });
+  scheduleCheck();
+  setTimeout(loadInView, 900);
+  window.addEventListener('scroll', scheduleCheck, { passive:true });
+  document.addEventListener('click', scheduleCheck, true);
+  window.TgEmoji = {
+    base: BASE,
+    map: MAP,
+    scan: scan,
+    load: loadInView,
+    refresh: function(){ scan(document.body); loadInView(); }
+  };
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+<script id="snowtimes-v2-js">
+(function(){
+'use strict';
+function byId(id){ return document.getElementById(id); }
+function spEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]; }); }
+function spFmt(n){ return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function spDate(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+function applyCityLabels(){
+  var v = State.cityName || 'Снежинск';
+  document.querySelectorAll('.c3d-chip, .town-chip').forEach(function(el){
+    if(el.textContent.indexOf('🏙') !== -1){
+      el.innerHTML = '🏙️ <b>' + spEsc(v) + '</b> ✏️';
+    }
+  });
+}
+window.setCityName = function(raw, silent){
+  var v = String(raw == null ? '' : raw).trim().replace(/\s+/g, ' ').slice(0, 24);
+  if(!v){ if(typeof toast === 'function') toast('Название не может быть пустым'); return false; }
+  State.cityName = v;
+  try{ saveAll(); }catch(e){}
+  applyCityLabels();
+  var inp = byId('settingsCityNameInput'); if(inp) inp.value = v;
+  try{ if(typeof renderStreetHub === 'function') renderStreetHub(); }catch(e){}
+  try{ if(typeof renderTownScene === 'function' && byId('townStrip')) renderTownScene(); }catch(e){}
+  if(!silent && typeof toast === 'function') toast('🏙️ Город теперь называется «' + v + '»', true);
+  return true;
+};
+window.renameCity = function(){
+  var cur = (window.State && State.cityName) || 'Снежинск';
+  var v = prompt('Как назвать твой город?', cur);
+  if(v === null) return;
+  window.setCityName(v);
+};
+window.saveCityNameFromSettings = function(){
+  var inp = byId('settingsCityNameInput');
+  if(!inp) return;
+  window.setCityName(inp.value);
+};
+
+var SHARE_SECRET = 'SnowTimesProgress2026';
+function encodeProgressPayload(obj){
+  var bytes = new TextEncoder().encode(JSON.stringify(obj));
+  var out = new Uint8Array(bytes.length);
+  for(var i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ SHARE_SECRET.charCodeAt(i % SHARE_SECRET.length);
+  var bin = '';
+  for(var j = 0; j < out.length; j++) bin += String.fromCharCode(out[j]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decodeProgressPayload(token){
+  try{
+    var b64 = String(token || '').replace(/-/g, '+').replace(/_/g, '/');
+    while(b64.length % 4) b64 += '=';
+    var bin = atob(b64);
+    var arr = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i) ^ SHARE_SECRET.charCodeAt(i % SHARE_SECRET.length);
+    var json = new TextDecoder().decode(arr);
+    return JSON.parse(json);
+  }catch(e){ return null; }
+}
+function makeProgressAvatar32(cb){
+  var cv = document.createElement('canvas'); cv.width = 32; cv.height = 32;
+  var ctx = cv.getContext('2d');
+  var finish = function(){ try{ cb(cv.toDataURL('image/jpeg', 0.72)); }catch(e){ cb(''); } };
+  var fallback = function(){
+    try{ ctx.clearRect(0,0,32,32); ctx.fillStyle = '#0b2545'; ctx.fillRect(0,0,32,32); if(typeof drawChar === 'function') drawChar(cv, State.skin, 32); }catch(e){}
+    finish();
+  };
+  if(State.profile && State.profile.avatarPhoto){
+    var img = new Image();
+    img.onload = function(){
+      try{
+        ctx.fillStyle = '#0b2545'; ctx.fillRect(0,0,32,32);
+        var s = Math.max(32 / img.width, 32 / img.height), w = img.width * s, h = img.height * s;
+        ctx.drawImage(img, (32 - w) / 2, (32 - h) / 2, w, h);
+        finish();
+      }catch(e){ fallback(); }
+    };
+    img.onerror = fallback;
+    img.src = State.profile.avatarPhoto;
+  } else {
+    fallback();
+  }
+}
+function spCopy(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ if(typeof toast === 'function') toast('🔗 Ссылка прогресса скопирована'); }, function(){
+      try{ var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }catch(e){}
+    });
+  } else {
+    try{ var ta2 = document.createElement('textarea'); ta2.value = text; ta2.style.position = 'fixed'; ta2.style.left = '-9999px'; document.body.appendChild(ta2); ta2.select(); document.execCommand('copy'); ta2.remove(); }catch(e){}
+  }
+}
+window.shareProgress = function(){
+  var btn = byId('shareProgressBtn'); if(btn) btn.disabled = true;
+  makeProgressAvatar32(function(avatar32){
+    var ach = [];
+    try{ ach = ACHIEVEMENTS.filter(function(a){ return !!State.achievements[a.id]; }).map(function(a){ return a.id; }); }catch(e){ ach = []; }
+    var data = {
+      v: 2,
+      d: spDate(),
+      n: String(State.profile.name || 'Игрок').slice(0, 24),
+      nick: String(State.profile.nick || '@user').slice(0, 24),
+      a: ach,
+      at: (typeof ACHIEVEMENTS !== 'undefined') ? ACHIEVEMENTS.length : ach.length,
+      c: Math.max(0, Math.round(Number(State.coins) || 0)),
+      m: Math.max(0, Math.round(Number(State.mandarins) || 0)),
+      t: Math.max(0, Math.round(Number(State.tickets) || 0)),
+      p: avatar32 || '',
+      city: String(State.cityName || '').slice(0, 24)
+    };
+    var token = encodeProgressPayload(data);
+    var base = location.href.split('#')[0].split('?')[0];
+    var url = base + '?progress=' + encodeURIComponent(token) +
+      '&utm_source=snowtimes&utm_medium=share&utm_campaign=progress_' + data.d +
+      '&utm_content=coins' + data.c + '_mand' + data.m + '_tickets' + data.t + '_ach' + ach.length + '#progress';
+    var inp = byId('shareLinkInput'), out = byId('shareLinkOutput'), open = byId('shareLinkOpen');
+    if(inp) inp.value = url;
+    if(open) open.href = url;
+    if(out) out.classList.add('show');
+    if(btn) btn.disabled = false;
+    spCopy(url);
+    if(typeof toast === 'function') toast('🔗 Ссылка прогресса готова!');
+  });
+};
+window.copyShareLink = function(){
+  var inp = byId('shareLinkInput');
+  if(!inp || !inp.value){ if(typeof toast === 'function') toast('Сначала создай ссылку прогресса'); return; }
+  spCopy(inp.value);
+  if(typeof toast === 'function') toast('🔗 Ссылка скопирована');
+};
+function showSharedProgress(data){
+  if(!data || typeof data !== 'object') return;
+  var achIds = Array.isArray(data.a) ? data.a : [];
+  var ach = [];
+  try{ ach = achIds.map(function(id){ return ACHIEVEMENTS.find(function(x){ return x.id === id; }); }).filter(Boolean); }catch(e){ ach = []; }
+  var avatar = '';
+  if(typeof data.p === 'string' && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(data.p)){
+    avatar = '<img class="sp-avatar" src="' + data.p + '" alt="Фото профиля">';
+  } else {
+    avatar = '<div class="sp-avatar" style="display:grid;place-items:center;font-size:40px">❄️</div>';
+  }
+  var city = typeof data.city === 'string' && data.city ? ' • ' + spEsc(data.city) : '';
+  var date = typeof data.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.d) ? data.d : '—';
+  var achList = ach.length
+    ? ach.map(function(a){ return '<span class="sp-ach" title="' + spEsc(a.desc) + '">' + a.icon + ' ' + spEsc(a.name) + '</span>'; }).join('')
+    : '<span class="sp-ach">Пока без достижений</span>';
+  var html =
+    '<div class="shared-progress-card">' + avatar +
+      '<div class="sp-name">' + spEsc(String(data.n || 'Игрок').slice(0, 24)) + '</div>' +
+      '<div class="sp-nick">' + spEsc(String(data.nick || '@user').slice(0, 24)) + '</div>' +
+      '<div class="sp-date">Прогресс от ' + spEsc(date) + city + '</div>' +
+      '<div class="sp-stats">' +
+        '<div class="sp-stat"><b>' + spFmt(data.c) + '</b><span>❄️ снежинок</span></div>' +
+        '<div class="sp-stat"><b>' + spFmt(data.m) + '</b><span>🍊 мандаринов</span></div>' +
+        '<div class="sp-stat"><b>' + spFmt(data.t) + '</b><span>🎟️ билетов</span></div>' +
+        '<div class="sp-stat"><b>' + ach.length + (Number(data.at) ? ' / ' + Number(data.at) : '') + '</b><span>🏆 достижений</span></div>' +
+      '</div>' +
+      '<div class="sp-ach-title">Достижения</div><div class="sp-ach-list">' + achList + '</div>' +
+    '</div>';
+  try{
+    showModal(html, '<button class="btn btn-sm btn-green" onclick="closeModal()">Класс!</button><button class="btn btn-sm btn-gold" onclick="closeModal();showSection(\'menu\')">Открыть SnowTimes</button>');
+  }catch(e){}
+  setTimeout(function(){ try{ if(window.TgEmoji) window.TgEmoji.refresh(); }catch(e){} }, 30);
+}
+function checkSharedProgressLink(){
+  try{
+    var params = new URLSearchParams(location.search);
+    var token = params.get('progress');
+    if(!token) return;
+    var data = decodeProgressPayload(token);
+    if(!data) return;
+    showSharedProgress(data);
+  }catch(e){}
+}
+window.checkSharedProgressLink = checkSharedProgressLink;
+
+window.playLotteryReveal = function(html, isRare){
+  var old = byId('lotteryRevealOverlay'); if(old) old.remove();
+  var ov = document.createElement('div');
+  ov.id = 'lotteryRevealOverlay';
+  ov.className = 'lottery-reveal-overlay';
+  ov.setAttribute('aria-hidden', 'true');
+  ov.innerHTML =
+    '<div class="lr-stage' + (isRare ? ' rare' : '') + '">' +
+      '<div class="lr-spark">✨</div><div class="lr-spark">⭐</div><div class="lr-spark">💫</div><div class="lr-spark">✨</div>' +
+      '<div class="lr-rays"></div>' +
+      '<div class="lr-cap"></div>' +
+      '<div class="lr-card"><div class="lr-kicker">' + (isRare ? 'Редкая находка!' : 'Ваш приз!') + '</div>' + html + '</div>' +
+    '</div>';
+  document.body.appendChild(ov);
+  try{ if(window.TgEmoji) window.TgEmoji.refresh(); }catch(e){}
+  setTimeout(function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }, 3600);
+};
+
+function initV2(){
+  var params = null;
+  try{ params = new URLSearchParams(location.search); }catch(e){}
+  if(params && params.get('progress')) setTimeout(checkSharedProgressLink, 3300);
+  var box = byId('shareProgressBox');
+  if(box && State.profile && State.profile.name){
+    var desc = box.querySelector('.share-progress-desc');
+    if(desc) desc.title = 'Профиль: ' + State.profile.name + ' • достижений: ' + ACHIEVEMENTS.filter(function(a){ return !!State.achievements[a.id]; }).length;
+  }
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV2);
+else initV2();
 })();
 
 </script>
